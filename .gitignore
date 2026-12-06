@@ -1,0 +1,16 @@
+# Ignore everything by default...
+/*
+
+# ...except these
+!/.gitignore
+!/README.md
+!/LICENSE
+!/.claude/
+!/notebooks/
+
+# Never commit local Claude settings or notebook run outputs
+/.claude/settings.local.json
+notebooks/**/output/
+notebooks/**/*.npz
+notebooks/**/.ipynb_checkpoints/
+__pycache__/

@@ -1,0 +1,231 @@
+# %% [markdown]
+# # অন্বেষণ (Onneshon) · Weighted Ensemble
+# ### RUET CSE Fest 2K27 AI Datathon: combining every model (ours and teammates') with cross-validated weights
+#
+# **Inputs.** The outputs of member notebooks attached under *Add Input → Notebook output*. Any folder that contains a `probs.npz` following the **ensemble contract** joins:
+# `holdout (N_ho, V, 5)` and `test (N_te, V, 5)` log-probs in the original option order, plus `holdout_ids` and `test_ids`, all on the **shared holdout** (`split.csv`, seed 42, 15%).
+#
+# | # | Step | Detail |
+# |---|---|---|
+# | 1 | Load and validate | Ids must match the shared holdout and the full test set. Members trained on the holdout (`train_on_full`) are rejected, because their holdout scores leak |
+# | 2 | Text prior | Char n-gram TF-IDF + LR on the *fit* rows (same as the main notebook): a cheap, image-free feature |
+# | 3 | Weighted blend | Score = Σₘ aₘ·log pₘ + α·log p_text, with aₘ, α ≥ 0. The scale of aₘ also acts as a temperature. Fitted by **holdout log-loss** (L-BFGS-B, several starts) |
+# | 4 | Honest estimate | **Repeated 5-fold CV (5×5)** on the holdout. About 446 rows means in-sample numbers are optimistic |
+# | 5 | Member pruning | Greedy backward elimination on CV log-loss. Fewer members means a faster hidden-test run |
+# | 6 | Safety check | If the blend does not beat the best single member in CV, ship the best single member |
+# | 7 | Output | `submission.csv` (validated), `ensemble_weights.json` (for the frozen inference notebook), ablation table |
+#
+# Runs on CPU in a few minutes. Internet is not needed.
+
+# %%
+import os, json, csv, glob, collections, time
+from pathlib import Path
+import numpy as np, pandas as pd
+from IPython.display import display
+from scipy.optimize import minimize
+from sklearn.model_selection import train_test_split, RepeatedStratifiedKFold
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from scipy.sparse import hstack
+
+SEED, HOLDOUT_FRAC = 42, 0.15
+LETTERS = "ABCDE"
+USE_TEXT_PRIOR = True
+CV_SPLITS, CV_REPEATS = 5, 5
+PRUNE_TOL = 0.002           # drop a member if CV log-loss worsens by less than this without it
+INPUT = Path(os.environ.get("ONNESHON_INPUT", "/kaggle/input"))
+OUT = Path(os.environ.get("ONNESHON_OUT", "/kaggle/working")); OUT.mkdir(parents=True, exist_ok=True)
+
+# %% [markdown]
+# ## 1 · Data and the shared holdout (identical procedure to every member notebook)
+
+# %%
+def load_jsonl(p):
+    with open(p, encoding="utf-8") as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+roots = [p.parent for p in INPUT.rglob("sample_submission.csv") if (p.parent / "train.jsonl").is_file()]
+assert roots, "Attach the competition data."
+DATA = roots[0]
+train_rows, test_rows = load_jsonl(DATA / "train.jsonl"), load_jsonl(DATA / "test.jsonl")
+with open(DATA / "sample_submission.csv", newline="", encoding="utf-8-sig") as fh:
+    submission_ids = [r["id"] for r in csv.DictReader(fh)]
+test_by_id = {r["id"]: r for r in test_rows}
+
+QTYPES = [("কীভাবে", "how"), ("কিভাবে", "how"), ("কেন", "why"), ("কখন", "when"), ("কোথায়", "where"),
+          ("কত", "how-many/much"), ("কোন", "which"), ("কারা", "who"), ("কে ", "who"), ("কী", "what"), ("কি", "what")]
+def qtype(q):
+    q = q + " "
+    for kw, name in QTYPES:
+        if kw in q:
+            return name
+    return "other"
+
+strata = [f"{r['answer']}_{qtype(r['question_bn'])}" for r in train_rows]
+cnt = collections.Counter(strata)
+strata = [s if cnt[s] >= 8 else s.split("_")[0] + "_rare" for s in strata]
+cnt = collections.Counter(strata)
+strata = [s if cnt[s] >= 2 else max(cnt, key=cnt.get) for s in strata]
+idx_tr, idx_ho = train_test_split(np.arange(len(train_rows)), test_size=HOLDOUT_FRAC, random_state=SEED, stratify=strata)
+fit_rows = [train_rows[i] for i in idx_tr]
+holdout_rows = [train_rows[i] for i in idx_ho]
+ho_ids = [r["id"] for r in holdout_rows]
+y = np.array([LETTERS.index(r["answer"]) for r in holdout_rows])
+test_run = [test_by_id[i] for i in submission_ids]
+print(f"fit {len(fit_rows)} | holdout {len(holdout_rows)} | test {len(test_run)}")
+
+# %% [markdown]
+# ## 2 · Load members
+# Each member is reordered by id onto the canonical holdout and test order. Members with mismatched ids (a different split or a smoke-test run) are skipped with a message, never silently.
+
+# %%
+def lsm(s):
+    s = s - s.max(-1, keepdims=True)
+    return s - np.log(np.exp(s).sum(-1, keepdims=True))
+
+members, rejected = {}, []
+for f in sorted(INPUT.rglob("probs.npz")):
+    name = f"{f.parent.parent.name}/{f.parent.name}"
+    z = np.load(f, allow_pickle=False)
+    if not {"holdout", "test", "holdout_ids", "test_ids"} <= set(z.files):
+        rejected.append((name, "missing arrays")); continue
+    info = json.load(open(f.parent / "member.json")) if (f.parent / "member.json").is_file() else {}
+    if info.get("train_on_full"):
+        rejected.append((name, "trained on the holdout (train_on_full)")); continue
+    hid, tid = [str(i) for i in z["holdout_ids"]], [str(i) for i in z["test_ids"]]
+    if set(hid) != set(ho_ids):
+        rejected.append((name, f"holdout ids differ from the shared split ({len(set(hid) & set(ho_ids))}/{len(ho_ids)} overlap)")); continue
+    if set(tid) != set(submission_ids):
+        rejected.append((name, f"test ids incomplete ({len(tid)}/{len(submission_ids)})")); continue
+    hpos, tpos = {i: k for k, i in enumerate(hid)}, {i: k for k, i in enumerate(tid)}
+    H, T = z["holdout"][[hpos[i] for i in ho_ids]], z["test"][[tpos[i] for i in submission_ids]]
+    V = min(H.shape[1], T.shape[1])          # use the same number of TTA views on holdout and test
+    members[name] = {"ho": lsm(H[:, :V].mean(1)), "te": lsm(T[:, :V].mean(1)), "views": V, "info": info,
+                     "ho_1view": lsm(H[:, 0])}
+for n, why in rejected:
+    print("REJECTED", n, "->", why)
+print("members:", {n: m["views"] for n, m in members.items()})
+assert members, "No valid member outputs attached."
+
+# %% [markdown]
+# ## 3 · Text-only prior (fit rows only, so it never sees the holdout)
+
+# %%
+def pair_texts(rows):
+    return [r["question_bn"] for r in rows for _ in range(5)], [o for r in rows for o in r["options_bn"]]
+q_tr, o_tr = pair_texts(fit_rows)
+y_pairs = np.array([int(LETTERS[k] == r["answer"]) for r in fit_rows for k in range(5)])
+vec_o = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True, max_features=200000).fit(o_tr)
+vec_qo = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2, sublinear_tf=True, max_features=200000).fit(
+    [a + " || " + b for a, b in zip(q_tr, o_tr)])
+def pair_feats(rows):
+    q, o = pair_texts(rows)
+    return hstack([vec_o.transform(o), vec_qo.transform([a + " || " + b for a, b in zip(q, o)])]).tocsr()
+text_clf = LogisticRegression(C=2.0, max_iter=2000, class_weight="balanced").fit(pair_feats(fit_rows), y_pairs)
+prior_ho = lsm(text_clf.decision_function(pair_feats(holdout_rows)).reshape(-1, 5))
+prior_te = lsm(text_clf.decision_function(pair_feats(test_run)).reshape(-1, 5))
+print(f"text prior holdout acc {np.mean(prior_ho.argmax(1) == y):.4f}")
+
+# %% [markdown]
+# ## 4 · Weighted blend with cross-validation
+# Parameters θ = (a₁…a_M, α) with box bounds [0, 10] and [0, 5]. The objective is mean negative log-likelihood plus a tiny L2 term for stability. Every reported number below is **out-of-fold**.
+
+# %%
+def blend_scores(theta, LP, prior):
+    s = np.tensordot(theta[:LP.shape[0]], LP, axes=1)
+    if prior is not None:
+        s = s + theta[-1] * prior
+    return lsm(s)
+
+def fit_blend(LP, prior, idx):
+    M = LP.shape[0]; k = M + (prior is not None)
+    def obj(t):
+        s = blend_scores(t, LP[:, idx], None if prior is None else prior[idx])
+        return -s[np.arange(len(idx)), y[idx]].mean() + 1e-4 * np.sum(t ** 2)
+    bounds = [(0, 10)] * M + ([(0, 5)] if prior is not None else [])
+    best = None
+    for x0 in [np.r_[np.ones(M) / M, [0.1] * (k - M)], np.r_[np.ones(M), [0.0] * (k - M)],
+               np.r_[np.random.default_rng(0).uniform(0.2, 2, M), [0.3] * (k - M)]]:
+        r = minimize(obj, x0, method="L-BFGS-B", bounds=bounds)
+        if best is None or r.fun < best.fun:
+            best = r
+    return best.x
+
+def cv_eval(names, use_prior):
+    LP = np.stack([members[n]["ho"] for n in names]); prior = prior_ho if use_prior else None
+    accs, nlls = [], []
+    for tr, va in RepeatedStratifiedKFold(n_splits=CV_SPLITS, n_repeats=CV_REPEATS, random_state=SEED).split(np.zeros(len(y)), y):
+        th = fit_blend(LP, prior, tr)
+        s = blend_scores(th, LP[:, va], None if prior is None else prior[va])
+        accs.append(np.mean(s.argmax(1) == y[va])); nlls.append(-s[np.arange(len(va)), y[va]].mean())
+    return float(np.mean(accs)), float(np.std(accs) / np.sqrt(len(accs))), float(np.mean(nlls))
+
+rows = [{"setting": "text prior alone", "cv_acc": float(np.mean(prior_ho.argmax(1) == y)), "insample": True}]
+single = {}
+for n, m in members.items():
+    rows.append({"setting": f"{n} · 1 view (raw)", "cv_acc": float(np.mean(m["ho_1view"].argmax(1) == y)), "insample": True})
+    rows.append({"setting": f"{n} · {m['views']}-view TTA (raw)", "cv_acc": float(np.mean(m["ho"].argmax(1) == y)), "insample": True})
+    single[n] = cv_eval([n], USE_TEXT_PRIOR)
+    rows.append({"setting": f"{n} · calibrated (+prior)", "cv_acc": single[n][0], "cv_se": single[n][1], "cv_nll": single[n][2]})
+if len(members) > 1:
+    eq = lsm(sum(m["ho"] for m in members.values()) / len(members))
+    rows.append({"setting": "equal-weight average (raw)", "cv_acc": float(np.mean(eq.argmax(1) == y)), "insample": True})
+
+# greedy backward elimination on CV log-loss
+names = list(members)
+cur = cv_eval(names, USE_TEXT_PRIOR)
+rows.append({"setting": f"weighted blend · all {len(names)}", "cv_acc": cur[0], "cv_se": cur[1], "cv_nll": cur[2]})
+while len(names) > 1:
+    trials = {n: cv_eval([x for x in names if x != n], USE_TEXT_PRIOR) for n in names}
+    drop, res = min(trials.items(), key=lambda kv: kv[1][2])
+    if res[2] <= cur[2] + PRUNE_TOL:
+        names.remove(drop); cur = res
+        rows.append({"setting": f"weighted blend · without {drop}", "cv_acc": cur[0], "cv_se": cur[1], "cv_nll": cur[2]})
+    else:
+        break
+best_single = max(single, key=lambda n: (single[n][0], -single[n][2]))
+if len(names) > 1 and cur[0] < single[best_single][0]:
+    print(f"blend CV acc {cur[0]:.4f} < best single {best_single} {single[best_single][0]:.4f} -> shipping the single member")
+    names, cur = [best_single], single[best_single]
+ablation = pd.DataFrame(rows)
+ablation.to_csv(OUT / "ensemble_ablation.csv", index=False)
+display(ablation.round(4))
+print("final members:", names, "| CV acc %.4f ± %.4f | CV nll %.4f" % cur)
+
+# %% [markdown]
+# ## 5 · Final fit, per-type check and submission
+# The final weights are refit on the whole holdout and applied to the test set. They are saved to `ensemble_weights.json` so the frozen hidden-test notebook applies exactly the same blend.
+
+# %%
+LP_ho = np.stack([members[n]["ho"] for n in names]); LP_te = np.stack([members[n]["te"] for n in names])
+theta = fit_blend(LP_ho, prior_ho if USE_TEXT_PRIOR else None, np.arange(len(y)))
+s_ho = blend_scores(theta, LP_ho, prior_ho if USE_TEXT_PRIOR else None)
+s_te = blend_scores(theta, LP_te, prior_te if USE_TEXT_PRIOR else None)
+a = theta[:len(names)]
+weights = {n: {"a": float(a[i]), "w_norm": float(a[i] / max(a.sum(), 1e-9)), "views": members[n]["views"],
+               "info": members[n]["info"]} for i, n in enumerate(names)}
+alpha = float(theta[-1]) if USE_TEXT_PRIOR else 0.0
+display(pd.DataFrame({n: {"a": v["a"], "w_norm": v["w_norm"], "views": v["views"]} for n, v in weights.items()}).T.round(4))
+print(f"text-prior α = {alpha:.4f} | in-sample holdout acc {np.mean(s_ho.argmax(1) == y):.4f} (optimistic; CV acc {cur[0]:.4f})")
+
+qt = pd.Series([qtype(r["question_bn"]) for r in holdout_rows])
+display(pd.DataFrame({"blend": pd.Series(s_ho.argmax(1) == y).groupby(qt).mean(),
+                      **{n: pd.Series(members[n]["ho"].argmax(1) == y).groupby(qt).mean() for n in names},
+                      "n": qt.value_counts()}).round(3))
+
+pred = [LETTERS[i] for i in s_te.argmax(1)]
+sub = pd.DataFrame({"id": submission_ids, "answer": pred})
+assert len(sub) == len(test_rows) and sub.id.tolist() == submission_ids and sub.answer.isin(list(LETTERS)).all()
+sub.to_csv(OUT / "submission.csv", index=False)
+json.dump({"members": weights, "alpha_text_prior": alpha, "use_text_prior": USE_TEXT_PRIOR,
+           "cv": {"acc": cur[0], "se": cur[1], "nll": cur[2], "splits": CV_SPLITS, "repeats": CV_REPEATS},
+           "rejected": rejected, "created": time.strftime("%Y-%m-%d %H:%M:%S")},
+          open(OUT / "ensemble_weights.json", "w"), indent=1, default=str)
+np.savez_compressed(OUT / "ensemble_scores.npz", holdout=s_ho, test=s_te, holdout_ids=np.array(ho_ids), test_ids=np.array(submission_ids))
+print("wrote submission.csv |", sub.answer.value_counts(normalize=True).sort_index().round(3).to_dict())
+
+# %% [markdown]
+# ## Notes
+# * Adding a teammate's model only requires attaching its notebook output (see the `teammate-notebook-intake` skill) and re-running this notebook.
+# * The weights are fitted on the holdout, never on test labels. CV accuracy is the number to compare with the public LB, to spot overfitting.
+# * References: scikit-learn (TF-IDF, LR, CV), SciPy (L-BFGS-B), NumPy and pandas.

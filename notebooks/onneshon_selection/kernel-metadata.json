@@ -1,0 +1,21 @@
+{
+  "id": "muhtasimsyed001/onneshon-model-selection",
+  "title": "Onneshon Model Selection",
+  "code_file": "onneshon_selection.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": ["ruet-cse-fest-2-k-27-datathon"],
+  "model_sources": [
+    "qwen-lm/qwen-3-5/transformers/qwen3.5-27b/1",
+    "google/gemma-4/transformers/gemma-4-31b-it/1",
+    "google/gemma-4/transformers/gemma-4-12b-it/2",
+    "google/gemma-4/transformers/gemma-4-e2b-it/1"
+  ]
+}
