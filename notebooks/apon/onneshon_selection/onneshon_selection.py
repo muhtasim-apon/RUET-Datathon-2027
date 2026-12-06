@@ -35,8 +35,10 @@ import time
 NOTEBOOK_T0 = time.time()
 
 SMOKE_TEST = False
-MODE = "select"            # "select" (bake-off only) | "member" (run MEMBER_NAME only) | "select+member" (bake-off, then winner)
-MEMBER_NAME = None          # for MODE="member", or to force the member in "select+member" (e.g. "gemma4_31b")
+MODE = "member"            # "select" (bake-off only) | "member" (run MEMBER_NAME only) | "select+member" (bake-off, then winner)
+MEMBER_NAME = "gemma4_31b"  # bake-off v6 winner: 78.7% zero-shot (px), 2.31 s/sample
+MEMBER_PROMPT = "px"        # used when the bake-off is not re-run in this session
+# for MODE="member", or to force the member in "select+member" (e.g. "gemma4_31b")
 SEED, N_VAL = 42, 300       # TEAM SPLIT (P300): sorted ids, random.Random(42).shuffle, first 300 = holdout
 TIME_BUDGET_H = 11.3        # wall-clock budget for this notebook (Kaggle limit 12 h)
 HIDDEN_VIEW_BUDGET_H = 6.0  # a selectable model must score 10k hidden samples x 1 view within this
@@ -566,14 +568,14 @@ json.dump({"selected": member["name"] if member else None, "results": results}, 
 # %%
 if member is not None:
     prev = next((r for r in results if r.get("name") == member["name"] and "error" not in r), None)
-    spv = prev["s_per_sample_view"] if prev else 2.0 * member["params_b"] / 27    # rough prior if not benchmarked
+    spv = prev["s_per_sample_view"] if prev else 2.4 * member["params_b"] / 31    # rough prior if not benchmarked
     per_view_h = (len(holdout_rows) + len(test_rows_run)) * spv / 3600
     V = int(max(0, min(MAX_VIEWS, (remaining_h() - 0.5) // per_view_h)))
     print(f"{member['name']}: ~{per_view_h:.2f} h per view, remaining {remaining_h():.2f} h -> {V} views")
     if V >= 1:
         have0 = prev is not None and SELECT_VIEWS >= 1
         ho_views = list(range(1 if have0 else 0, V))
-        prompt = prev["prompt"] if prev else "bn"
+        prompt = prev["prompt"] if prev else MEMBER_PROMPT
         splits = ([{"name": "holdout", "rows": holdout_rows, "view_ids": ho_views, "prompt": prompt}] if ho_views else []) + \
                  [{"name": "test", "rows": test_rows_run, "view_ids": list(range(V)), "prompt": prompt}]
         out, meta = run_candidate(member, splits)
