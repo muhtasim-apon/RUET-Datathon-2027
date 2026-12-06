@@ -34,8 +34,8 @@
 import time
 NOTEBOOK_T0 = time.time()
 
-SMOKE_TEST = True
-MODE = "select+member"      # "select" (bake-off only) | "member" (run MEMBER_NAME only) | "select+member" (bake-off, then winner)
+SMOKE_TEST = False
+MODE = "select"            # "select" (bake-off only) | "member" (run MEMBER_NAME only) | "select+member" (bake-off, then winner)
 MEMBER_NAME = None          # for MODE="member", or to force the member in "select+member" (e.g. "gemma4_31b")
 SEED, N_VAL = 42, 300       # TEAM SPLIT (P300): sorted ids, random.Random(42).shuffle, first 300 = holdout
 TIME_BUDGET_H = 11.3        # wall-clock budget for this notebook (Kaggle limit 12 h)
