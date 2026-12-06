@@ -9,7 +9,9 @@
 # |---|---|---|
 # | 1 | Load and validate | Ids must match the shared holdout and the full test set. Members trained on the holdout (`train_on_full`) are rejected, because their holdout scores leak |
 # | 2 | Text prior | Char n-gram TF-IDF + LR on the *fit* rows (same as the main notebook): a cheap, image-free feature |
+# | 2b | View choice | Per member, CV picks view 0 alone or the mean of the first k cyclic views (TTA hurt the 9B members in v1) |
 # | 3 | Weighted blend | Score = Σₘ aₘ·log pₘ + α·log p_text, with aₘ, α ≥ 0. The scale of aₘ also acts as a temperature. Fitted by **holdout log-loss** (L-BFGS-B, several starts) |
+# | 3b | Shrinkage + seed groups | Weights shrunk toward uniform (λ by the 1-SE rule); seed members of one recipe averaged into one member |
 # | 4 | Honest estimate | **Repeated 5-fold CV (5×5)** on the holdout. About 446 rows means in-sample numbers are optimistic |
 # | 5 | Member pruning | Greedy backward elimination on CV log-loss. Fewer members means a faster hidden-test run |
 # | 6 | Safety check | If the blend does not beat the best single member in CV, ship the best single member |
@@ -18,7 +20,7 @@
 # Runs on CPU in a few minutes. Internet is not needed.
 
 # %%
-import os, json, csv, glob, collections, time
+import os, json, csv, glob, collections, time, random
 from pathlib import Path
 import numpy as np, pandas as pd
 from IPython.display import display
@@ -28,16 +30,17 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from scipy.sparse import hstack
 
-SEED, HOLDOUT_FRAC = 42, 0.15
+SEED, N_VAL = 42, 300       # TEAM SPLIT (P300): sorted ids, random.Random(42).shuffle, first 300 = holdout
 LETTERS = "ABCDE"
 USE_TEXT_PRIOR = True
 CV_SPLITS, CV_REPEATS = 5, 5
 PRUNE_TOL = 0.002           # drop a member if CV log-loss worsens by less than this without it
+SHRINK_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]   # w = lam*w_fit + (1-lam)*uniform ("forecast combination puzzle": shrink toward equal)
 INPUT = Path(os.environ.get("ONNESHON_INPUT", "/kaggle/input"))
 OUT = Path(os.environ.get("ONNESHON_OUT", "/kaggle/working")); OUT.mkdir(parents=True, exist_ok=True)
 
 # %% [markdown]
-# ## 1 · Data and the shared holdout (identical procedure to every member notebook)
+# ## 1 · Data and the team holdout P300 (sorted ids, random.Random(42).shuffle, first 300; same as the teammate LoRA notebook)
 
 # %%
 def load_jsonl(p):
@@ -61,14 +64,11 @@ def qtype(q):
             return name
     return "other"
 
-strata = [f"{r['answer']}_{qtype(r['question_bn'])}" for r in train_rows]
-cnt = collections.Counter(strata)
-strata = [s if cnt[s] >= 8 else s.split("_")[0] + "_rare" for s in strata]
-cnt = collections.Counter(strata)
-strata = [s if cnt[s] >= 2 else max(cnt, key=cnt.get) for s in strata]
-idx_tr, idx_ho = train_test_split(np.arange(len(train_rows)), test_size=HOLDOUT_FRAC, random_state=SEED, stratify=strata)
-fit_rows = [train_rows[i] for i in idx_tr]
-holdout_rows = [train_rows[i] for i in idx_ho]
+_ids = sorted(r["id"] for r in train_rows)
+random.Random(SEED).shuffle(_ids)
+_ho_set = set(_ids[:N_VAL])
+fit_rows = [r for r in train_rows if r["id"] not in _ho_set]
+holdout_rows = [r for r in train_rows if r["id"] in _ho_set]
 ho_ids = [r["id"] for r in holdout_rows]
 y = np.array([LETTERS.index(r["answer"]) for r in holdout_rows])
 test_run = [test_by_id[i] for i in submission_ids]
@@ -84,12 +84,28 @@ def lsm(s):
     return s - np.log(np.exp(s).sum(-1, keepdims=True))
 
 members, rejected = {}, []
-for f in sorted(INPUT.rglob("probs.npz")):
-    name = f"{f.parent.parent.name}/{f.parent.name}"
+def read_member(f):
+    """Our contract (probs.npz: holdout/test (N,V,5) + ids + member.json) or the teammate format
+    (probs_<TAG>.npz: val_ids/val_logp (N,5), test_ids/test_logp (N,5), perm-averaged, original option order)."""
     z = np.load(f, allow_pickle=False)
-    if not {"holdout", "test", "holdout_ids", "test_ids"} <= set(z.files):
-        rejected.append((name, "missing arrays")); continue
-    info = json.load(open(f.parent / "member.json")) if (f.parent / "member.json").is_file() else {}
+    if {"holdout", "test", "holdout_ids", "test_ids"} <= set(z.files):
+        info = json.load(open(f.parent / "member.json")) if (f.parent / "member.json").is_file() else {}
+        return z["holdout"], z["test"], z["holdout_ids"], z["test_ids"], info, f"{f.parent.parent.name}/{f.parent.name}"
+    if {"val_ids", "val_logp", "test_ids", "test_logp"} <= set(z.files):
+        info = {"model": str(z["model_id"]) if "model_id" in z.files else "?", "format": "teammate",
+                "perms": [str(x) for x in z["perms"]] if "perms" in z.files else []}
+        if len(z["val_ids"]) == 0:
+            info["train_on_full"] = True                      # TRAIN_ON_ALL run: no holdout scores
+        return (z["val_logp"][:, None, :], z["test_logp"][:, None, :], z["val_ids"], z["test_ids"], info,
+                f"{f.parent.name}/{f.stem}")
+    return None
+
+for f in sorted(set(INPUT.rglob("probs.npz")) | set(INPUT.rglob("probs_*.npz"))):
+    got = read_member(f)
+    if got is None:
+        rejected.append((str(f), "missing arrays")); continue
+    zH, zT, zhid, ztid, info, name = got
+    z = {"holdout": zH, "test": zT, "holdout_ids": zhid, "test_ids": ztid}
     if info.get("train_on_full"):
         rejected.append((name, "trained on the holdout (train_on_full)")); continue
     hid, tid = [str(i) for i in z["holdout_ids"]], [str(i) for i in z["test_ids"]]
@@ -99,9 +115,9 @@ for f in sorted(INPUT.rglob("probs.npz")):
         rejected.append((name, f"test ids incomplete ({len(tid)}/{len(submission_ids)})")); continue
     hpos, tpos = {i: k for k, i in enumerate(hid)}, {i: k for k, i in enumerate(tid)}
     H, T = z["holdout"][[hpos[i] for i in ho_ids]], z["test"][[tpos[i] for i in submission_ids]]
-    V = min(H.shape[1], T.shape[1])          # use the same number of TTA views on holdout and test
-    members[name] = {"ho": lsm(H[:, :V].mean(1)), "te": lsm(T[:, :V].mean(1)), "views": V, "info": info,
-                     "ho_1view": lsm(H[:, 0])}
+    V = min(H.shape[1], T.shape[1])          # only view settings available on BOTH holdout and test are allowed
+    members[name] = {"H": H[:, :V], "T": T[:, :V], "ho": lsm(H[:, :V].mean(1)), "te": lsm(T[:, :V].mean(1)), "views": V,
+                     "info": info, "ho_1view": lsm(H[:, 0])}
 for n, why in rejected:
     print("REJECTED", n, "->", why)
 print("members:", {n: m["views"] for n, m in members.items()})
@@ -151,27 +167,66 @@ def fit_blend(LP, prior, idx):
             best = r
     return best.x
 
-def cv_eval(names, use_prior):
+def shrink(theta, M, lam):
+    """Shrink member scales toward their mean (equal weights, same overall temperature); the prior weight is kept."""
+    a = np.asarray(theta[:M], float)
+    return np.r_[lam * a + (1 - lam) * a.mean(), theta[M:]]
+
+def cv_eval(names, use_prior, lam=1.0):
+    """Repeated stratified K-fold on the holdout: fit on 4/5, score the 5th. Returns (acc, acc_se, nll, nll_se)."""
     LP = np.stack([members[n]["ho"] for n in names]); prior = prior_ho if use_prior else None
     accs, nlls = [], []
     for tr, va in RepeatedStratifiedKFold(n_splits=CV_SPLITS, n_repeats=CV_REPEATS, random_state=SEED).split(np.zeros(len(y)), y):
-        th = fit_blend(LP, prior, tr)
+        th = shrink(fit_blend(LP, prior, tr), len(names), lam)
         s = blend_scores(th, LP[:, va], None if prior is None else prior[va])
         accs.append(np.mean(s.argmax(1) == y[va])); nlls.append(-s[np.arange(len(va)), y[va]].mean())
-    return float(np.mean(accs)), float(np.std(accs) / np.sqrt(len(accs))), float(np.mean(nlls))
+    k = np.sqrt(len(accs))
+    return float(np.mean(accs)), float(np.std(accs) / k), float(np.mean(nlls)), float(np.std(nlls) / k)
+
+# Per-member view choice. v1 logs: 5-view cyclic TTA was WORSE than view 0 for both 9B members, so the number of
+# views k (view 0 alone, or the mean of the first k cyclic views) is chosen per member by CV log-loss of that member
+# alone (temperature + prior refit in every fold). Only k <= views available on test is considered.
+view_choice = {}
+for n, m in members.items():
+    opts = {}
+    for k in range(1, m["views"] + 1):
+        members[n]["ho"] = lsm(m["H"][:, :k].mean(1))
+        opts[k] = cv_eval([n], USE_TEXT_PRIOR)
+    k_best = min(opts, key=lambda k: (opts[k][2], k))          # lowest CV log-loss; ties -> fewer views (faster)
+    members[n]["ho"], members[n]["te"] = lsm(m["H"][:, :k_best].mean(1)), lsm(m["T"][:, :k_best].mean(1))
+    members[n]["views"] = k_best
+    view_choice[n] = {"k": k_best, **{f"k{k}_cv_acc": round(v[0], 4) for k, v in opts.items()},
+                      **{f"k{k}_cv_nll": round(v[2], 4) for k, v in opts.items()}}
+display(pd.DataFrame(view_choice).T)
+
+# Seed groups: members sharing info["group"] (same recipe, different seed) are averaged into ONE member before
+# blending, so the blend fits one weight per model family instead of one per seed (fewer parameters, less holdout overfit).
+groups = collections.defaultdict(list)
+for n, m in members.items():
+    if m["info"].get("group"):
+        groups[m["info"]["group"]].append(n)
+for g, ns in groups.items():
+    if len(ns) < 2:
+        continue
+    members[f"group:{g}"] = {"ho": lsm(np.mean([members[n]["ho"] for n in ns], 0)), "te": lsm(np.mean([members[n]["te"] for n in ns], 0)),
+                             "ho_1view": lsm(np.mean([members[n]["ho_1view"] for n in ns], 0)),
+                             "views": min(members[n]["views"] for n in ns), "info": {"group": g, "seeds": ns}}
+    for n in ns:
+        members.pop(n)
+    print(f"seed group {g}: averaged {ns}")
 
 rows = [{"setting": "text prior alone", "cv_acc": float(np.mean(prior_ho.argmax(1) == y)), "insample": True}]
 single = {}
 for n, m in members.items():
     rows.append({"setting": f"{n} · 1 view (raw)", "cv_acc": float(np.mean(m["ho_1view"].argmax(1) == y)), "insample": True})
-    rows.append({"setting": f"{n} · {m['views']}-view TTA (raw)", "cv_acc": float(np.mean(m["ho"].argmax(1) == y)), "insample": True})
+    rows.append({"setting": f"{n} · {m['views']}-view chosen (raw)", "cv_acc": float(np.mean(m["ho"].argmax(1) == y)), "insample": True})
     single[n] = cv_eval([n], USE_TEXT_PRIOR)
     rows.append({"setting": f"{n} · calibrated (+prior)", "cv_acc": single[n][0], "cv_se": single[n][1], "cv_nll": single[n][2]})
 if len(members) > 1:
     eq = lsm(sum(m["ho"] for m in members.values()) / len(members))
     rows.append({"setting": "equal-weight average (raw)", "cv_acc": float(np.mean(eq.argmax(1) == y)), "insample": True})
 
-# greedy backward elimination on CV log-loss
+# greedy backward elimination on CV log-loss (unshrunk weights)
 names = list(members)
 cur = cv_eval(names, USE_TEXT_PRIOR)
 rows.append({"setting": f"weighted blend · all {len(names)}", "cv_acc": cur[0], "cv_se": cur[1], "cv_nll": cur[2]})
@@ -183,6 +238,17 @@ while len(names) > 1:
         rows.append({"setting": f"weighted blend · without {drop}", "cv_acc": cur[0], "cv_se": cur[1], "cv_nll": cur[2]})
     else:
         break
+# Shrinkage toward uniform weights, chosen with the 1-SE rule: the most uniform lam whose CV log-loss is within one
+# standard error of the best lam (prefer the simpler, more robust blend when the data cannot tell them apart).
+LAM = 1.0
+if len(names) > 1:
+    by_lam = {lam: cv_eval(names, USE_TEXT_PRIOR, lam) for lam in SHRINK_GRID}
+    best_lam = min(by_lam, key=lambda l: by_lam[l][2])
+    LAM = min(l for l in SHRINK_GRID if by_lam[l][2] <= by_lam[best_lam][2] + by_lam[best_lam][3])
+    for lam, r in by_lam.items():
+        rows.append({"setting": f"blend shrink lam={lam}" + (" <- chosen (1-SE)" if lam == LAM else ""),
+                     "cv_acc": r[0], "cv_se": r[1], "cv_nll": r[2]})
+    cur = by_lam[LAM]
 best_single = max(single, key=lambda n: (single[n][0], -single[n][2]))
 if len(names) > 1 and cur[0] < single[best_single][0]:
     print(f"blend CV acc {cur[0]:.4f} < best single {best_single} {single[best_single][0]:.4f} -> shipping the single member")
@@ -190,7 +256,7 @@ if len(names) > 1 and cur[0] < single[best_single][0]:
 ablation = pd.DataFrame(rows)
 ablation.to_csv(OUT / "ensemble_ablation.csv", index=False)
 display(ablation.round(4))
-print("final members:", names, "| CV acc %.4f ± %.4f | CV nll %.4f" % cur)
+print("final members:", names, f"| shrink lam {LAM} | CV acc %.4f ± %.4f | CV nll %.4f" % cur[:3])
 
 # %% [markdown]
 # ## 5 · Final fit, per-type check and submission
@@ -198,7 +264,7 @@ print("final members:", names, "| CV acc %.4f ± %.4f | CV nll %.4f" % cur)
 
 # %%
 LP_ho = np.stack([members[n]["ho"] for n in names]); LP_te = np.stack([members[n]["te"] for n in names])
-theta = fit_blend(LP_ho, prior_ho if USE_TEXT_PRIOR else None, np.arange(len(y)))
+theta = shrink(fit_blend(LP_ho, prior_ho if USE_TEXT_PRIOR else None, np.arange(len(y))), len(names), LAM)
 s_ho = blend_scores(theta, LP_ho, prior_ho if USE_TEXT_PRIOR else None)
 s_te = blend_scores(theta, LP_te, prior_te if USE_TEXT_PRIOR else None)
 a = theta[:len(names)]
@@ -217,8 +283,8 @@ pred = [LETTERS[i] for i in s_te.argmax(1)]
 sub = pd.DataFrame({"id": submission_ids, "answer": pred})
 assert len(sub) == len(test_rows) and sub.id.tolist() == submission_ids and sub.answer.isin(list(LETTERS)).all()
 sub.to_csv(OUT / "submission.csv", index=False)
-json.dump({"members": weights, "alpha_text_prior": alpha, "use_text_prior": USE_TEXT_PRIOR,
-           "cv": {"acc": cur[0], "se": cur[1], "nll": cur[2], "splits": CV_SPLITS, "repeats": CV_REPEATS},
+json.dump({"members": weights, "alpha_text_prior": alpha, "use_text_prior": USE_TEXT_PRIOR, "view_choice": view_choice,
+           "cv": {"acc": cur[0], "se": cur[1], "nll": cur[2], "splits": CV_SPLITS, "repeats": CV_REPEATS}, "shrink_lambda": LAM,
            "rejected": rejected, "created": time.strftime("%Y-%m-%d %H:%M:%S")},
           open(OUT / "ensemble_weights.json", "w"), indent=1, default=str)
 np.savez_compressed(OUT / "ensemble_scores.npz", holdout=s_ho, test=s_te, holdout_ids=np.array(ho_ids), test_ids=np.array(submission_ids))

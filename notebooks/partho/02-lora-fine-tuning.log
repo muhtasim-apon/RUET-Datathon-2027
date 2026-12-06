@@ -1,0 +1,215 @@
+8.6s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.6s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.6s 3 0.00s - to python to disable frozen modules.
+8.6s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.3s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.3s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.3s 7 0.00s - to python to disable frozen modules.
+9.3s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+27.5s 9 Installed: ['transformers==5.13.0', 'peft==0.22.0', 'bitsandbytes']
+46.2s 10 transformers 5.13.0 | peft 0.22.0 | torch 2.11.0+cu130 | GPUs: ['Tesla T4', 'Tesla T4']
+50.2s 11 DATA = /kaggle/input/competitions/ruet-cse-fest-2-k-27-datathon
+50.2s 12 train=2676  val=300  test=3947
+61.1s 13 No HF_TOKEN secret (only needed for gated models like Gemma): BackendError
+61.2s 14 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+61.2s 15 
+61.2s 16 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+155.4s 17 [transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+155.4s 18 
+155.4s 19 [transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+208.4s 20 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+208.4s 21 warnings.warn(
+208.4s 22 
+208.4s 23 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+208.4s 24 warnings.warn(
+208.7s 25 trainable params: 29,097,984 || all params: 9,438,911,728 || trainable%: 0.3083
+208.7s 26 GPU0: 6.8 GiB used of 14.6
+208.7s 27 GPU1: 10.8 GiB used of 14.6
+264.6s 28 /tmp/ipykernel_24/3335022872.py:53: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+264.6s 29 opt.zero_grad(set_to_none=True); sched.step(); step += 1
+264.6s 30 
+264.6s 31 /tmp/ipykernel_24/3335022872.py:53: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+264.6s 32 opt.zero_grad(set_to_none=True); sched.step(); step += 1
+467.6s 33 step 5/335  loss 0.875  train-acc 60%  lr 3.8e-05  6.5 s/question  ~4.7 h left
+732.2s 34 step 10/335  loss 1.033  train-acc 65%  lr 6.9e-05  6.5 s/question  ~4.7 h left
+981.7s 35 step 15/335  loss 0.943  train-acc 65%  lr 1.0e-04  6.4 s/question  ~4.6 h left
+1243.0s 36 step 20/335  loss 0.993  train-acc 57%  lr 9.9e-05  6.5 s/question  ~4.5 h left
+1504.3s 37 step 25/335  loss 0.704  train-acc 72%  lr 9.7e-05  6.5 s/question  ~4.5 h left
+1758.2s 38 step 30/335  loss 0.859  train-acc 65%  lr 9.6e-05  6.5 s/question  ~4.4 h left
+2014.3s 39 step 35/335  loss 0.964  train-acc 65%  lr 9.4e-05  6.4 s/question  ~4.3 h left
+2266.9s 40 step 40/335  loss 0.800  train-acc 65%  lr 9.2e-05  6.4 s/question  ~4.2 h left
+2517.4s 41 step 45/335  loss 0.890  train-acc 65%  lr 9.1e-05  6.4 s/question  ~4.1 h left
+2764.8s 42 step 50/335  loss 0.766  train-acc 70%  lr 8.9e-05  6.4 s/question  ~4.0 h left
+3023.4s 43 step 55/335  loss 1.115  train-acc 62%  lr 8.8e-05  6.4 s/question  ~4.0 h left
+3275.5s 44 step 60/335  loss 0.807  train-acc 72%  lr 8.6e-05  6.4 s/question  ~3.9 h left
+3537.6s 45 step 65/335  loss 0.676  train-acc 68%  lr 8.5e-05  6.4 s/question  ~3.8 h left
+3789.4s 46 step 70/335  loss 0.899  train-acc 65%  lr 8.3e-05  6.4 s/question  ~3.8 h left
+4035.8s 47 step 75/335  loss 0.998  train-acc 65%  lr 8.2e-05  6.4 s/question  ~3.7 h left
+4293.6s 48 step 80/335  loss 0.929  train-acc 62%  lr 8.0e-05  6.4 s/question  ~3.6 h left
+4545.9s 49 step 85/335  loss 0.779  train-acc 70%  lr 7.8e-05  6.4 s/question  ~3.5 h left
+4796.2s 50 step 90/335  loss 0.706  train-acc 68%  lr 7.7e-05  6.4 s/question  ~3.5 h left
+5030.7s 51 step 95/335  loss 0.723  train-acc 75%  lr 7.5e-05  6.3 s/question  ~3.4 h left
+5271.7s 52 step 100/335  loss 0.929  train-acc 60%  lr 7.4e-05  6.3 s/question  ~3.3 h left
+5525.7s 53 step 105/335  loss 0.844  train-acc 62%  lr 7.2e-05  6.3 s/question  ~3.2 h left
+5777.4s 54 step 110/335  loss 0.598  train-acc 78%  lr 7.1e-05  6.3 s/question  ~3.2 h left
+6026.9s 55 step 115/335  loss 0.855  train-acc 60%  lr 6.9e-05  6.3 s/question  ~3.1 h left
+6287.8s 56 step 120/335  loss 0.768  train-acc 75%  lr 6.7e-05  6.3 s/question  ~3.0 h left
+6523.9s 57 step 125/335  loss 0.769  train-acc 72%  lr 6.6e-05  6.3 s/question  ~2.9 h left
+6771.6s 58 step 130/335  loss 0.827  train-acc 65%  lr 6.4e-05  6.3 s/question  ~2.9 h left
+7018.0s 59 step 135/335  loss 0.618  train-acc 75%  lr 6.3e-05  6.3 s/question  ~2.8 h left
+7265.4s 60 step 140/335  loss 0.890  train-acc 72%  lr 6.1e-05  6.3 s/question  ~2.7 h left
+7509.6s 61 step 145/335  loss 0.895  train-acc 70%  lr 6.0e-05  6.3 s/question  ~2.7 h left
+7753.3s 62 step 150/335  loss 0.924  train-acc 65%  lr 5.8e-05  6.3 s/question  ~2.6 h left
+8004.1s 63 step 155/335  loss 0.818  train-acc 65%  lr 5.6e-05  6.3 s/question  ~2.5 h left
+8265.9s 64 step 160/335  loss 0.678  train-acc 75%  lr 5.5e-05  6.3 s/question  ~2.4 h left
+8527.2s 65 step 165/335  loss 0.882  train-acc 65%  lr 5.3e-05  6.3 s/question  ~2.4 h left
+8764.6s 66 step 170/335  loss 0.907  train-acc 60%  lr 5.2e-05  6.3 s/question  ~2.3 h left
+9009.0s 67 step 175/335  loss 0.859  train-acc 65%  lr 5.0e-05  6.3 s/question  ~2.2 h left
+9254.8s 68 step 180/335  loss 0.907  train-acc 65%  lr 4.9e-05  6.3 s/question  ~2.2 h left
+9506.3s 69 step 185/335  loss 0.741  train-acc 72%  lr 4.7e-05  6.3 s/question  ~2.1 h left
+9752.5s 70 step 190/335  loss 0.544  train-acc 80%  lr 4.5e-05  6.3 s/question  ~2.0 h left
+9997.9s 71 step 195/335  loss 1.025  train-acc 57%  lr 4.4e-05  6.3 s/question  ~1.9 h left
+10241.5s 72 step 200/335  loss 0.664  train-acc 75%  lr 4.2e-05  6.3 s/question  ~1.9 h left
+10491.4s 73 step 205/335  loss 0.939  train-acc 72%  lr 4.1e-05  6.3 s/question  ~1.8 h left
+10744.7s 74 step 210/335  loss 0.635  train-acc 78%  lr 3.9e-05  6.3 s/question  ~1.7 h left
+10995.4s 75 step 215/335  loss 0.577  train-acc 80%  lr 3.8e-05  6.3 s/question  ~1.7 h left
+11261.2s 76 step 220/335  loss 0.966  train-acc 72%  lr 3.6e-05  6.3 s/question  ~1.6 h left
+11510.4s 77 step 225/335  loss 0.789  train-acc 68%  lr 3.4e-05  6.3 s/question  ~1.5 h left
+11765.1s 78 step 230/335  loss 0.426  train-acc 82%  lr 3.3e-05  6.3 s/question  ~1.5 h left
+11999.6s 79 step 235/335  loss 0.770  train-acc 68%  lr 3.1e-05  6.3 s/question  ~1.4 h left
+12247.1s 80 step 240/335  loss 0.709  train-acc 65%  lr 3.0e-05  6.3 s/question  ~1.3 h left
+12500.0s 81 step 245/335  loss 0.496  train-acc 80%  lr 2.8e-05  6.3 s/question  ~1.2 h left
+12752.1s 82 step 250/335  loss 0.512  train-acc 80%  lr 2.7e-05  6.3 s/question  ~1.2 h left
+12998.7s 83 step 255/335  loss 0.655  train-acc 72%  lr 2.5e-05  6.3 s/question  ~1.1 h left
+13234.0s 84 step 260/335  loss 0.429  train-acc 85%  lr 2.4e-05  6.3 s/question  ~1.0 h left
+13479.5s 85 step 265/335  loss 0.800  train-acc 72%  lr 2.2e-05  6.3 s/question  ~1.0 h left
+13743.7s 86 step 270/335  loss 0.717  train-acc 75%  lr 2.0e-05  6.3 s/question  ~0.9 h left
+13983.1s 87 step 275/335  loss 0.807  train-acc 60%  lr 1.9e-05  6.3 s/question  ~0.8 h left
+14227.5s 88 step 280/335  loss 0.633  train-acc 72%  lr 1.7e-05  6.3 s/question  ~0.8 h left
+14473.4s 89 step 285/335  loss 0.700  train-acc 78%  lr 1.6e-05  6.3 s/question  ~0.7 h left
+14725.2s 90 step 290/335  loss 0.916  train-acc 65%  lr 1.4e-05  6.3 s/question  ~0.6 h left
+14971.9s 91 step 295/335  loss 0.909  train-acc 62%  lr 1.3e-05  6.3 s/question  ~0.5 h left
+15221.5s 92 step 300/335  loss 0.657  train-acc 78%  lr 1.1e-05  6.3 s/question  ~0.5 h left
+15463.3s 93 step 305/335  loss 0.990  train-acc 65%  lr 9.4e-06  6.3 s/question  ~0.4 h left
+15708.5s 94 step 310/335  loss 0.427  train-acc 78%  lr 7.8e-06  6.2 s/question  ~0.3 h left
+15966.2s 95 step 315/335  loss 0.625  train-acc 70%  lr 6.3e-06  6.3 s/question  ~0.3 h left
+16218.8s 96 step 320/335  loss 0.386  train-acc 85%  lr 4.7e-06  6.3 s/question  ~0.2 h left
+16486.1s 97 step 325/335  loss 0.812  train-acc 70%  lr 3.1e-06  6.3 s/question  ~0.1 h left
+16728.9s 98 step 330/335  loss 0.760  train-acc 65%  lr 1.6e-06  6.3 s/question  ~0.1 h left
+16956.9s 99 step 335/335  loss 0.938  train-acc 61%  lr 0.0e+00  6.3 s/question  ~0.0 h left
+16958.2s 100 training done; adapter in /kaggle/working/lora_adapter_qwen35_9b_lora | OOM-skipped: 0
+17149.9s 101 val[id] 100/300  3.2 min  (~6 min left)
+17348.4s 102 val[id] 200/300  6.5 min  (~3 min left)
+17553.2s 103 val[id] 300/300  9.9 min  (~0 min left)
+17747.5s 104 val[rev] 100/300  3.2 min  (~6 min left)
+17945.2s 105 val[rev] 200/300  6.5 min  (~3 min left)
+18148.9s 106 val[rev] 300/300  9.9 min  (~0 min left)
+18148.9s 107 
+18148.9s 108 === qwen35_9b_lora: validation accuracy = 77.33%  (n=300, 95% CI ±4.7 pts)
+18148.9s 109 mean  count
+18148.9s 110 cat
+18148.9s 111 other      78.4     97
+18148.9s 112 OCR/text   77.0     74
+18148.9s 113 spatial    80.0     45
+18148.9s 114 knowledge  71.4     28
+18148.9s 115 action     81.5     27
+18148.9s 116 color      92.9     14
+18148.9s 117 place      40.0     10
+18148.9s 118 count      80.0      5
+18148.9s 119 
+18148.9s 120 zero-shot baseline 68.33%  ->  fine-tuned 77.33%  (+9.0 pts)
+18342.8s 121 test[id] 100/3947  3.2 min  (~124 min left)
+18535.8s 122 test[id] 200/3947  6.4 min  (~121 min left)
+18733.6s 123 test[id] 300/3947  9.7 min  (~118 min left)
+18925.3s 124 test[id] 400/3947  12.9 min  (~115 min left)
+19120.5s 125 test[id] 500/3947  16.2 min  (~112 min left)
+19317.5s 126 test[id] 600/3947  19.5 min  (~109 min left)
+19513.2s 127 test[id] 700/3947  22.7 min  (~105 min left)
+19710.5s 128 test[id] 800/3947  26.0 min  (~102 min left)
+19912.8s 129 test[id] 900/3947  29.4 min  (~100 min left)
+20111.4s 130 test[id] 1000/3947  32.7 min  (~96 min left)
+20311.4s 131 test[id] 1100/3947  36.0 min  (~93 min left)
+20512.3s 132 test[id] 1200/3947  39.4 min  (~90 min left)
+20701.2s 133 test[id] 1300/3947  42.5 min  (~87 min left)
+20893.8s 134 test[id] 1400/3947  45.7 min  (~83 min left)
+21084.7s 135 test[id] 1500/3947  48.9 min  (~80 min left)
+21281.9s 136 test[id] 1600/3947  52.2 min  (~77 min left)
+21476.9s 137 test[id] 1700/3947  55.5 min  (~73 min left)
+21667.3s 138 test[id] 1800/3947  58.6 min  (~70 min left)
+21863.1s 139 test[id] 1900/3947  61.9 min  (~67 min left)
+22057.8s 140 test[id] 2000/3947  65.1 min  (~63 min left)
+22087.6s 141 /usr/local/lib/python3.13/dist-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+22087.6s 142 warnings.warn(
+22087.6s 143 
+22087.6s 144 /usr/local/lib/python3.13/dist-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+22087.6s 145 warnings.warn(
+22246.9s 146 test[id] 2100/3947  68.3 min  (~60 min left)
+22431.3s 147 test[id] 2200/3947  71.4 min  (~57 min left)
+22622.2s 148 test[id] 2300/3947  74.6 min  (~53 min left)
+22819.7s 149 test[id] 2400/3947  77.8 min  (~50 min left)
+23013.7s 150 test[id] 2500/3947  81.1 min  (~47 min left)
+23203.3s 151 test[id] 2600/3947  84.2 min  (~44 min left)
+23392.5s 152 test[id] 2700/3947  87.4 min  (~40 min left)
+23583.8s 153 test[id] 2800/3947  90.6 min  (~37 min left)
+23779.6s 154 test[id] 2900/3947  93.8 min  (~34 min left)
+23968.6s 155 test[id] 3000/3947  97.0 min  (~31 min left)
+24160.4s 156 test[id] 3100/3947  100.2 min  (~27 min left)
+24357.9s 157 test[id] 3200/3947  103.5 min  (~24 min left)
+24554.3s 158 test[id] 3300/3947  106.8 min  (~21 min left)
+24740.9s 159 test[id] 3400/3947  109.9 min  (~18 min left)
+24940.3s 160 test[id] 3500/3947  113.2 min  (~14 min left)
+25135.4s 161 test[id] 3600/3947  116.4 min  (~11 min left)
+25328.8s 162 test[id] 3700/3947  119.7 min  (~8 min left)
+25525.2s 163 test[id] 3800/3947  122.9 min  (~5 min left)
+25722.1s 164 test[id] 3900/3947  126.2 min  (~2 min left)
+25813.5s 165 test[id] 3947/3947  127.7 min  (~0 min left)
+26004.3s 166 test[rev] 100/3947  3.2 min  (~122 min left)
+26195.5s 167 test[rev] 200/3947  6.4 min  (~119 min left)
+26391.7s 168 test[rev] 300/3947  9.6 min  (~117 min left)
+26580.9s 169 test[rev] 400/3947  12.8 min  (~113 min left)
+26774.1s 170 test[rev] 500/3947  16.0 min  (~110 min left)
+26969.8s 171 test[rev] 600/3947  19.3 min  (~108 min left)
+27164.0s 172 test[rev] 700/3947  22.5 min  (~104 min left)
+27360.4s 173 test[rev] 800/3947  25.8 min  (~101 min left)
+27561.2s 174 test[rev] 900/3947  29.1 min  (~99 min left)
+27758.0s 175 test[rev] 1000/3947  32.4 min  (~96 min left)
+27956.3s 176 test[rev] 1100/3947  35.7 min  (~92 min left)
+28155.4s 177 test[rev] 1200/3947  39.0 min  (~89 min left)
+28343.1s 178 test[rev] 1300/3947  42.2 min  (~86 min left)
+28534.7s 179 test[rev] 1400/3947  45.4 min  (~83 min left)
+28724.9s 180 test[rev] 1500/3947  48.5 min  (~79 min left)
+28921.7s 181 test[rev] 1600/3947  51.8 min  (~76 min left)
+29116.3s 182 test[rev] 1700/3947  55.0 min  (~73 min left)
+29305.7s 183 test[rev] 1800/3947  58.2 min  (~69 min left)
+29500.7s 184 test[rev] 1900/3947  61.5 min  (~66 min left)
+29694.9s 185 test[rev] 2000/3947  64.7 min  (~63 min left)
+29882.5s 186 test[rev] 2100/3947  67.8 min  (~60 min left)
+30067.1s 187 test[rev] 2200/3947  70.9 min  (~56 min left)
+30258.0s 188 test[rev] 2300/3947  74.1 min  (~53 min left)
+30455.3s 189 test[rev] 2400/3947  77.4 min  (~50 min left)
+30649.6s 190 test[rev] 2500/3947  80.6 min  (~47 min left)
+30839.1s 191 test[rev] 2600/3947  83.8 min  (~43 min left)
+31028.8s 192 test[rev] 2700/3947  86.9 min  (~40 min left)
+31219.4s 193 test[rev] 2800/3947  90.1 min  (~37 min left)
+31415.3s 194 test[rev] 2900/3947  93.4 min  (~34 min left)
+31603.9s 195 test[rev] 3000/3947  96.5 min  (~30 min left)
+31795.3s 196 test[rev] 3100/3947  99.7 min  (~27 min left)
+31992.7s 197 test[rev] 3200/3947  103.0 min  (~24 min left)
+32187.8s 198 test[rev] 3300/3947  106.2 min  (~21 min left)
+32373.4s 199 test[rev] 3400/3947  109.3 min  (~18 min left)
+32570.7s 200 test[rev] 3500/3947  112.6 min  (~14 min left)
+32763.9s 201 test[rev] 3600/3947  115.8 min  (~11 min left)
+32955.3s 202 test[rev] 3700/3947  119.0 min  (~8 min left)
+33150.2s 203 test[rev] 3800/3947  122.3 min  (~5 min left)
+33346.7s 204 test[rev] 3900/3947  125.6 min  (~2 min left)
+33437.8s 205 test[rev] 3947/3947  127.1 min  (~0 min left)
+33437.9s 206 wrote /kaggle/working/submission.csv {'C': 876, 'B': 856, 'D': 804, 'A': 754, 'E': 657}
+33437.9s 207 wrote /kaggle/working/submission_qwen35_9b_lora.csv {'C': 876, 'B': 856, 'D': 804, 'A': 754, 'E': 657}
+33444.7s 208 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+33444.7s 209 cells[i][c] = re.sub('\\\\\|', '|', cell)
+33444.8s 210 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+33444.8s 211 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+33445.7s 212 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+33445.8s 213 [NbConvertApp] Writing 211292 bytes to __notebook__.ipynb
+33448.4s 214 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+33449.0s 215 [NbConvertApp] Writing 532072 bytes to __results__.html
