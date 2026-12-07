@@ -285,13 +285,14 @@ class VLM:
 
 
 @torch.no_grad()
-def predict_views(vlm, rows, root, max_side, n_views=5, batch_size=4, deadline=None, log=print, view_ids=None):
+def predict_views(vlm, rows, root, max_side, n_views=5, batch_size=4, deadline=None, log=print, view_ids=None, partial=None):
     """Cyclic option-permutation TTA. View k shows original option (j+k)%5 at position j.
     Returns log-probs (N, V, 5) in ORIGINAL option order."""
     vlm.model.eval()
     N = len(rows)
     view_ids = list(range(n_views)) if view_ids is None else list(view_ids)
     views, t_start = [], time.time()
+    bad, max_bad = [], max(3, N // 100)              # a rare unusable row gets uniform scores; a broken model still stops
     for n_done, k in enumerate(view_ids):
         if n_done > 0 and deadline is not None:
             per_view = (time.time() - t_start) / n_done
@@ -312,12 +313,21 @@ def predict_views(vlm, rows, root, max_side, n_views=5, batch_size=4, deadline=N
                     raise
                 bs = max(1, bs // 2); log(f"OOM -> batch {bs}"); continue
             if not np.isfinite(lp).all():
-                raise FloatingPointError("Non-finite letter scores (fp16 overflow?)")
+                # one overflowing row can spread through the padding: rescore the rows one at a time
+                lp = np.concatenate([torch.log_softmax(vlm.letter_logits(vlm.encode([r], [perm], root, max_side)), dim=-1).cpu().numpy()
+                                     for r in batch])
+                for b in np.where(~np.isfinite(lp).all(1))[0]:
+                    bad.append(batch[b]["id"]); lp[b] = math.log(0.2)
+                    log(f"non-finite scores for {batch[b]['id']} -> uniform ({len(bad)} so far)")
+                if len(bad) > max_bad:
+                    raise FloatingPointError("Too many non-finite letter scores (fp16 overflow?)")
             for b in range(len(batch)):
                 out[i + b, perm] = lp[b]
             i += len(batch)
             if (i // bs) % 100 == 0 or i == N:
                 log(f"view {k}: {i}/{N} ({time.time()-t_start:.0f}s)")
+                if partial:                           # finished rows survive a crash or a session timeout
+                    np.savez_compressed(partial, logp=out[:i], view=k, ids=np.array([r["id"] for r in rows[:i]]))
         views.append(out)
     return np.stack(views, axis=1)
 
@@ -432,7 +442,8 @@ try:
         vlm.prompt = sp.get("prompt", "bn")
         rows = [by_id[i] for i in sp["ids"]]
         t = time.time()
-        lp = on.predict_views(vlm, rows, data, task["max_side"], batch_size=task["batch"], log=log, view_ids=sp["view_ids"])
+        lp = on.predict_views(vlm, rows, data, task["max_side"], batch_size=task["batch"], log=log, view_ids=sp["view_ids"],
+                              partial=task["out_prefix"] + f"_{sp['name']}_partial.npz")
         res["splits"][sp["name"]] = {"seconds": time.time() - t, "n": len(rows), "views": lp.shape[1]}
         np.save(task["out_prefix"] + f"_{sp['name']}.npy", lp)
     res["peak_mem_gb"] = [round(torch.cuda.max_memory_allocated(i) / 2**30, 2) for i in range(torch.cuda.device_count())]
@@ -580,7 +591,7 @@ if member is not None:
                  [{"name": "test", "rows": test_rows_run, "view_ids": list(range(V)), "prompt": prompt}]
         out, meta = run_candidate(member, splits)
         if out is None:
-            print("member run FAILED:", meta)
+            raise RuntimeError(f"member run FAILED: {meta} (finished rows are in work/*_partial.npz)")
         else:
             ho = out.get("holdout")
             if have0:

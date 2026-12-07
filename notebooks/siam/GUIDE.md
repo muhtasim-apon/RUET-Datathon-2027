@@ -1,10 +1,10 @@
 # Siam: Gemma-4-31B LoRA run (`03-gemma31b-lora.ipynb`)
 
 ## Why this run matters
-- Our best public score is **0.7730** (two Qwen3.5-9B LoRA runs blended). The top-20 cutoff is about 0.80 and #1 is 0.874.
+- Our best public score is **0.7730** (two Qwen3.5-9B LoRA runs blended). The top-20 cutoff is 0.820 (7 Dec) and #1 is 0.874.
 - Our bake-off on the team's 300 held-out questions measured **Gemma-4-31B at 78.7% with no training**. That is already better than our fine-tuned 9B.
 - The same LoRA recipe added +9 points to the 9B. This run fine-tunes Gemma-31B, and it is the team's main chance at 0.84+.
-- It needs about 11–20 GPU hours, and only your account has enough quota.
+- It needs about 9.5 GPU hours (measured in a test run on 7 Dec: 8.1 s per training question, no memory errors). Check that you have at least 10 h left before starting.
 
 ## Step 1: create the notebook (about 5 minutes)
 1. Go to kaggle.com → **Create → Notebook**.
@@ -29,11 +29,11 @@
 - Send Apon the notebook link.
 - Share with our team only. Rules forbid sharing with other teams.
 
-## What happens next (about 11 h)
+## What happens next (about 9.5 h)
 | Time from start | What happens |
 |---|---|
 | 0–10 min | Installs packages and loads Gemma-31B in 4-bit |
-| ~10 min – ~9 h | Trains on 2,676 questions; prints `step N/335 … s/question … h left` every 5 steps |
+| ~10 min – ~6.2 h | Trains on 2,676 questions; prints `step N/335 … s/question … h left` every 5 steps |
 | then ~25 min | Scores the 300 held-out questions; prints `fine-tuned XX.XX%` |
 | then ~2.7 h per pass | Test predictions (1 or 2 option orders, whatever fits before 11.5 h) |
 | end | Writes `probs_gemma4_31b_lora.npz`, `submission.csv` and the LoRA adapter |
@@ -51,9 +51,9 @@ It copies the saved checkpoint, continues exactly where it stopped, then scores 
 ## Please don't
 - Change `TAG`, `SEED`, `LR`, `LORA_R`, `ACCUM`, `EPOCHS` or `MAX_SIDE`. The resume step refuses mismatched settings.
 - Start other GPU notebooks on your account while this runs (2-session limit, weekly quota).
-- Submit its `submission.csv` yourself. Apon blends it with the other runs first, so we use the 5 daily submissions well.
+- Submit its `submission.csv` yourself. Apon blends it with the other runs first, because we only have a few submissions each day.
 
 ## If something goes wrong
-- **The run shows "Error" or "Failed":** send Apon the link. He reads the log and sends a fixed notebook.
+- **The run shows "Error" or "Failed":** send Apon the link. Apon will check the log and send a fixed notebook.
 - **Many `OOM` or `non-finite loss` lines appear in the log:** send Apon the link. A few are harmless; many mean we change a setting.
 - **Queued for a long time:** normal at busy hours, and queued time uses no quota. Just wait.

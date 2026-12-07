@@ -6,8 +6,8 @@ Apon's runs use the Kaggle account `muhtasimsyed001`. Only about 6–8 GPU h are
 | Notebook | Folder | Purpose | Status |
 |---|---|---|---|
 | Onneshon 9B LoRA s11 | `onneshon_9b_lora_s11/` (this folder) | Qwen3.5-9B fp16 LoRA, seed 11, r32 (Partho's recipe) | Done: val 76.33%; blended with Partho's run → public **0.7730** |
-| Onneshon Model Selection | `../onneshon_selection/` | Bake-off (v6 done) / Gemma-31B zero-shot member (v7, cancelled for now) | v6: Gemma-31B 78.7% zero-shot |
-| Onneshon Big LoRA | `../onneshon_big_lora/` | 30-min smoke test of Siam's Gemma-31B LoRA notebook | Queued |
+| Onneshon Model Selection | `onneshon_selection/` (this folder) | Bake-off (v6 done) / Gemma-31B zero-shot member (v8) | v6: Gemma-31B 78.7% zero-shot; v8 queued 7 Dec, 16:22 |
+| Onneshon Big LoRA | `../onneshon_big_lora/` | 30-min smoke test of Siam's Gemma-31B LoRA notebook | Passed |
 | Onneshon Weighted Ensemble | `../onneshon_ensemble/` | CPU blend of all runs → `submission.csv` (no GPU quota) | Run after each new run finishes |
 
 ## Order of runs

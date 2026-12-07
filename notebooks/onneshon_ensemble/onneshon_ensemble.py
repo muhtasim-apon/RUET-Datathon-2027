@@ -94,6 +94,7 @@ def read_member(f):
     if {"val_ids", "val_logp", "test_ids", "test_logp"} <= set(z.files):
         info = {"model": str(z["model_id"]) if "model_id" in z.files else "?", "format": "teammate",
                 "perms": [str(x) for x in z["perms"]] if "perms" in z.files else []}
+        info["group"] = info["model"].rstrip("/").split("/")[-1] + "-lora" if info["model"] != "?" else None   # one weight per model family
         if len(z["val_ids"]) == 0:
             info["train_on_full"] = True                      # TRAIN_ON_ALL run: no holdout scores
         return (z["val_logp"][:, None, :], z["test_logp"][:, None, :], z["val_ids"], z["test_ids"], info,
