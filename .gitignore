@@ -7,6 +7,7 @@
 !/LICENSE
 !/.claude/
 !/notebooks/
+!/partho/
 
 # Never commit local Claude settings or notebook run outputs
 /.claude/settings.local.json
@@ -14,3 +15,8 @@ notebooks/**/output/
 notebooks/**/*.npz
 notebooks/**/.ipynb_checkpoints/
 __pycache__/
+
+# Too large for GitHub (>100 MB)
+partho/**/results*.zip
+partho/**/*.pt
+partho/**/adapter_model.safetensors
