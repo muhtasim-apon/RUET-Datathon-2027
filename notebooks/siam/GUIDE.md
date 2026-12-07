@@ -1,5 +1,7 @@
 # Siam: Gemma-4-31B LoRA run (`03-gemma31b-lora.ipynb`)
 
+> **DONE** (8 Dec, 06:17 BDT). Nothing more to do here. Your next task is in `OFFLINE_GUIDE.md`.
+
 ## Why this run matters
 - Our best public score is **0.7730** (two Qwen3.5-9B LoRA runs blended). The top-20 cutoff is 0.820 (7 Dec) and #1 is 0.874.
 - Our bake-off on the team's 300 held-out questions measured **Gemma-4-31B at 78.7% with no training**. That is already better than our fine-tuned 9B.

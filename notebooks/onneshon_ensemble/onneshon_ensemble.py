@@ -23,7 +23,7 @@
 # %%
 import os, json, csv, glob, collections, time, random
 from pathlib import Path
-import numpy as np, pandas as pd
+import joblib, numpy as np, pandas as pd
 from IPython.display import display
 from scipy.optimize import minimize
 from sklearn.model_selection import train_test_split, RepeatedStratifiedKFold
@@ -336,6 +336,7 @@ json.dump({"members": weights, "alpha_text_prior": alpha, "use_text_prior": USE_
            "cv": {"acc": cur[0], "se": cur[1], "nll": cur[2], "splits": CV_SPLITS, "repeats": CV_REPEATS}, "shrink_lambda": LAM,
            "rejected": rejected, "budget": budget, "orders": ORDERS, "created": time.strftime("%Y-%m-%d %H:%M:%S")},
           open(OUT / "ensemble_weights.json", "w"), indent=1, default=str)
+joblib.dump({"vec_o": vec_o, "vec_qo": vec_qo, "clf": text_clf}, OUT / "text_prior.joblib", compress=3)   # frozen prior for the offline notebook
 np.savez_compressed(OUT / "ensemble_scores.npz", holdout=s_ho, test=s_te, holdout_ids=np.array(ho_ids), test_ids=np.array(submission_ids))
 print("wrote submission.csv |", sub.answer.value_counts(normalize=True).sort_index().round(3).to_dict())
 

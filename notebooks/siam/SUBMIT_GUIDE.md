@@ -1,5 +1,7 @@
 # Siam: run the final blend on Kaggle and submit it
 
+> **Already submitted** on 8 Dec, 06:54 BDT, from Apon's run of the same notebook: public 0.8607. Do not submit it again (same answers, same score).
+
 Notebook: `05-ensemble-submit.ipynb`. CPU only, about 2 minutes, no GPU hours. It blends your trained Gemma-31B with the three 9B runs.
 Run it on **Kaggle**, not on a PC (rulebook section 4).
 
