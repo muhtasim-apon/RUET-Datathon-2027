@@ -3,7 +3,7 @@
 # ### RUET CSE Fest 2K27 AI Datathon: combining every model (ours and teammates') with cross-validated weights
 #
 # **Inputs.** The outputs of member notebooks attached under *Add Input → Notebook output*. Any folder that contains a `probs.npz` following the **ensemble contract** joins:
-# `holdout (N_ho, V, 5)` and `test (N_te, V, 5)` log-probs in the original option order, plus `holdout_ids` and `test_ids`, all on the **shared holdout** (`split.csv`, seed 42, 15%).
+# `holdout (N_ho, V, 5)` and `test (N_te, V, 5)` log-probs in the original option order, plus `holdout_ids` and `test_ids`, all on the **shared holdout** (P300: 300 rows, seed 42).
 #
 # | # | Step | Detail |
 # |---|---|---|
@@ -12,12 +12,13 @@
 # | 2b | View choice | Per member, CV picks view 0 alone or the mean of the first k cyclic views (TTA hurt the 9B members in v1) |
 # | 3 | Weighted blend | Score = Σₘ aₘ·log pₘ + α·log p_text, with aₘ, α ≥ 0. The scale of aₘ also acts as a temperature. Fitted by **holdout log-loss** (L-BFGS-B, several starts) |
 # | 3b | Shrinkage + seed groups | Weights shrunk toward uniform (λ by the 1-SE rule); seed members of one recipe averaged into one member |
-# | 4 | Honest estimate | **Repeated 5-fold CV (5×5)** on the holdout. About 446 rows means in-sample numbers are optimistic |
+# | 4 | Honest estimate | **Repeated 5-fold CV (5×5)** on the holdout. Only 300 rows means in-sample numbers are optimistic |
 # | 5 | Member pruning | Greedy backward elimination on CV log-loss. Fewer members means a faster hidden-test run |
 # | 6 | Safety check | If the blend does not beat the best single member in CV, ship the best single member |
 # | 7 | Output | `submission.csv` (validated), `ensemble_weights.json` (for the frozen inference notebook), ablation table |
+# | 8 | 12 h rule | Sums the measured inference time of every model in the final blend and stops if the test set would not fit in one session |
 #
-# Runs on CPU in a few minutes. Internet is not needed.
+# Runs on CPU in a few minutes. Internet is not needed. **Run it on Kaggle**: the text prior and the weights are trained here, and all training must run in Kaggle Notebooks.
 
 # %%
 import os, json, csv, glob, collections, time, random
@@ -36,6 +37,16 @@ USE_TEXT_PRIOR = True
 CV_SPLITS, CV_REPEATS = 5, 5
 PRUNE_TOL = 0.002           # drop a member if CV log-loss worsens by less than this without it
 SHRINK_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]   # w = lam*w_fit + (1-lam)*uniform ("forecast combination puzzle": shrink toward equal)
+# RULE (rulebook section 4): the complete inference pipeline must finish in ONE 12 h session on 2x T4. LoRA runs scored
+# every question in 2 option orders; 3 runs x 2 orders + Gemma-31B needs ~15.5 h, so only the first order is used.
+ORDERS = ["id"]             # option orders used from the per-order checkpoints of the LoRA runs (holdout AND test)
+EXCLUDE = ["member_gemma4_31b"]   # zero-shot Gemma-31B: replaced by its fine-tuned version (CV also drops it when both are offered)
+# the blend needs exactly these runs: file tag -> Kaggle notebook whose output must be attached
+REQUIRED = {"gemma4_31b_lora": "siam180/03-gemma31b-lora", "qwen35_9b_lora": "parthokumarmondal/02-lora-fine-tuning",
+            "qwen35_9b_lora_v2": "parthokumarmondal/02-v2-lora-fine-tuning-of-qwen3-5-9b",
+            "qwen35_9b_lora_s11r32": "muhtasimsyed001/onneshon-9b-lora-s11"}
+SESSION_H, LOAD_H = 12.0, 0.2            # session limit; load time allowed per member (measured: Gemma-31B 0.09 h)
+SEC_PER_Q = {"gemma": 2.71, "qwen": 1.98}   # measured s/question/order on 2x T4 (slowest run of each family)
 INPUT = Path(os.environ.get("ONNESHON_INPUT", "/kaggle/input"))
 OUT = Path(os.environ.get("ONNESHON_OUT", "/kaggle/working")); OUT.mkdir(parents=True, exist_ok=True)
 
@@ -95,20 +106,42 @@ def read_member(f):
         info = {"model": str(z["model_id"]) if "model_id" in z.files else "?", "format": "teammate",
                 "perms": [str(x) for x in z["perms"]] if "perms" in z.files else []}
         info["group"] = info["model"].rstrip("/").split("/")[-1] + "-lora" if info["model"] != "?" else None   # one weight per model family
+        fam = next((k for k in SEC_PER_Q if k in info["model"].lower()), None)
+        assert fam, f"no measured speed for {info['model']}: add it to SEC_PER_Q"
+        info["s_per_question"] = SEC_PER_Q[fam] * len(ORDERS)
         if len(z["val_ids"]) == 0:
             info["train_on_full"] = True                      # TRAIN_ON_ALL run: no holdout scores
         return (z["val_logp"][:, None, :], z["test_logp"][:, None, :], z["val_ids"], z["test_ids"], info,
                 f"{f.parent.name}/{f.stem}")
     return None
 
+def one_order(f, info, H, T, hid, tid):
+    """Replace order-averaged scores by the mean over ORDERS, from ckpt_<TAG>_<val|test>_<order>.npz next to the file."""
+    if info.get("format") != "teammate" or info["perms"] == ORDERS:
+        return H, T
+    tag, out = f.stem[len("probs_"):], []
+    for split, ids in (("val", hid), ("test", tid)):
+        lps = []
+        for o in ORDERS:
+            c = np.load(f.parent / f"ckpt_{tag}_{split}_{o}.npz", allow_pickle=False)
+            assert int(c["i"]) >= len(ids) and [str(x) for x in c["ids"]] == [str(x) for x in ids], f"{tag} {split} {o}: incomplete or other ids"
+            lps.append(c["lp"])
+        assert np.isfinite(lps).all()
+        out.append(np.mean(lps, 0)[:, None, :])
+    info["perms_used"] = ORDERS
+    return out
+
 for f in sorted(set(INPUT.rglob("probs.npz")) | set(INPUT.rglob("probs_*.npz"))):
     got = read_member(f)
     if got is None:
         rejected.append((str(f), "missing arrays")); continue
     zH, zT, zhid, ztid, info, name = got
+    if any(x in name for x in EXCLUDE):
+        rejected.append((name, "in EXCLUDE")); continue
     z = {"holdout": zH, "test": zT, "holdout_ids": zhid, "test_ids": ztid}
     if info.get("train_on_full"):
         rejected.append((name, "trained on the holdout (train_on_full)")); continue
+    z["holdout"], z["test"] = one_order(f, info, zH, zT, zhid, ztid)
     hid, tid = [str(i) for i in z["holdout_ids"]], [str(i) for i in z["test_ids"]]
     if set(hid) != set(ho_ids):
         rejected.append((name, f"holdout ids differ from the shared split ({len(set(hid) & set(ho_ids))}/{len(ho_ids)} overlap)")); continue
@@ -122,7 +155,10 @@ for f in sorted(set(INPUT.rglob("probs.npz")) | set(INPUT.rglob("probs_*.npz")))
 for n, why in rejected:
     print("REJECTED", n, "->", why)
 print("members:", {n: m["views"] for n, m in members.items()})
-assert members, "No valid member outputs attached."
+found = sorted(n.split("/")[-1][len("probs_"):] for n in members)
+missing = [nb for tag, nb in REQUIRED.items() if tag not in found]
+assert not missing, f"Missing inputs. Add Input -> Notebooks -> add the output of: {missing}"
+assert found == sorted(REQUIRED), f"Unexpected or duplicate inputs: {found}"
 
 # %% [markdown]
 # ## 3 · Text-only prior (fit rows only, so it never sees the holdout)
@@ -211,7 +247,8 @@ for g, ns in groups.items():
         continue
     members[f"group:{g}"] = {"ho": lsm(np.mean([members[n]["ho"] for n in ns], 0)), "te": lsm(np.mean([members[n]["te"] for n in ns], 0)),
                              "ho_1view": lsm(np.mean([members[n]["ho_1view"] for n in ns], 0)),
-                             "views": min(members[n]["views"] for n in ns), "info": {"group": g, "seeds": ns}}
+                             "views": min(members[n]["views"] for n in ns),
+                             "info": {"group": g, "seeds": ns, "s_per_question": sum(members[n]["info"]["s_per_question"] for n in ns)}}
     for n in ns:
         members.pop(n)
     print(f"seed group {g}: averaged {ns}")
@@ -280,13 +317,24 @@ display(pd.DataFrame({"blend": pd.Series(s_ho.argmax(1) == y).groupby(qt).mean()
                       **{n: pd.Series(members[n]["ho"].argmax(1) == y).groupby(qt).mean() for n in names},
                       "n": qt.value_counts()}).round(3))
 
+def pipeline_hours(n_q):
+    """Time to run every model of the final blend one after another in one 2x T4 session."""
+    h = 0.0
+    for n in names:
+        i = members[n]["info"]
+        h += LOAD_H * len(i.get("seeds", [n])) + n_q * (i["s_per_question"] if "s_per_question" in i else i["s_per_sample_view"] * members[n]["views"]) / 3600
+    return h
+budget = {"test_questions": len(test_run), "test_hours": pipeline_hours(len(test_run)), "hidden_10k_hours": pipeline_hours(10000)}
+print("12 h rule:", {k: round(v, 2) for k, v in budget.items()}, "| the frozen hidden-test package needs a smaller blend" if budget["hidden_10k_hours"] > SESSION_H else "")
+assert budget["test_hours"] <= SESSION_H - 0.5, f"blend needs {budget['test_hours']:.1f} h for the test set: use EXCLUDE or fewer ORDERS"
+
 pred = [LETTERS[i] for i in s_te.argmax(1)]
 sub = pd.DataFrame({"id": submission_ids, "answer": pred})
 assert len(sub) == len(test_rows) and sub.id.tolist() == submission_ids and sub.answer.isin(list(LETTERS)).all()
 sub.to_csv(OUT / "submission.csv", index=False)
 json.dump({"members": weights, "alpha_text_prior": alpha, "use_text_prior": USE_TEXT_PRIOR, "view_choice": view_choice,
            "cv": {"acc": cur[0], "se": cur[1], "nll": cur[2], "splits": CV_SPLITS, "repeats": CV_REPEATS}, "shrink_lambda": LAM,
-           "rejected": rejected, "created": time.strftime("%Y-%m-%d %H:%M:%S")},
+           "rejected": rejected, "budget": budget, "orders": ORDERS, "created": time.strftime("%Y-%m-%d %H:%M:%S")},
           open(OUT / "ensemble_weights.json", "w"), indent=1, default=str)
 np.savez_compressed(OUT / "ensemble_scores.npz", holdout=s_ho, test=s_te, holdout_ids=np.array(ho_ids), test_ids=np.array(submission_ids))
 print("wrote submission.csv |", sub.answer.value_counts(normalize=True).sort_index().round(3).to_dict())

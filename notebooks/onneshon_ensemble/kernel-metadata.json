@@ -14,7 +14,7 @@
     "parthokumarmondal/02-lora-fine-tuning",
     "parthokumarmondal/02-v2-lora-fine-tuning-of-qwen3-5-9b",
     "muhtasimsyed001/onneshon-9b-lora-s11",
-    "muhtasimsyed001/onneshon-model-selection"
+    "siam180/03-gemma31b-lora"
   ],
   "competition_sources": [
     "ruet-cse-fest-2-k-27-datathon"
