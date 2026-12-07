@@ -18,3 +18,5 @@ __pycache__/
 
 # Too large for GitHub (>100 MB)
 partho/**/results*.zip
+partho/**/*.pt
+partho/**/adapter_model.safetensors
