@@ -1,3 +1,5 @@
+> **Old guide (run A is no longer needed).** Your current task is in `TRAINING_GUIDE.md`.
+
 # Taeen: Gemma-4-31B run (`04-gemma31b-zeroshot.ipynb`)
 
 ## Why we need this

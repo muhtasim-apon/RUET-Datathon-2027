@@ -1,5 +1,7 @@
 # Siam: full offline run (`06-offline-inference.ipynb`)
 
+> **Wait: don't run this now (8 Dec).** We are building a better and faster blend. This run would use about 10 of your GPU hours on the old one. Run `07-gemma-560-test` first, when Apon says so. This guide will be updated for the final version.
+
 **What it does:** answers all 3,947 test questions with our four trained models in **one session with the internet off**. This is our proof for the organizers that the whole solution follows the rules (offline, under 12 hours on 2x T4). It trains nothing.
 
 **Cost:** about 10 GPU hours. Check first that you have **at least 11 hours** left (Kaggle → your profile picture → Settings → Quotas).
