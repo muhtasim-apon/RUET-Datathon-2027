@@ -13,7 +13,9 @@
   "dataset_sources": [],
   "kernel_sources": [
     "muhtasimsyed001/onneshon-blend",
-    "muhtasimsyed001/onneshon-probe"
+    "muhtasimsyed001/onneshon-gemma-average",
+    "muhtasimsyed001/onneshon-probe-results",
+    "muhtasimsyed001/onneshon-package-2"
   ],
   "competition_sources": [],
   "model_sources": []

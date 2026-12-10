@@ -1,0 +1,21 @@
+{
+  "id": "muhtasimsyed001/onneshon-gemma-average",
+  "title": "Onneshon Gemma average",
+  "code_file": "onneshon_gemma_average.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "muhtasimsyed001/onneshon-package-2",
+    "siam180/notebookf774b47342",
+    "mashfikuzzamantaeen/onneshon-gemma-lora-s7"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}
