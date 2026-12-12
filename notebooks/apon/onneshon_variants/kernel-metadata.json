@@ -1,0 +1,33 @@
+{
+  "id": "muhtasimsyed001/onneshon-variants",
+  "title": "Onneshon Variants",
+  "code_file": "onneshon_variants.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "muhtasimsyed001/onneshon-probe-results",
+    "parthokumarmondal/notebook3648dde833",
+    "parthokumarmondal/02-lora-fine-tuning",
+    "parthokumarmondal/02-v2-lora-fine-tuning-of-qwen3-5-9b",
+    "muhtasimsyed001/onneshon-9b-lora-s11",
+    "muhtasimsyed001/onneshon-weighted-ensemble",
+    "mashfikuzzamantaeen/onneshon-gemma-average-test",
+    "parthokumarmondal/onneshon-qwen-merged-test",
+    "mashfikuzzamantaeen/onneshon-gemma-560-test-rev",
+    "siam180/03-gemma31b-lora",
+    "mashfikuzzamantaeen/onneshon-e2-test-a",
+    "siam180/onneshon-e2-test-b",
+    "muhtasimsyed001/onneshon-offline-v6"
+  ],
+  "competition_sources": [
+    "ruet-cse-fest-2-k-27-datathon"
+  ],
+  "model_sources": []
+}
