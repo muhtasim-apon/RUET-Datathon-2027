@@ -1,31 +1,26 @@
-# Guideline for Siam (updated 10 Dec, morning)
+# Guideline for Siam (updated 12 Dec, 08:00 BDT)
 
-*This replaces the earlier version. One job, about 3.5 of your 4 GPU hours. Your old job (`onneshon-gemma-average-test-rev`) is cancelled: don't run it.*
+*Important news: on the forum the host answered (8 h ago) that **"the inference notebook should be able to produce results by max one kaggle 12 hour session."** Our selected submission (0.880445) was blended from several notebooks. To be safe, our final pick should be a `submission.csv` written by **one** notebook in **one** session. Your backup run below is one of the two runs that can give us that. Partho runs the other. Please start it **now**: it must start by **11:30 BDT** to finish before 23:59.*
 
-## Job: `onneshon-e2-test-b`, start now
-**Link:** https://www.kaggle.com/code/muhtasimsyed001/onneshon-e2-test-b
+## Job 1, now: start the backup of the full offline run (about 11.3 GPU h of your 30)
+**Link:** https://www.kaggle.com/code/muhtasimsyed001/onneshon-offline-v4
 
-**Heading of the first cell must be:** "E2 adapter: test answers, **part B**"
+**What it does:** the whole frozen pipeline (2 Gemma passes + Qwen + text prior) in one 12 h offline session, the same way the organizers will run it. Partho runs the same notebook. Two runs, so one failure can't leave us without a result.
 
-**What it does:** our E2 Gemma adapter (the second epoch you trained) answers test questions **1,151–3,947**. Taeen does questions 1–1,150 at the same time. On our 300 held-out questions, the blend with E2 reached 89.7% against 88.5% for our current submission.
+1. Open the link. The title must be **Onneshon Offline v4** (not "...Test"). The first code cell must show `SMOKE_TEST = False`.
+2. **Copy & Edit**. Check on the right: **GPU T4 x2**, **Internet Off**. The inputs are already attached (`onneshon-package-1/2/3`, Gemma 4 model, competition data). **Change nothing in the code.**
+3. **Save Version → Save & Run All (Commit)**.
+4. **Straight away**, share your copy with `muhtasimsyed001` ("Can view"), so Apon can watch its log. Then you can close the tab.
+5. Don't submit anything yourself.
 
-## Start it
-1. Open the link → check the heading of the first cell (see above). If it says anything else, stop.
-2. **Copy & Edit**. Check on the right: **GPU T4 x2**, **Internet Off**; the inputs are already attached (`onneshon-gemma-average`, `onneshon-package-2`, Gemma 4 model, competition data).
-3. First code cell: set `HOURS_LEFT` to your **exact** GPU hours left (Kaggle → Settings → Quotas). Change nothing else.
-4. **Save Version → Save & Run All (Commit) → Save**, then stop the editor session (power icon).
-5. Open your copy → **Share** → add `muhtasimsyed001` → **Can view** → **Save**. Send Apon the link.
+## Job 2, until the run ends: keep the current selection
+If you have not done it yet: Kaggle → competition → **Submissions** → row **0.880445** (description "Kaggle blend C5 (onneshon-blend v6)…") → tick **"Select this submission to be scored for your final leaderboard score"** → **Save**. This is the safe choice until a single-session result exists.
 
-**In the log after about 20 minutes:** `gemma4_31b_lora_e2_t560_test_id 100/2797 ... min left`. The number after the slash must be **2797**.
+## Job 3, this evening (about 19:30–23:00 BDT): switch the selection
+When a run finishes, Apon checks that it is COMPLETE, under 12 h and gives (almost) the same answers. With the team's OK, he submits its `submission.csv`. Its description will start with **"Single-session offline v4"**.
 
-## When it ends
-| Last line | What to do |
-|---|---|
-| `FINISHED at ... h` | Tell Apon. **Don't save a new version**, or the result gets hidden |
-| `STOPPED IN TIME ... questions of part B left` | Tell Apon. Nothing is lost; someone else finishes the rest |
-| An error, or the run shows as failed | Send Apon the last 30 lines of the log. Don't restart it yet |
+Then please:
+1. Untick the 0.880445 row and tick the new **"Single-session offline v4"** row → **Save**.
+2. **Do this before 23:30 BDT.** Only you (team leader) can, and the competition closes at 23:59.
 
-## Please don't
-- Run any other GPU notebook at the same time.
-- Save a new version of any notebook that already finished (your training runs, `03-gemma31b-lora`, `notebookf774b47342`). We need their results.
-- Submit anything, or share links outside our team.
+If no single-session row appears by 23:00, keep 0.880445 selected.

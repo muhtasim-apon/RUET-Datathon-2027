@@ -1,38 +1,39 @@
-# Guideline for Partho (updated 10 Dec, evening)
+# Guideline for Partho (updated 12 Dec, 07:30 BDT)
 
-*This replaces the earlier version. One short job, about 0.5–0.7 GPU hours.*
+*This replaces the 10k timing job. Today's job matters more: it proves that our selected submission runs in **one** 12 h offline session, as the rules require. It uses about 11.3 of your 30 GPU hours. Please start it **as soon as you read this**. It must start by **11:30 BDT** to finish before the 23:59 deadline.*
 
-## Job: `onneshon-offline-v4-test`, start as soon as Apon says it is shared
-**Link:** https://www.kaggle.com/code/muhtasimsyed001/onneshon-offline-v4-test
+## Job: full run of `onneshon-offline-v4` (the complete frozen pipeline on all 3,947 test questions)
+**Link:** https://www.kaggle.com/code/muhtasimsyed001/onneshon-offline-v4
 
-**Heading of the first cell must be:** "Offline inference v4"; the first code cell must say `SMOKE_TEST = True`.
-
-**What it does:** a 40-question rehearsal of our complete final pipeline with the internet **off**:
-- Gemma-4-31B, first adapter, options reversed
-- Gemma-4-31B, E2 adapter
-- merged Qwen3.5-9B
-- text prior and the frozen blend weights
-
-It writes no submission. If it works, the full run (all 3,947 questions in one session) starts on 12 Dec at 06:00, when everyone's GPU hours reset.
+**What it does:**
+- Runs the whole model in one session with the internet off, the same way the organizers will check it:
+  - Gemma-4-31B pass 1 (first adapter, reversed options)
+  - Gemma pass 2 (E2 adapter)
+  - Qwen3.5-9B (merged adapter)
+  - text prior, then the frozen blend
+- Writes `submission.csv`. Apon compares it with our selected submission (public 0.880445). If they match, the team submits it.
 
 ## Start it
-1. Open the link → check the heading and `SMOKE_TEST = True`. If anything differs, stop.
-2. **Copy & Edit**. Check on the right: **GPU T4 x2**, **Internet Off**; the inputs are already attached (`onneshon-package-1`, `-2`, `-3`, Gemma 4 model, competition data).
-3. Change nothing in the code.
-4. **Save Version → Save & Run All (Commit) → Save**, then stop the editor session (power icon).
-5. Open your copy → **Share** → add `muhtasimsyed001` → **Can view** → **Save**. Send Apon the link.
+1. Open the link. The title must be **Onneshon Offline v4**, not "...Test" and not "v5". The first code cell must show `SMOKE_TEST = False`.
+2. Check Kaggle → Settings → Quotas: you need **at least 12 h** of GPU left.
+3. **Copy & Edit**. On the right, check **GPU T4 x2** and **Internet Off**. These inputs must already be attached:
+   - `onneshon-package-1`, `onneshon-package-2`, `onneshon-package-3`
+   - the Gemma 4 model
+   - the competition data
 
-**In the log, near the end:**
-- `Gemma: 40 questions in pass 1, 40 also in pass 2 | Qwen answered 40 of 40 planned questions`
-- `SMOKE TEST finished at ... h`
+   **Change nothing in the code.**
+4. **Save Version → Save & Run All (Commit)**.
+5. **Straight away**, share your copy with `muhtasimsyed001` ("Can view"), so Apon can watch the log while it runs. You can close the tab: it runs on Kaggle's side for about 11.3 h.
+6. **Do not submit anything.** Apon compares the result and submits it with the team's OK.
 
-## When it ends
-| Last line | What to do |
-|---|---|
-| `SMOKE TEST finished at ... h: 40 questions` | Tell Apon. **Don't save a new version** |
-| An error, or the run shows as failed | Send Apon the last 30 lines of the log. Don't restart it |
+**If you already started the 10k timing notebook this morning:** leave it running. Kaggle allows two GPU sessions at once, and both fit in your 30 h. Start this one as well.
 
-## Please don't
-- Run any other GPU notebook at the same time.
-- Save a new version of any notebook that already finished (`02-lora-fine-tuning`, `02-v2-...`, `onneshon-qwen-merged-test`, `notebook3648dde833`). We need their results.
-- Submit anything, or share links outside our team.
+## What a good run looks like (the log)
+- Near the start: `loaded gemma ...`, then `gemma_1 100/3947 ...` lines every few minutes
+- Later: `gemma_2 ...`, then `qwen_id ...`
+- At the end:
+  - `COMPLETE BLEND`
+  - `complete pipeline: 11.xx h in one session (limit 12 h)`
+  - `wrote submission.csv`
+
+If the log shows an error, or the run stops before the end, send Apon a screenshot of the last lines at once.
