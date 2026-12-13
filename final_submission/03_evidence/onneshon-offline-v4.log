@@ -1,0 +1,168 @@
+[{"stream_name":"stderr","time":7.982198524,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.982274402,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.9822817310000005,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.982285277,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.589919317,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.58996834,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.589974813,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.589979276,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":65.117062163,"data":"held-out 300 | test 3947 | setup 0.9 min\n"}
+,{"stream_name":"stdout","time":71.343102898,"data":"{'variant': 'V1 Gemma and Qwen weights', 'w': [0.5295361093426263, 0.35753307226534214, 0.1960310479364793], 'a': None, 'alpha': None, 'image_tokens': 560, 'qwen': 'merged3'} [('gemma4_31b_lora', 'rev'), ('gemma4_31b_lora_e2', 'id')] | questions 3947 | Qwen on 3947\n"}
+,{"stream_name":"stdout","time":187.350335207,"data":"\n"}
+,{"stream_name":"stdout","time":492.088556766,"data":"loaded gemma + ['gemma4_31b_lora', 'gemma4_31b_lora_e2'] in 312 s | 15/60 layers on GPU 0 | GiB [6.6, 10.9]\n"}
+,{"stream_name":"stdout","time":909.118414707,"data":"  gemma_1 100/3947  6.9 min  (~267 min left)\n"}
+,{"stream_name":"stdout","time":1325.66057258,"data":"  gemma_1 200/3947  13.9 min  (~260 min left)\n"}
+,{"stream_name":"stdout","time":1747.718141173,"data":"  gemma_1 300/3947  20.9 min  (~254 min left)\n"}
+,{"stream_name":"stdout","time":2164.152333724,"data":"  gemma_1 400/3947  27.9 min  (~247 min left)\n"}
+,{"stream_name":"stdout","time":2586.032221329,"data":"  gemma_1 500/3947  34.9 min  (~241 min left)\n"}
+,{"stream_name":"stdout","time":3004.272069449,"data":"  gemma_1 600/3947  41.9 min  (~234 min left)\n"}
+,{"stream_name":"stdout","time":3425.097169023,"data":"  gemma_1 700/3947  48.9 min  (~227 min left)\n"}
+,{"stream_name":"stdout","time":3841.601389018,"data":"  gemma_1 800/3947  55.8 min  (~220 min left)\n"}
+,{"stream_name":"stdout","time":4262.245530786,"data":"  gemma_1 900/3947  62.8 min  (~213 min left)\n"}
+,{"stream_name":"stdout","time":4680.634188871,"data":"  gemma_1 1000/3947  69.8 min  (~206 min left)\n"}
+,{"stream_name":"stdout","time":5100.649651594,"data":"  gemma_1 1100/3947  76.8 min  (~199 min left)\n"}
+,{"stream_name":"stdout","time":5524.100838983,"data":"  gemma_1 1200/3947  83.9 min  (~192 min left)\n"}
+,{"stream_name":"stdout","time":5942.080996343,"data":"  gemma_1 1300/3947  90.8 min  (~185 min left)\n"}
+,{"stream_name":"stdout","time":6367.037383819,"data":"  gemma_1 1400/3947  97.9 min  (~178 min left)\n"}
+,{"stream_name":"stdout","time":6784.284105429,"data":"  gemma_1 1500/3947  104.9 min  (~171 min left)\n"}
+,{"stream_name":"stdout","time":7207.500750765,"data":"  gemma_1 1600/3947  111.9 min  (~164 min left)\n"}
+,{"stream_name":"stdout","time":7634.240476351,"data":"  gemma_1 1700/3947  119.0 min  (~157 min left)\n"}
+,{"stream_name":"stdout","time":8056.293589188,"data":"  gemma_1 1800/3947  126.1 min  (~150 min left)\n"}
+,{"stream_name":"stdout","time":8478.821918368,"data":"  gemma_1 1900/3947  133.1 min  (~143 min left)\n"}
+,{"stream_name":"stdout","time":8897.43105353,"data":"  gemma_1 2000/3947  140.1 min  (~136 min left)\n"}
+,{"stream_name":"stdout","time":8914.076151126,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images\n"}
+,{"stream_name":"stdout","time":8914.077329615,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":9321.03529975,"data":"  gemma_1 2100/3947  147.1 min  (~129 min left)\n"}
+,{"stream_name":"stdout","time":9738.550465418,"data":"  gemma_1 2200/3947  154.1 min  (~122 min left)\n"}
+,{"stream_name":"stdout","time":10161.524478172,"data":"  gemma_1 2300/3947  161.2 min  (~115 min left)\n"}
+,{"stream_name":"stdout","time":10584.425693098,"data":"  gemma_1 2400/3947  168.2 min  (~108 min left)\n"}
+,{"stream_name":"stdout","time":11004.907604242,"data":"  gemma_1 2500/3947  175.2 min  (~101 min left)\n"}
+,{"stream_name":"stdout","time":11425.758076275,"data":"  gemma_1 2600/3947  182.2 min  (~94 min left)\n"}
+,{"stream_name":"stdout","time":11849.894739362,"data":"  gemma_1 2700/3947  189.3 min  (~87 min left)\n"}
+,{"stream_name":"stdout","time":12267.63125485,"data":"  gemma_1 2800/3947  196.3 min  (~80 min left)\n"}
+,{"stream_name":"stdout","time":12691.500733134,"data":"  gemma_1 2900/3947  203.3 min  (~73 min left)\n"}
+,{"stream_name":"stdout","time":13113.31391054,"data":"  gemma_1 3000/3947  210.4 min  (~66 min left)\n"}
+,{"stream_name":"stdout","time":13534.401526862,"data":"  gemma_1 3100/3947  217.4 min  (~59 min left)\n"}
+,{"stream_name":"stdout","time":13954.003719741,"data":"  gemma_1 3200/3947  224.4 min  (~52 min left)\n"}
+,{"stream_name":"stdout","time":14375.709238045,"data":"  gemma_1 3300/3947  231.4 min  (~45 min left)\n"}
+,{"stream_name":"stdout","time":14800.561916267,"data":"  gemma_1 3400/3947  238.5 min  (~38 min left)\n"}
+,{"stream_name":"stdout","time":15222.892719301,"data":"  gemma_1 3500/3947  245.5 min  (~31 min left)\n"}
+,{"stream_name":"stdout","time":15639.037285492,"data":"  gemma_1 3600/3947  252.4 min  (~24 min left)\n"}
+,{"stream_name":"stdout","time":16056.523030555,"data":"  gemma_1 3700/3947  259.4 min  (~17 min left)\n"}
+,{"stream_name":"stdout","time":16476.087599908,"data":"  gemma_1 3800/3947  266.4 min  (~10 min left)\n"}
+,{"stream_name":"stdout","time":16898.652246563,"data":"  gemma_1 3900/3947  273.4 min  (~3 min left)\n"}
+,{"stream_name":"stdout","time":17098.573085795,"data":"  gemma_1 3947/3947  276.8 min  (~0 min left)\n"}
+,{"stream_name":"stdout","time":17098.574055641,"data":"  gemma_1: 4.21 s/question with 2 thread(s), 0 non-finite batches, 0 retries\n"}
+,{"stream_name":"stdout","time":17521.732469731,"data":"  gemma_2 100/3947  7.1 min  (~271 min left)\n"}
+,{"stream_name":"stdout","time":17938.716965619,"data":"  gemma_2 200/3947  14.0 min  (~262 min left)\n"}
+,{"stream_name":"stdout","time":18359.576609787,"data":"  gemma_2 300/3947  21.0 min  (~255 min left)\n"}
+,{"stream_name":"stdout","time":18775.669536489,"data":"  gemma_2 400/3947  28.0 min  (~248 min left)\n"}
+,{"stream_name":"stdout","time":19197.61059263,"data":"  gemma_2 500/3947  35.0 min  (~241 min left)\n"}
+,{"stream_name":"stdout","time":19615.295080545,"data":"  gemma_2 600/3947  41.9 min  (~234 min left)\n"}
+,{"stream_name":"stdout","time":20035.320930597,"data":"  gemma_2 700/3947  48.9 min  (~227 min left)\n"}
+,{"stream_name":"stdout","time":20452.678637827,"data":"  gemma_2 800/3947  55.9 min  (~220 min left)\n"}
+,{"stream_name":"stdout","time":20871.011715466,"data":"  gemma_2 900/3947  62.9 min  (~213 min left)\n"}
+,{"stream_name":"stdout","time":21289.624155266,"data":"  gemma_2 1000/3947  69.8 min  (~206 min left)\n"}
+,{"stream_name":"stdout","time":21709.105721585,"data":"  gemma_2 1100/3947  76.8 min  (~199 min left)\n"}
+,{"stream_name":"stdout","time":22131.04647443,"data":"  gemma_2 1200/3947  83.9 min  (~192 min left)\n"}
+,{"stream_name":"stdout","time":22549.42460413,"data":"  gemma_2 1300/3947  90.8 min  (~185 min left)\n"}
+,{"stream_name":"stdout","time":22973.300758988,"data":"  gemma_2 1400/3947  97.9 min  (~178 min left)\n"}
+,{"stream_name":"stdout","time":23389.862727917,"data":"  gemma_2 1500/3947  104.9 min  (~171 min left)\n"}
+,{"stream_name":"stdout","time":23812.67783229,"data":"  gemma_2 1600/3947  111.9 min  (~164 min left)\n"}
+,{"stream_name":"stdout","time":24238.466018446,"data":"  gemma_2 1700/3947  119.0 min  (~157 min left)\n"}
+,{"stream_name":"stdout","time":24660.433418955,"data":"  gemma_2 1800/3947  126.0 min  (~150 min left)\n"}
+,{"stream_name":"stdout","time":25082.833480016,"data":"  gemma_2 1900/3947  133.1 min  (~143 min left)\n"}
+,{"stream_name":"stdout","time":25502.463777387,"data":"  gemma_2 2000/3947  140.1 min  (~136 min left)\n"}
+,{"stream_name":"stdout","time":25925.855206147,"data":"  gemma_2 2100/3947  147.1 min  (~129 min left)\n"}
+,{"stream_name":"stdout","time":26343.869830456,"data":"  gemma_2 2200/3947  154.1 min  (~122 min left)\n"}
+,{"stream_name":"stdout","time":26766.64297985,"data":"  gemma_2 2300/3947  161.1 min  (~115 min left)\n"}
+,{"stream_name":"stdout","time":27189.50954659,"data":"  gemma_2 2400/3947  168.2 min  (~108 min left)\n"}
+,{"stream_name":"stdout","time":27610.517847814,"data":"  gemma_2 2500/3947  175.2 min  (~101 min left)\n"}
+,{"stream_name":"stdout","time":28031.707641151,"data":"  gemma_2 2600/3947  182.2 min  (~94 min left)\n"}
+,{"stream_name":"stdout","time":28456.524409825,"data":"  gemma_2 2700/3947  189.3 min  (~87 min left)\n"}
+,{"stream_name":"stdout","time":28874.039817175,"data":"  gemma_2 2800/3947  196.3 min  (~80 min left)\n"}
+,{"stream_name":"stdout","time":29298.395750191,"data":"  gemma_2 2900/3947  203.3 min  (~73 min left)\n"}
+,{"stream_name":"stdout","time":29719.771073382,"data":"  gemma_2 3000/3947  210.4 min  (~66 min left)\n"}
+,{"stream_name":"stdout","time":30141.248429888,"data":"  gemma_2 3100/3947  217.4 min  (~59 min left)\n"}
+,{"stream_name":"stdout","time":30560.658396844,"data":"  gemma_2 3200/3947  224.4 min  (~52 min left)\n"}
+,{"stream_name":"stdout","time":30982.622042304,"data":"  gemma_2 3300/3947  231.4 min  (~45 min left)\n"}
+,{"stream_name":"stdout","time":31407.25754714,"data":"  gemma_2 3400/3947  238.5 min  (~38 min left)\n"}
+,{"stream_name":"stdout","time":31829.787008295,"data":"  gemma_2 3500/3947  245.5 min  (~31 min left)\n"}
+,{"stream_name":"stdout","time":32245.818934777,"data":"  gemma_2 3600/3947  252.5 min  (~24 min left)\n"}
+,{"stream_name":"stdout","time":32663.673145996,"data":"  gemma_2 3700/3947  259.4 min  (~17 min left)\n"}
+,{"stream_name":"stdout","time":33081.961273955,"data":"  gemma_2 3800/3947  266.4 min  (~10 min left)\n"}
+,{"stream_name":"stdout","time":33503.77544454,"data":"  gemma_2 3900/3947  273.4 min  (~3 min left)\n"}
+,{"stream_name":"stdout","time":33521.267347931,"data":"TIME LIMIT: gemma_2 saved at 3904/3947, the next session continues from there\n"}
+,{"stream_name":"stdout","time":33521.268537645,"data":"SPEED {\"560 tokens, 2 thread(s)\": 4.207} | two threads ok: True\n"}
+,{"stream_name":"stdout","time":33521.269255672,"data":"peak GiB [7.5, 11.8]\n"}
+,{"stream_name":"stdout","time":33521.270105908,"data":"WORKER DONE\n"}
+,{"stream_name":"stdout","time":33526.050850901,"data":"== gemma finished at 9.31 h\n"}
+,{"stream_name":"stdout","time":33526.251247178,"data":"gemma_1: 3947/3947 questions, 4.21 s/question, 0 non-finite batches\n"}
+,{"stream_name":"stdout","time":33526.251281047,"data":"Qwen weights ready (waited 0 s) at 9.31 h\n"}
+,{"stream_name":"stdout","time":33538.914078915,"data":"[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d\n"}
+,{"stream_name":"stdout","time":33539.693981176,"data":"\n"}
+,{"stream_name":"stdout","time":33622.349709865,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":33622.350785632,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":33631.859729976,"data":"loaded qwen + ['qwen'] in 94 s | 15/32 layers on GPU 0 | GiB [9.0, 8.9]\n"}
+,{"stream_name":"stdout","time":33806.648543865,"data":"  qwen_id 100/3947  2.9 min  (~112 min left)\n"}
+,{"stream_name":"stdout","time":33976.157947125,"data":"  qwen_id 200/3947  5.7 min  (~107 min left)\n"}
+,{"stream_name":"stdout","time":34147.098058985,"data":"  qwen_id 300/3947  8.6 min  (~104 min left)\n"}
+,{"stream_name":"stdout","time":34310.354655758,"data":"  qwen_id 400/3947  11.3 min  (~100 min left)\n"}
+,{"stream_name":"stdout","time":34479.098635251,"data":"  qwen_id 500/3947  14.1 min  (~97 min left)\n"}
+,{"stream_name":"stdout","time":34649.725728265,"data":"  qwen_id 600/3947  17.0 min  (~95 min left)\n"}
+,{"stream_name":"stdout","time":34824.161099962,"data":"  qwen_id 700/3947  19.9 min  (~92 min left)\n"}
+,{"stream_name":"stdout","time":34994.799617282,"data":"  qwen_id 800/3947  22.7 min  (~89 min left)\n"}
+,{"stream_name":"stdout","time":35169.650742831,"data":"  qwen_id 900/3947  25.6 min  (~87 min left)\n"}
+,{"stream_name":"stdout","time":35342.375913073,"data":"  qwen_id 1000/3947  28.5 min  (~84 min left)\n"}
+,{"stream_name":"stdout","time":35518.129620512,"data":"  qwen_id 1100/3947  31.4 min  (~81 min left)\n"}
+,{"stream_name":"stdout","time":35694.834041533,"data":"  qwen_id 1200/3947  34.4 min  (~79 min left)\n"}
+,{"stream_name":"stdout","time":35859.118841258,"data":"  qwen_id 1300/3947  37.1 min  (~76 min left)\n"}
+,{"stream_name":"stdout","time":36025.221055765,"data":"  qwen_id 1400/3947  39.9 min  (~73 min left)\n"}
+,{"stream_name":"stdout","time":36191.122865714,"data":"  qwen_id 1500/3947  42.7 min  (~70 min left)\n"}
+,{"stream_name":"stdout","time":36360.711625998,"data":"  qwen_id 1600/3947  45.5 min  (~67 min left)\n"}
+,{"stream_name":"stdout","time":36531.338107503,"data":"  qwen_id 1700/3947  48.3 min  (~64 min left)\n"}
+,{"stream_name":"stdout","time":36699.034926329,"data":"  qwen_id 1800/3947  51.1 min  (~61 min left)\n"}
+,{"stream_name":"stdout","time":36863.346721958,"data":"  qwen_id 1900/3947  53.9 min  (~58 min left)\n"}
+,{"stream_name":"stdout","time":37036.928096465,"data":"  qwen_id 2000/3947  56.8 min  (~55 min left)\n"}
+,{"stream_name":"stdout","time":37042.845098377,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images\n"}
+,{"stream_name":"stdout","time":37042.845300376,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":37205.620113522,"data":"  qwen_id 2100/3947  59.6 min  (~52 min left)\n"}
+,{"stream_name":"stdout","time":37365.769316696,"data":"  qwen_id 2200/3947  62.2 min  (~49 min left)\n"}
+,{"stream_name":"stdout","time":37535.315090305,"data":"  qwen_id 2300/3947  65.1 min  (~47 min left)\n"}
+,{"stream_name":"stdout","time":37709.256618492,"data":"  qwen_id 2400/3947  68.0 min  (~44 min left)\n"}
+,{"stream_name":"stdout","time":37878.951764619,"data":"  qwen_id 2500/3947  70.8 min  (~41 min left)\n"}
+,{"stream_name":"stdout","time":38042.465244555,"data":"  qwen_id 2600/3947  73.5 min  (~38 min left)\n"}
+,{"stream_name":"stdout","time":38209.055743726,"data":"  qwen_id 2700/3947  76.3 min  (~35 min left)\n"}
+,{"stream_name":"stdout","time":38376.573651971,"data":"  qwen_id 2800/3947  79.1 min  (~32 min left)\n"}
+,{"stream_name":"stdout","time":38550.416040077,"data":"  qwen_id 2900/3947  82.0 min  (~30 min left)\n"}
+,{"stream_name":"stdout","time":38713.175802272,"data":"  qwen_id 3000/3947  84.7 min  (~27 min left)\n"}
+,{"stream_name":"stdout","time":38877.65994397,"data":"  qwen_id 3100/3947  87.4 min  (~24 min left)\n"}
+,{"stream_name":"stdout","time":39051.639520296,"data":"  qwen_id 3200/3947  90.3 min  (~21 min left)\n"}
+,{"stream_name":"stdout","time":39221.589684011,"data":"  qwen_id 3300/3947  93.2 min  (~18 min left)\n"}
+,{"stream_name":"stdout","time":39383.767649269,"data":"  qwen_id 3400/3947  95.9 min  (~15 min left)\n"}
+,{"stream_name":"stdout","time":39557.978060304,"data":"  qwen_id 3500/3947  98.8 min  (~13 min left)\n"}
+,{"stream_name":"stdout","time":39728.082022111,"data":"  qwen_id 3600/3947  101.6 min  (~10 min left)\n"}
+,{"stream_name":"stdout","time":39896.545542257,"data":"  qwen_id 3700/3947  104.4 min  (~7 min left)\n"}
+,{"stream_name":"stdout","time":40070.437037289,"data":"  qwen_id 3800/3947  107.3 min  (~4 min left)\n"}
+,{"stream_name":"stdout","time":40244.603043159,"data":"  qwen_id 3900/3947  110.2 min  (~1 min left)\n"}
+,{"stream_name":"stdout","time":40325.936794297,"data":"  qwen_id 3947/3947  111.6 min  (~0 min left)\n"}
+,{"stream_name":"stdout","time":40325.937652136,"data":"  qwen_id: 1.70 s/question with 2 thread(s), 0 non-finite batches, 0 retries\n"}
+,{"stream_name":"stdout","time":40325.938473415,"data":"SPEED {\"None tokens, 2 thread(s)\": 1.696} | two threads ok: True\n"}
+,{"stream_name":"stdout","time":40325.939296852,"data":"peak GiB [10.4, 10.2]\n"}
+,{"stream_name":"stdout","time":40325.940237344,"data":"WORKER DONE\n"}
+,{"stream_name":"stdout","time":40331.911666132,"data":"== qwen finished at 11.20 h\n"}
+,{"stream_name":"stdout","time":40337.386947879,"data":"gemma_2: 3904/3947 questions, 4.21 s/question, 0 non-finite batches\n"}
+,{"stream_name":"stdout","time":40337.386977399,"data":"qwen_id: 3947/3947 questions, 1.70 s/question, 0 non-finite batches\n"}
+,{"stream_name":"stdout","time":40337.386982769,"data":"Gemma: 3947 questions in pass 1, 3904 also in pass 2 | Qwen answered 3947 of 3947 planned questions\n"}
+,{"stream_name":"stdout","time":40337.386987379,"data":"wrote submission.csv | {'A': 0.209, 'B': 0.207, 'C': 0.213, 'D': 0.195, 'E': 0.175}\n"}
+,{"stream_name":"stdout","time":40337.38699202,"data":"REDUCED BLEND: some passes were cut short by the time limit\n"}
+,{"stream_name":"stdout","time":40337.386996519,"data":"complete pipeline: 11.20 h in one session (limit 12 h)\n"}
+,{"stream_name":"stderr","time":40340.914335619,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":40340.914361066,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":40341.135626243,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":40341.135667721,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":40342.001065639,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":40342.101576446,"data":"[NbConvertApp] Writing 47900 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":40344.726387069,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":40345.356575961,"data":"[NbConvertApp] Writing 374964 bytes to __results__.html\n"}
+]

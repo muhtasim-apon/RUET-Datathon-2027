@@ -1,0 +1,34 @@
+{
+  "id": "muhtasimsyed001/onneshon-audit",
+  "id_no": 151003656,
+  "title": "Onneshon Audit",
+  "code_file": "onneshon-audit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "parthokumarmondal/02-lora-fine-tuning",
+    "muhtasimsyed001/onneshon-9b-lora-s11",
+    "parthokumarmondal/02-v2-lora-fine-tuning-of-qwen3-5-9b",
+    "siam180/03-gemma31b-lora",
+    "muhtasimsyed001/onneshon-weighted-ensemble",
+    "muhtasimsyed001/onneshon-probe-results",
+    "parthokumarmondal/notebook3648dde833",
+    "parthokumarmondal/onneshon-qwen-merged-test",
+    "mashfikuzzamantaeen/onneshon-gemma-average-test",
+    "mashfikuzzamantaeen/onneshon-gemma-560-test-rev",
+    "siam180/onneshon-e2-test-b",
+    "mashfikuzzamantaeen/onneshon-e2-test-a"
+  ],
+  "competition_sources": [
+    "ruet-cse-fest-2-k-27-datathon"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "None"
+}

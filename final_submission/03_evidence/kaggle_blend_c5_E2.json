@@ -1,0 +1,1032 @@
+{
+ "a": null,
+ "alpha": null,
+ "variant": "V1 Gemma and Qwen weights",
+ "w": [
+  0.5295361093426263,
+  0.35753307226534214,
+  0.1960310479364793
+ ],
+ "qwen_used": true,
+ "cv_final": {
+  "acc": 0.8973333333333335,
+  "nll": 0.35468954701211713
+ },
+ "submission_weights": [
+  0.5295361093426263,
+  0.35753307226534214,
+  0.1960310479364793
+ ],
+ "submission_qwen": "merged3",
+ "gemma_passes": [
+  {
+   "adapter": "gemma4_31b_lora_t560",
+   "order": "rev",
+   "tokens": 560,
+   "sha256": "566a5ace2acc8090e60a74b8b47b9c0e152aef5facdff9a1ff46db26c2405690"
+  },
+  {
+   "adapter": "gemma4_31b_lora_e2_t560",
+   "order": "id",
+   "tokens": 560,
+   "sha256": "04169e021b784813c81ef873e13a52c7d53838bf1e99f30c03de9ff858aee5b6"
+  }
+ ],
+ "image_tokens": 560,
+ "qwen": "merged3",
+ "cv": {
+  "acc": 0.8973333333333335,
+  "nll": 0.35468954701211713,
+  "se_acc": 0.017216873721461183
+ },
+ "vs_k5": {
+  "nll": -0.013178964179180715,
+  "se_nll": 0.01007195411349806,
+  "acc": 0.012000000000000002,
+  "se_acc": 0.007768103380062172
+ },
+ "auto_submit_rule": true,
+ "winner_c5": [
+  "first rev + e2 id | Qwen",
+  "V1 Gemma and Qwen weights"
+ ],
+ "used": [
+  "first rev + e2 id | Qwen",
+  "V1 Gemma and Qwen weights"
+ ],
+ "n_compared": 32,
+ "candidates": {
+  "first id + first rev | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.36954744653422883,
+   "acc": 0.8833333333333333,
+   "test": true,
+   "hours": 11.25101822830571,
+   "hours_shared": 8.329141839416822
+  },
+  "first id + average id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "average",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3841295622536759,
+   "acc": 0.8853333333333334,
+   "test": true,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first id + average rev | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "average",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3752320339031042,
+   "acc": 0.8679999999999999,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first id + e2 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3736630016643199,
+   "acc": 0.8893333333333334,
+   "test": true,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first id + s7 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "s7",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.4008622591309537,
+   "acc": 0.8733333333333333,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first id + first280 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.39047988770110437,
+   "acc": 0.8813333333333333,
+   "test": true,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "first id + first280 rev | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first280",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3752655193316064,
+   "acc": 0.884,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "first rev + average id | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.36786851119129776,
+   "acc": 0.8853333333333334,
+   "test": true,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first rev + average rev | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3748409851045949,
+   "acc": 0.8720000000000001,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first rev + e2 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.35715948870581,
+   "acc": 0.8893333333333334,
+   "test": true,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first rev + s7 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "s7",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3847698929997312,
+   "acc": 0.8786666666666667,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "first rev + first280 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.37030131600120725,
+   "acc": 0.8853333333333334,
+   "test": true,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "first rev + first280 rev | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "first280",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.37201399202830726,
+   "acc": 0.8746666666666666,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "average id + average rev | Qwen": {
+   "P": [
+    [
+     "average",
+     "id"
+    ],
+    [
+     "average",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.37745431467927837,
+   "acc": 0.8753333333333334,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 8.329141839416822
+  },
+  "average id + e2 id | Qwen": {
+   "P": [
+    [
+     "average",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.37612298106213066,
+   "acc": 0.8859999999999999,
+   "test": true,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "average id + s7 id | Qwen": {
+   "P": [
+    [
+     "average",
+     "id"
+    ],
+    [
+     "s7",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.4017714944448688,
+   "acc": 0.8726666666666665,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "average id + first280 id | Qwen": {
+   "P": [
+    [
+     "average",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.38194293942945207,
+   "acc": 0.8853333333333334,
+   "test": true,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "average id + first280 rev | Qwen": {
+   "P": [
+    [
+     "average",
+     "id"
+    ],
+    [
+     "first280",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3696951775650214,
+   "acc": 0.88,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "average rev + e2 id | Qwen": {
+   "P": [
+    [
+     "average",
+     "rev"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.36711811714406317,
+   "acc": 0.884,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "average rev + s7 id | Qwen": {
+   "P": [
+    [
+     "average",
+     "rev"
+    ],
+    [
+     "s7",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3919879490779383,
+   "acc": 0.8693333333333334,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "average rev + first280 id | Qwen": {
+   "P": [
+    [
+     "average",
+     "rev"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3754029454177045,
+   "acc": 0.88,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "average rev + first280 rev | Qwen": {
+   "P": [
+    [
+     "average",
+     "rev"
+    ],
+    [
+     "first280",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.37518677692841046,
+   "acc": 0.8673333333333335,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "e2 id + s7 id | Qwen": {
+   "P": [
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "s7",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3845526781141691,
+   "acc": 0.8786666666666667,
+   "test": false,
+   "hours": 11.25101822830571,
+   "hours_shared": 11.25101822830571
+  },
+  "e2 id + first280 id | Qwen": {
+   "P": [
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3718943183316832,
+   "acc": 0.8853333333333334,
+   "test": true,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "e2 id + first280 rev | Qwen": {
+   "P": [
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.35948699199127315,
+   "acc": 0.884,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "s7 id + first280 id | Qwen": {
+   "P": [
+    [
+     "s7",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.39974329888231835,
+   "acc": 0.8786666666666667,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "s7 id + first280 rev | Qwen": {
+   "P": [
+    [
+     "s7",
+     "id"
+    ],
+    [
+     "first280",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.38711228710957973,
+   "acc": 0.8773333333333333,
+   "test": false,
+   "hours": 9.825712672750155,
+   "hours_shared": 9.825712672750155
+  },
+  "first280 id + first280 rev | Qwen": {
+   "P": [
+    [
+     "first280",
+     "id"
+    ],
+    [
+     "first280",
+     "rev"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.39339886130160207,
+   "acc": 0.87,
+   "test": false,
+   "hours": 8.400407117194598,
+   "hours_shared": 6.404979339416823
+  },
+  "first id + first rev + average id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3707354140838157,
+   "acc": 0.89,
+   "test": true,
+   "hours": 15.746212672750154,
+   "hours_shared": 12.824336283861266
+  },
+  "first id + first rev + average id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.3887584004185383,
+   "acc": 0.8853333333333334,
+   "test": true,
+   "hours": 13.685583333333332,
+   "hours_shared": 10.763706944444444
+  },
+  "first id + first rev + e2 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.36247195763011625,
+   "acc": 0.8886666666666666,
+   "test": true,
+   "hours": 15.746212672750154,
+   "hours_shared": 12.824336283861266
+  },
+  "first id + first rev + e2 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.38330500527666833,
+   "acc": 0.8866666666666667,
+   "test": true,
+   "hours": 13.685583333333332,
+   "hours_shared": 10.763706944444444
+  },
+  "first id + first rev + first280 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.37216199022099344,
+   "acc": 0.8906666666666666,
+   "test": true,
+   "hours": 14.320907117194599,
+   "hours_shared": 11.39903072830571
+  },
+  "first id + first rev + first280 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.39461874334655034,
+   "acc": 0.8679999999999999,
+   "test": true,
+   "hours": 12.260277777777777,
+   "hours_shared": 9.338401388888888
+  },
+  "first id + average id + e2 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3759518855708928,
+   "acc": 0.89,
+   "test": true,
+   "hours": 15.746212672750154,
+   "hours_shared": 15.746212672750154
+  },
+  "first id + average id + e2 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.4021498583461149,
+   "acc": 0.8766666666666667,
+   "test": true,
+   "hours": 13.685583333333332,
+   "hours_shared": 13.685583333333332
+  },
+  "first id + average id + first280 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.38204971307956936,
+   "acc": 0.8906666666666666,
+   "test": true,
+   "hours": 14.320907117194599,
+   "hours_shared": 14.320907117194599
+  },
+  "first id + average id + first280 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.4090842136830529,
+   "acc": 0.8826666666666665,
+   "test": true,
+   "hours": 12.260277777777777,
+   "hours_shared": 12.260277777777777
+  },
+  "first id + e2 id + first280 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3741525263293863,
+   "acc": 0.8873333333333333,
+   "test": true,
+   "hours": 14.320907117194599,
+   "hours_shared": 14.320907117194599
+  },
+  "first id + e2 id + first280 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.403093718443583,
+   "acc": 0.8846666666666666,
+   "test": true,
+   "hours": 12.260277777777777,
+   "hours_shared": 12.260277777777777
+  },
+  "first rev + average id + e2 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.36407163224828915,
+   "acc": 0.89,
+   "test": true,
+   "hours": 15.746212672750154,
+   "hours_shared": 15.746212672750154
+  },
+  "first rev + average id + e2 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.3838372938671096,
+   "acc": 0.8846666666666666,
+   "test": true,
+   "hours": 13.685583333333332,
+   "hours_shared": 13.685583333333332
+  },
+  "first rev + average id + first280 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.36845641602355583,
+   "acc": 0.8886666666666667,
+   "test": true,
+   "hours": 14.320907117194599,
+   "hours_shared": 14.320907117194599
+  },
+  "first rev + average id + first280 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "average",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.386404241990254,
+   "acc": 0.8813333333333333,
+   "test": true,
+   "hours": 12.260277777777777,
+   "hours_shared": 12.260277777777777
+  },
+  "first rev + e2 id + first280 id | Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.3603882103198285,
+   "acc": 0.8873333333333333,
+   "test": true,
+   "hours": 14.320907117194599,
+   "hours_shared": 14.320907117194599
+  },
+  "first rev + e2 id + first280 id | no Qwen": {
+   "P": [
+    [
+     "first",
+     "rev"
+    ],
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.3811013149753968,
+   "acc": 0.886,
+   "test": true,
+   "hours": 12.260277777777777,
+   "hours_shared": 12.260277777777777
+  },
+  "average id + e2 id + first280 id | Qwen": {
+   "P": [
+    [
+     "average",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": true,
+   "nll": 0.37350720539343996,
+   "acc": 0.8866666666666667,
+   "test": true,
+   "hours": 14.320907117194599,
+   "hours_shared": 14.320907117194599
+  },
+  "average id + e2 id + first280 id | no Qwen": {
+   "P": [
+    [
+     "average",
+     "id"
+    ],
+    [
+     "e2",
+     "id"
+    ],
+    [
+     "first280",
+     "id"
+    ]
+   ],
+   "qwen": false,
+   "nll": 0.39953396599469027,
+   "acc": 0.8820000000000001,
+   "test": true,
+   "hours": 12.260277777777777,
+   "hours_shared": 12.260277777777777
+  }
+ },
+ "variants": {
+  "first rev + e2 id | Qwen | V0 equal weights": {
+   "nll": 0.35715948870581,
+   "acc": 0.8893333333333334
+  },
+  "first rev + e2 id | Qwen | V1 Gemma and Qwen weights": {
+   "nll": 0.35468954701211713,
+   "acc": 0.8973333333333335
+  },
+  "first rev + e2 id | Qwen | V2 a weight per Gemma view": {
+   "nll": 0.3569860905573156,
+   "acc": 0.89
+  },
+  "first rev + e2 id | Qwen | V3 mean of probabilities": {
+   "nll": 0.36330184934973514,
+   "acc": 0.8846666666666666
+  },
+  "first rev + e2 id | Qwen | V4 V1 + letter bias": {
+   "nll": 0.3552620897392391,
+   "acc": 0.8873333333333333
+  }
+ },
+ "cv_hidden_variant": {
+  "acc": 0.8733333333333333,
+  "nll": 0.40308616955339704
+ },
+ "hours_test": 11.25101822830571,
+ "created": "2026-12-10 04:45:06"
+}

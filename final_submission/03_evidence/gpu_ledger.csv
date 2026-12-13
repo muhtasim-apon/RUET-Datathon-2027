@@ -1,0 +1,28 @@
+account,kernel,start_utc,hours,note
+muhtasimsyed001,onneshon-model-benchmark,2026-12-05 20:15,0.3,zero-shot bench 9B vs Qwen3-VL-8B
+muhtasimsyed001,onneshon-bangla-vqa-qwen3-5-qlora,2026-12-05 20:17,9.0,two 9B QLoRA members + 5-view TTA (finished ~05:12 BDT-log time)
+muhtasimsyed001,onneshon-model-selection v1,2026-12-06 01:55,0.02,smoke test (guard bug: no model ran)
+muhtasimsyed001,onneshon-model-selection v2,2026-12-06 03:11,,smoke test (fixed guard + prompt ablation)
+muhtasimsyed001,onneshon-qlora-large v1,2026-12-06 03:20,,smoke test (two-GPU split path)
+partho (teammate),02-lora-fine-tuning,2026-12-05,9.3,Qwen3.5-9B fp16 LoRA train 4.6h + val 0.3h + test 2 perms 4.3h
+muhtasimsyed001,onneshon-9b-lora-s11 v1,2026-12-06 10:24,9.1,seed11 r32 9B fp16 LoRA (val 0.7633)
+muhtasimsyed001,onneshon-model-selection v6,2026-12-06,1.72,full bake-off (gemma31b 0.787 / qwen27b 0.700 / gemma12b 0.527)
+muhtasimsyed001,onneshon-big-lora v1,2026-12-07,0.24,smoke test passed (8.1 s/train question)
+muhtasimsyed001,onneshon-model-selection v8,2026-12-07 14:00,3.17,Gemma-31B zero-shot holdout+test (5 h cap)
+siam180,03-gemma31b-lora,2026-12-07 14:05,10.2,Gemma-31B LoRA train 6.76h (incl. load) + val 2 orders + test 1 order
+muhtasimsyed001,onneshon-gemma-560-test v4,2026-12-08 09:33,3.77,"Gemma LoRA at 560 tokens, test id, 3232/3947 (4.08 s/question)"
+parthokumarmondal,notebook3648dde833,2026-12-08 17:48,0.73,remaining 715 questions (3.17 s/question): complete
+siam180,notebookf774b47342,2026-12-08 09:42,9.17,"Gemma LoRA second epoch at 560 tokens, 12.1 s/question"
+mashfikuzzamantaeen,onneshon-gemma-lora-s7,2026-12-08 11:32,8.6,"Gemma LoRA from zero, seed 7, 560 tokens"
+mashfikuzzamantaeen,onneshon-gemma-560-test,2026-12-08 21:28,0.84,"wrong notebook: repeated the 715 questions Partho had done; all 3947 scores identical to Partho's file"
+mashfikuzzamantaeen,onneshon-gemma-560-test-rev,2026-12-09 13:45,3.9,"first Gemma adapter, 560 tokens, test reversed order, 3.42 s/question"
+mashfikuzzamantaeen,onneshon-gemma-average-test,2026-12-09 02:46,5.95,"average adapter: P300 id+rev, test id, singles"
+parthokumarmondal,onneshon-qwen-merged-test,2026-12-09 01:42,1.98,"merged 9B test id, 1.70 s/question"
+mashfikuzzamantaeen,onneshon-e2-test-a,2026-12-10 01:00,1.38,"E2 adapter test id, questions 1-1150, 3.99 s/question (plan v8 stage 2a)"
+siam180,onneshon-e2-test-b,2026-12-10 01:00,3.27,"E2 adapter test id, questions 1151-3947, 4.06 s/question (plan v8 stage 2a)"
+parthokumarmondal,onneshon-offline-v4-test,2026-12-10 20:00,0.28,"offline v4 smoke test, 40 questions: 40/40 answers equal blend v6 (max log-prob diff 0.0000); gemma 4.50/4.39 s/q, qwen 1.92 s/q on 40 q (plan v9 step 3)"
+muhtasimsyed001,onneshon-qwen-student-smoke,2026-12-12 01:27,0.23,"Qwen student smoke test (32 rows, resume + merge checks) (plan v11 part 3)"
+muhtasimsyed001,onneshon-qwen-student,2026-12-12 01:47,8.42,"Qwen student: 2,676 gold + 2,000 teacher-labelled test q, 6.0 s/q; P300 0.7467 vs merged3 0.7633 -> not adopted (plan v11 part 3)"
+muhtasimsyed001,onneshon-offline-v6,2026-12-12 01:58,10.15,"single-session full run, COMPLETE BLEND, Gemma 3.75/3.75 s/q, Qwen 1.60; 3947/3947 answers = ref 59635463; submitted from the notebook as ref 59756261 (0.880445); file byte-identical to ref 59635463, which is the selected final"
+parthokumarmondal,onneshon-offline-v4,2026-12-12 01:43,11.20,"single-session full run of v4 (copy), REDUCED: 43 q with one Gemma pass, 4.21 s/q; 1 answer differs from ref 59635463"
+muhtasimsyed001,onneshon-variants,2026-12-12 13:55,,"CPU: weighting variants V0-V4 on the v6 single-session scores; V0 public 0.876393 (ref 59757046), V4 0.879432 (ref 59757053); not selected"

@@ -1,0 +1,145 @@
+[{"stream_name":"stderr","time":8.308995295999999,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.309036215,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.394237979,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.394268909000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.394273899,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.394277149,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.009452643,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.009482913,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.009487383,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.009490953,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.286847155,"data":"fit 2676 | held out 300 | test 3947\n"}
+,{"stream_name":"stdout","time":24.141316145,"data":"decisions from the probe: {'gemma_image_tokens': 560, 'use_merged_9b': True}\n"}
+,{"stream_name":"stdout","time":35.604157799,"data":"Qwen3.5-9B: merged3\n"}
+,{"stream_name":"stdout","time":35.604198119,"data":"merged Qwen, 40 held-out questions again: largest difference of a probability 0.0000, mean 0.0000\n"}
+,{"stream_name":"stdout","time":45.398392181,"data":"gemma4_31b_lora_e2_t560_test_id: joined 2 parts\n"}
+,{"stream_name":"stdout","time":50.025840008,"data":"first    gemma4_31b_lora_t560       | available: ['val id', 'val rev', 'test id', 'test rev']\n"}
+,{"stream_name":"stdout","time":50.025880638,"data":"average  gemma4_31b_merged2_t560    | available: ['val id', 'val rev', 'test id']\n"}
+,{"stream_name":"stdout","time":50.025885848,"data":"e2       gemma4_31b_lora_e2_t560    | available: ['val id', 'test id']\n"}
+,{"stream_name":"stdout","time":50.025890798,"data":"s7       gemma4_31b_lora_s7_t560    | available: ['val id']\n"}
+,{"stream_name":"stdout","time":50.025895478,"data":"first280 gemma4_31b_lora_t280       | available: ['val id', 'val rev', 'test id']\n"}
+,{"stream_name":"stdout","time":55.510510724,"data":"K5 rebuilt: CV accuracy 0.8853, CV log-loss 0.3679 (submitted version: 0.8853, 0.3679)\n"}
+,{"stream_name":"stdout","time":55.510552014,"data":"\n"}
+,{"stream_name":"stdout","time":55.510558814,"data":"48 candidates, 28 within 11.5 h | sorted by CV log-loss (differences from K5 with paired bootstrap SE)\n"}
+,{"stream_name":"stdout","time":55.510564384,"data":"candidate                                                   CV acc   CV ll          ll vs K5  test  hours shared\n"}
+,{"stream_name":"stdout","time":55.510569864,"data":"first rev + e2 id | Qwen                                    0.8893  0.3572  -0.0107 ± 0.0074   yes  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.510575824,"data":"e2 id + first280 rev | Qwen                                 0.8840  0.3595  -0.0084 ± 0.0092    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.510581214,"data":"first rev + e2 id + first280 id | Qwen                      0.8873  0.3604  -0.0075 ± 0.0069   yes  14.32  14.32  over the limit\n"}
+,{"stream_name":"stdout","time":55.510602714,"data":"first id + first rev + e2 id | Qwen                         0.8887  0.3625  -0.0054 ± 0.0062   yes  15.75  12.82  over the limit\n"}
+,{"stream_name":"stdout","time":55.510606344,"data":"first rev + average id + e2 id | Qwen                       0.8900  0.3641  -0.0038 ± 0.0048   yes  15.75  15.75  over the limit\n"}
+,{"stream_name":"stdout","time":55.510609714,"data":"average rev + e2 id | Qwen                                  0.8840  0.3671  -0.0008 ± 0.0082    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.510612844,"data":"first rev + average id | Qwen                               0.8853  0.3679  +0.0000 ± 0.0000   yes  11.25  11.25  \u003c- K5\n"}
+,{"stream_name":"stdout","time":55.510616684,"data":"first rev + average id + first280 id | Qwen                 0.8887  0.3685  +0.0006 ± 0.0051   yes  14.32  14.32  over the limit\n"}
+,{"stream_name":"stdout","time":55.510619884,"data":"first id + first rev | Qwen                                 0.8833  0.3695  +0.0017 ± 0.0062   yes  11.25   8.33\n"}
+,{"stream_name":"stdout","time":55.510623183999996,"data":"average id + first280 rev | Qwen                            0.8800  0.3697  +0.0018 ± 0.0072    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.72248473,"data":"first rev + first280 id | Qwen                              0.8853  0.3703  +0.0024 ± 0.0096   yes   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.72252105,"data":"first id + first rev + average id | Qwen                    0.8900  0.3707  +0.0029 ± 0.0031   yes  15.75  12.82  over the limit\n"}
+,{"stream_name":"stdout","time":55.72252724,"data":"e2 id + first280 id | Qwen                                  0.8853  0.3719  +0.0040 ± 0.0100   yes   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.72253066,"data":"first rev + first280 rev | Qwen                             0.8747  0.3720  +0.0041 ± 0.0131    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.72253385,"data":"first id + first rev + first280 id | Qwen                   0.8907  0.3722  +0.0043 ± 0.0082   yes  14.32  11.40  over the limit\n"}
+,{"stream_name":"stdout","time":55.72253778,"data":"average id + e2 id + first280 id | Qwen                     0.8867  0.3735  +0.0056 ± 0.0079   yes  14.32  14.32  over the limit\n"}
+,{"stream_name":"stdout","time":55.72254112,"data":"first id + e2 id | Qwen                                     0.8893  0.3737  +0.0058 ± 0.0094   yes  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.72254456,"data":"first id + e2 id + first280 id | Qwen                       0.8873  0.3742  +0.0063 ± 0.0092   yes  14.32  14.32  over the limit\n"}
+,{"stream_name":"stdout","time":55.72254834,"data":"first rev + average rev | Qwen                              0.8720  0.3748  +0.0070 ± 0.0094    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.72255196,"data":"average rev + first280 rev | Qwen                           0.8673  0.3752  +0.0073 ± 0.0129    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.72255613,"data":"first id + average rev | Qwen                               0.8680  0.3752  +0.0074 ± 0.0075    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.72255985,"data":"first id + first280 rev | Qwen                              0.8840  0.3753  +0.0074 ± 0.0108    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.72256309,"data":"average rev + first280 id | Qwen                            0.8800  0.3754  +0.0075 ± 0.0110    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.72256637,"data":"first id + average id + e2 id | Qwen                        0.8900  0.3760  +0.0081 ± 0.0078   yes  15.75  15.75  over the limit\n"}
+,{"stream_name":"stdout","time":55.72258411,"data":"average id + e2 id | Qwen                                   0.8860  0.3761  +0.0083 ± 0.0086   yes  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.933770557,"data":"average id + average rev | Qwen                             0.8753  0.3775  +0.0096 ± 0.0071    NO  11.25   8.33\n"}
+,{"stream_name":"stdout","time":55.933805317,"data":"first rev + e2 id + first280 id | no Qwen                   0.8860  0.3811  +0.0132 ± 0.0232   yes  12.26  12.26  over the limit\n"}
+,{"stream_name":"stdout","time":55.933808797,"data":"average id + first280 id | Qwen                             0.8853  0.3819  +0.0141 ± 0.0093   yes   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.933810977,"data":"first id + average id + first280 id | Qwen                  0.8907  0.3820  +0.0142 ± 0.0088   yes  14.32  14.32  over the limit\n"}
+,{"stream_name":"stdout","time":55.933813147,"data":"first id + first rev + e2 id | no Qwen                      0.8867  0.3833  +0.0154 ± 0.0223   yes  13.69  10.76  over the limit\n"}
+,{"stream_name":"stdout","time":55.933815147,"data":"first rev + average id + e2 id | no Qwen                    0.8847  0.3838  +0.0160 ± 0.0206   yes  13.69  13.69  over the limit\n"}
+,{"stream_name":"stdout","time":55.933817237,"data":"first id + average id | Qwen                                0.8853  0.3841  +0.0163 ± 0.0077   yes  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.933820827,"data":"e2 id + s7 id | Qwen                                        0.8787  0.3846  +0.0167 ± 0.0083    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.933824007,"data":"first rev + s7 id | Qwen                                    0.8787  0.3848  +0.0169 ± 0.0068    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.933827227,"data":"first rev + average id + first280 id | no Qwen              0.8813  0.3864  +0.0185 ± 0.0228   yes  12.26  12.26  over the limit\n"}
+,{"stream_name":"stdout","time":55.933831027,"data":"s7 id + first280 rev | Qwen                                 0.8773  0.3871  +0.0192 ± 0.0103    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.933834327,"data":"first id + first rev + average id | no Qwen                 0.8853  0.3888  +0.0209 ± 0.0218   yes  13.69  10.76  over the limit\n"}
+,{"stream_name":"stdout","time":55.933837347,"data":"first id + first280 id | Qwen                               0.8813  0.3905  +0.0226 ± 0.0122   yes   9.83   9.83\n"}
+,{"stream_name":"stdout","time":55.933840617,"data":"average rev + s7 id | Qwen                                  0.8693  0.3920  +0.0241 ± 0.0098    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":55.933844127,"data":"first280 id + first280 rev | Qwen                           0.8700  0.3934  +0.0255 ± 0.0170    NO   8.40   6.40\n"}
+,{"stream_name":"stdout","time":56.070569168,"data":"first id + first rev + first280 id | no Qwen                0.8680  0.3946  +0.0268 ± 0.0263   yes  12.26   9.34  over the limit\n"}
+,{"stream_name":"stdout","time":56.070603208,"data":"average id + e2 id + first280 id | no Qwen                  0.8820  0.3995  +0.0317 ± 0.0222   yes  12.26  12.26  over the limit\n"}
+,{"stream_name":"stdout","time":56.070607788,"data":"s7 id + first280 id | Qwen                                  0.8787  0.3997  +0.0319 ± 0.0125    NO   9.83   9.83\n"}
+,{"stream_name":"stdout","time":56.070611818,"data":"first id + s7 id | Qwen                                     0.8733  0.4009  +0.0330 ± 0.0106    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":56.070615148,"data":"average id + s7 id | Qwen                                   0.8727  0.4018  +0.0339 ± 0.0104    NO  11.25  11.25\n"}
+,{"stream_name":"stdout","time":56.070618988,"data":"first id + average id + e2 id | no Qwen                     0.8767  0.4021  +0.0343 ± 0.0217   yes  13.69  13.69  over the limit\n"}
+,{"stream_name":"stdout","time":56.070659928,"data":"first id + e2 id + first280 id | no Qwen                    0.8847  0.4031  +0.0352 ± 0.0241   yes  12.26  12.26  over the limit\n"}
+,{"stream_name":"stdout","time":56.070668418,"data":"first id + average id + first280 id | no Qwen               0.8827  0.4091  +0.0412 ± 0.0241   yes  12.26  12.26  over the limit\n"}
+,{"stream_name":"stdout","time":56.070672348,"data":"\n"}
+,{"stream_name":"stdout","time":56.070675638,"data":"STAGE 2b: best candidate that needs the shared prefix: first id + first rev + first280 id | Qwen | log-loss vs the winner +0.0150 ± 0.0106 -\u003e not worth it\n"}
+,{"stream_name":"stdout","time":56.070679788,"data":"STAGE 2a: best candidate that needs a new test pass: e2 id + first280 rev | Qwen | log-loss vs the best one with test scores +0.0023 ± 0.0064, vs K5 -0.0084 ± 0.0092 -\u003e not worth it\n"}
+,{"stream_name":"stdout","time":57.247441966,"data":"candidate                                                  weighting                     CV acc   CV ll          ll vs K5         acc vs K5\n"}
+,{"stream_name":"stdout","time":57.247478505,"data":"first rev + e2 id | Qwen                                   V0 equal weights              0.8893  0.3572  -0.0107 ± 0.0074  +0.0040 ± 0.0079\n"}
+,{"stream_name":"stdout","time":57.247484255,"data":"first rev + e2 id | Qwen                                   V1 Gemma and Qwen weights     0.8973  0.3547  -0.0132 ± 0.0101  +0.0120 ± 0.0078\n"}
+,{"stream_name":"stdout","time":57.247487875,"data":"first rev + e2 id | Qwen                                   V2 a weight per Gemma view    0.8900  0.3570  -0.0109 ± 0.0110  +0.0047 ± 0.0064\n"}
+,{"stream_name":"stdout","time":57.247491145,"data":"first rev + e2 id | Qwen                                   V3 mean of probabilities      0.8847  0.3633  -0.0046 ± 0.0089  -0.0007 ± 0.0063\n"}
+,{"stream_name":"stdout","time":57.247494235,"data":"first rev + e2 id | Qwen                                   V4 V1 + letter bias           0.8873  0.3553  -0.0126 ± 0.0106  +0.0020 ± 0.0059\n"}
+,{"stream_name":"stdout","time":57.247497355,"data":"\n"}
+,{"stream_name":"stdout","time":57.247500295,"data":"32 settings compared. WINNER (rule C5): first rev + e2 id | Qwen with V1 Gemma and Qwen weights\n"}
+,{"stream_name":"stdout","time":60.736261977,"data":"outer fold  1/20: chose first rev + e2 id | Qwen with V4 V1 + letter bias | 0.1 min\n"}
+,{"stream_name":"stdout","time":64.253437699,"data":"outer fold  2/20: chose first rev + e2 id | Qwen with V0 equal weights | 0.1 min\n"}
+,{"stream_name":"stdout","time":67.735518136,"data":"outer fold  3/20: chose first rev + e2 id | Qwen with V2 a weight per Gemma view | 0.2 min\n"}
+,{"stream_name":"stdout","time":71.248038871,"data":"outer fold  4/20: chose first rev + e2 id | Qwen with V0 equal weights | 0.2 min\n"}
+,{"stream_name":"stdout","time":74.898047682,"data":"outer fold  5/20: chose first rev + e2 id | Qwen with V2 a weight per Gemma view | 0.3 min\n"}
+,{"stream_name":"stdout","time":78.352085033,"data":"outer fold  6/20: chose first rev + e2 id | Qwen with V1 Gemma and Qwen weights | 0.4 min\n"}
+,{"stream_name":"stdout","time":81.810892283,"data":"outer fold  7/20: chose first rev + e2 id | Qwen with V0 equal weights | 0.4 min\n"}
+,{"stream_name":"stdout","time":85.405017451,"data":"outer fold  8/20: chose first rev + e2 id | Qwen with V0 equal weights | 0.5 min\n"}
+,{"stream_name":"stdout","time":88.942070465,"data":"outer fold  9/20: chose first rev + e2 id | Qwen with V4 V1 + letter bias | 0.5 min\n"}
+,{"stream_name":"stdout","time":92.48526311,"data":"outer fold 10/20: chose first rev + e2 id | Qwen with V2 a weight per Gemma view | 0.6 min\n"}
+,{"stream_name":"stdout","time":95.976164253,"data":"outer fold 11/20: chose first rev + e2 id | Qwen with V4 V1 + letter bias | 0.6 min\n"}
+,{"stream_name":"stdout","time":99.500559096,"data":"outer fold 12/20: chose first rev + e2 id | Qwen with V4 V1 + letter bias | 0.7 min\n"}
+,{"stream_name":"stdout","time":103.148470947,"data":"outer fold 13/20: chose first rev + e2 id | Qwen with V2 a weight per Gemma view | 0.8 min\n"}
+,{"stream_name":"stdout","time":106.570589946,"data":"outer fold 14/20: chose first rev + e2 id | Qwen with V1 Gemma and Qwen weights | 0.8 min\n"}
+,{"stream_name":"stdout","time":110.046030987,"data":"outer fold 15/20: chose first rev + e2 id | Qwen with V4 V1 + letter bias | 0.9 min\n"}
+,{"stream_name":"stdout","time":113.576790991,"data":"outer fold 16/20: chose first rev + e2 id | Qwen with V1 Gemma and Qwen weights | 0.9 min\n"}
+,{"stream_name":"stdout","time":117.18935126,"data":"outer fold 17/20: chose first rev + e2 id | Qwen with V0 equal weights | 1.0 min\n"}
+,{"stream_name":"stdout","time":120.64767486,"data":"outer fold 18/20: chose first rev + e2 id | Qwen with V0 equal weights | 1.1 min\n"}
+,{"stream_name":"stdout","time":124.172477424,"data":"outer fold 19/20: chose first rev + e2 id | Qwen with V1 Gemma and Qwen weights | 1.1 min\n"}
+,{"stream_name":"stdout","time":127.646842486,"data":"outer fold 20/20: chose first rev + e2 id | Qwen with V4 V1 + letter bias | 1.2 min\n"}
+,{"stream_name":"stdout","time":127.855853386,"data":"NESTED CV (every number is out-of-sample; differences are paired, SE by bootstrap over questions)\n"}
+,{"stream_name":"stdout","time":127.868818957,"data":"                                 setting  accuracy  log-loss  acc vs K5  SE acc  ll vs K5  SE ll\n"}
+,{"stream_name":"stdout","time":127.86885654700001,"data":"our method (C5, chosen inside each fold)    0.8883    0.3645     0.0017  0.0069   -0.0024 0.0103\n"}
+,{"stream_name":"stdout","time":127.868862767,"data":"  K5 (fixed: first rev + average id, V0)    0.8867    0.3669     0.0000  0.0000    0.0000 0.0000\n"}
+,{"stream_name":"stdout","time":127.86886779700001,"data":" E2 blend (fixed: first rev + e2 id, V1)    0.8942    0.3559     0.0075  0.0073   -0.0111 0.0103\n"}
+,{"stream_name":"stdout","time":127.868872327,"data":"      Gemma first rev alone (no fitting)    0.8567    0.4161    -0.0300  0.0156    0.0491 0.0367\n"}
+,{"stream_name":"stdout","time":127.868876587,"data":"          Gemma e2 id alone (no fitting)    0.8733    0.5606    -0.0133  0.0140    0.1937 0.0610\n"}
+,{"stream_name":"stdout","time":127.868880477,"data":"     Gemma average id alone (no fitting)    0.8700    0.5091    -0.0167  0.0118    0.1422 0.0504\n"}
+,{"stream_name":"stdout","time":127.868884727,"data":"\n"}
+,{"stream_name":"stdout","time":127.868888667,"data":"Optimism of the in-sample choice: the blend reported CV 0.8973 / 0.3547; the selection-aware estimate of the same procedure is 0.8883 / 0.3645 -\u003e optimism +0.0090 accuracy, +0.0098 log-loss\n"}
+,{"stream_name":"stdout","time":127.868895687,"data":"DECISION (rule fixed before the run): KEEP the E2 blend: our method vs K5 log-loss -0.0024 ± 0.0103 (not worse by more than 1 SE)\n"}
+,{"stream_name":"stdout","time":127.86890068700001,"data":"\n"}
+,{"stream_name":"stdout","time":127.868904757,"data":"Stability: setting chosen in the 20 outer folds\n"}
+,{"stream_name":"stdout","time":127.868907537,"data":"   6x  first rev + e2 id | Qwen | V4 V1 + letter bias\n"}
+,{"stream_name":"stdout","time":127.868910277,"data":"   6x  first rev + e2 id | Qwen | V0 equal weights\n"}
+,{"stream_name":"stdout","time":127.868913027,"data":"   4x  first rev + e2 id | Qwen | V2 a weight per Gemma view\n"}
+,{"stream_name":"stdout","time":127.868930787,"data":"   4x  first rev + e2 id | Qwen | V1 Gemma and Qwen weights\n"}
+,{"stream_name":"stdout","time":127.868932947,"data":"E2 blend V1 weights across folds: a_G 0.536 ± 0.031, a_Q 0.358 ± 0.038, alpha 0.201 ± 0.071\n"}
+,{"stream_name":"stdout","time":127.868935037,"data":"\n"}
+,{"stream_name":"stdout","time":127.868936887,"data":"Calibration and answer-letter balance (out-of-fold predictions, all repeats)\n"}
+,{"stream_name":"stdout","time":127.868938937,"data":"  our method (C5, chosen inside each fold): ECE 0.0290 | mean confidence 0.882 vs accuracy 0.888 | predicted letters {'A': 0.206, 'B': 0.244, 'C': 0.206, 'D': 0.19, 'E': 0.154}\n"}
+,{"stream_name":"stdout","time":127.868941027,"data":"  K5 (fixed: first rev + average id, V0): ECE 0.0307 | mean confidence 0.873 vs accuracy 0.887 | predicted letters {'A': 0.223, 'B': 0.24, 'C': 0.203, 'D': 0.185, 'E': 0.149}\n"}
+,{"stream_name":"stdout","time":127.868943117,"data":"  E2 blend (fixed: first rev + e2 id, V1): ECE 0.0314 | mean confidence 0.881 vs accuracy 0.894 | predicted letters {'A': 0.203, 'B': 0.242, 'C': 0.208, 'D': 0.194, 'E': 0.152}\n"}
+,{"stream_name":"stdout","time":127.868947067,"data":"  true letters (P300): {'A': 0.217, 'B': 0.24, 'C': 0.2, 'D': 0.2, 'E': 0.143}\n"}
+,{"stream_name":"stdout","time":127.92550018,"data":"               Gemma first rev  Gemma e2 id  Gemma average id  Qwen merged  K5 (out-of-fold)  E2 blend (out-of-fold)  questions\n"}
+,{"stream_name":"stdout","time":127.92553057,"data":"action                   100.0        100.0             100.0         85.2             100.0                   100.0         27\n"}
+,{"stream_name":"stdout","time":127.92553511,"data":"color                    100.0        100.0             100.0        100.0             100.0                   100.0         14\n"}
+,{"stream_name":"stdout","time":127.92553901,"data":"count                    100.0        100.0             100.0         80.0             100.0                   100.0          5\n"}
+,{"stream_name":"stdout","time":127.92554262,"data":"other                     82.4         84.8              84.8         72.0              85.8                    84.8        125\n"}
+,{"stream_name":"stdout","time":127.92554636,"data":"place                     60.0         80.0              60.0         40.0              70.0                    80.0         10\n"}
+,{"stream_name":"stdout","time":127.92554946999999,"data":"spatial                   91.1         95.6              95.6         80.0              95.6                    95.6         45\n"}
+,{"stream_name":"stdout","time":127.92555284,"data":"text in image             82.4         79.7              81.1         78.4              84.8                    88.2         74\n"}
+,{"stream_name":"stdout","time":127.92555627,"data":"wrote audit_summary.json | nested CV took 1.2 min\n"}
+,{"stream_name":"stderr","time":130.80714722,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":130.80717789,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":130.954746278,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":130.954766608,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":131.738756599,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":131.807006623,"data":"[NbConvertApp] Writing 52027 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":134.380709257,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":134.980261768,"data":"[NbConvertApp] Writing 469968 bytes to __results__.html\n"}
+]

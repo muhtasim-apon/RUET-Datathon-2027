@@ -1,0 +1,45 @@
+{
+ "part": 3,
+ "files": {
+  "blend_v4.json": {
+   "sha256": "bd508fc288cd75852ab588fa77d4414b6b02fa967bc0d64d17950c43d40b03a0",
+   "bytes": 17030,
+   "source": "onneshon-blend"
+  },
+  "text_prior.joblib": {
+   "sha256": "1bc9baa082fe43499f5b8efc74d53c78a10be113b543d2cfd6172454206f8c37",
+   "bytes": 1001616,
+   "source": "onneshon-blend"
+  },
+  "adapters/gemma4_31b_lora/adapter_config.json": {
+   "sha256": "2d110acb7dfa6f931426d9ebd47bde6345090bd6d49a0fe82bb6879c163d4246",
+   "bytes": 1342,
+   "source": "notebooks/muhtasimsyed001/onneshon-package-2/adapters/gemma4_31b_lora"
+  },
+  "adapters/gemma4_31b_lora/adapter_model.safetensors": {
+   "sha256": "566a5ace2acc8090e60a74b8b47b9c0e152aef5facdff9a1ff46db26c2405690",
+   "bytes": 489840816,
+   "source": "notebooks/muhtasimsyed001/onneshon-package-2/adapters/gemma4_31b_lora"
+  },
+  "adapters/gemma4_31b_lora_e2/adapter_config.json": {
+   "sha256": "2d110acb7dfa6f931426d9ebd47bde6345090bd6d49a0fe82bb6879c163d4246",
+   "bytes": 1342,
+   "source": "notebooks/muhtasimsyed001/onneshon-gemma-average/adapters/gemma4_31b_lora_e2"
+  },
+  "adapters/gemma4_31b_lora_e2/adapter_model.safetensors": {
+   "sha256": "04169e021b784813c81ef873e13a52c7d53838bf1e99f30c03de9ff858aee5b6",
+   "bytes": 489840816,
+   "source": "notebooks/muhtasimsyed001/onneshon-gemma-average/adapters/gemma4_31b_lora_e2"
+  },
+  "adapters/qwen/adapter_config.json": {
+   "sha256": "476b09775f0fc723065e7a6a93e41415ca90595a303a2b0e6390eaf0cd55c71f",
+   "bytes": 1363,
+   "source": "notebooks/muhtasimsyed001/onneshon-probe-results/adapters/qwen35_9b_merged3"
+  },
+  "adapters/qwen/adapter_model.safetensors": {
+   "sha256": "ed9f2541a7f47b9e99585454196cac75836e73b999e6baeb46bf86c7a85edc19",
+   "bytes": 692529024,
+   "source": "notebooks/muhtasimsyed001/onneshon-probe-results/adapters/qwen35_9b_merged3"
+  }
+ }
+}

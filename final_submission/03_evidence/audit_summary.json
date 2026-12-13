@@ -1,0 +1,166 @@
+{
+ "nested": [
+  {
+   "setting": "our method (C5, chosen inside each fold)",
+   "accuracy": 0.8883333333333333,
+   "log-loss": 0.36449487744462306,
+   "acc vs K5": 0.0016666666666666668,
+   "SE acc": 0.0069110123563722965,
+   "ll vs K5": -0.0024198392546068213,
+   "SE ll": 0.010334271733716984
+  },
+  {
+   "setting": "K5 (fixed: first rev + average id, V0)",
+   "accuracy": 0.8866666666666667,
+   "log-loss": 0.3669147166992299,
+   "acc vs K5": 0.0,
+   "SE acc": 0.0,
+   "ll vs K5": 0.0,
+   "SE ll": 0.0
+  },
+  {
+   "setting": "E2 blend (fixed: first rev + e2 id, V1)",
+   "accuracy": 0.8941666666666667,
+   "log-loss": 0.35585203314825703,
+   "acc vs K5": 0.0075,
+   "SE acc": 0.007341624933195799,
+   "ll vs K5": -0.011062683550972901,
+   "SE ll": 0.010313162157614924
+  },
+  {
+   "setting": "Gemma first rev alone (no fitting)",
+   "accuracy": 0.8566666666666667,
+   "log-loss": 0.41605867565997545,
+   "acc vs K5": -0.03,
+   "SE acc": 0.0156106636135879,
+   "ll vs K5": 0.049143958960745554,
+   "SE ll": 0.036676687227105355
+  },
+  {
+   "setting": "Gemma e2 id alone (no fitting)",
+   "accuracy": 0.8733333333333333,
+   "log-loss": 0.560610813717613,
+   "acc vs K5": -0.013333333333333334,
+   "SE acc": 0.013993177171728191,
+   "ll vs K5": 0.19369609701838306,
+   "SE ll": 0.0609515805836182
+  },
+  {
+   "setting": "Gemma average id alone (no fitting)",
+   "accuracy": 0.87,
+   "log-loss": 0.5090961596330174,
+   "acc vs K5": -0.016666666666666666,
+   "SE acc": 0.011805225418382297,
+   "ll vs K5": 0.14218144293378748,
+   "SE ll": 0.050404106480727406
+  }
+ ],
+ "decision": "keep the E2 blend",
+ "ours_vs_k5_ll": [
+  -0.0024198392546068213,
+  0.010334271733716984
+ ],
+ "in_sample": {
+  "acc": 0.8973333333333335,
+  "nll": 0.35468954701211713
+ },
+ "selection_aware": {
+  "acc": 0.8883333333333333,
+  "nll": 0.36449487744462306
+ },
+ "wins": {
+  "first rev + e2 id | Qwen | V4 V1 + letter bias": 6,
+  "first rev + e2 id | Qwen | V0 equal weights": 6,
+  "first rev + e2 id | Qwen | V2 a weight per Gemma view": 4,
+  "first rev + e2 id | Qwen | V1 Gemma and Qwen weights": 4
+ },
+ "e2_v1_weights": {
+  "mean": [
+   0.5363038399194942,
+   0.35772812101712126,
+   0.20114051848788542
+  ],
+  "sd": [
+   0.03138969448874597,
+   0.03822151107410812,
+   0.07066812956387934
+  ]
+ },
+ "per_type": [
+  {
+   "type": "action",
+   "Gemma first rev": 100.0,
+   "Gemma e2 id": 100.0,
+   "Gemma average id": 100.0,
+   "Qwen merged": 85.2,
+   "K5 (out-of-fold)": 100.0,
+   "E2 blend (out-of-fold)": 100.0,
+   "questions": 27
+  },
+  {
+   "type": "color",
+   "Gemma first rev": 100.0,
+   "Gemma e2 id": 100.0,
+   "Gemma average id": 100.0,
+   "Qwen merged": 100.0,
+   "K5 (out-of-fold)": 100.0,
+   "E2 blend (out-of-fold)": 100.0,
+   "questions": 14
+  },
+  {
+   "type": "count",
+   "Gemma first rev": 100.0,
+   "Gemma e2 id": 100.0,
+   "Gemma average id": 100.0,
+   "Qwen merged": 80.0,
+   "K5 (out-of-fold)": 100.0,
+   "E2 blend (out-of-fold)": 100.0,
+   "questions": 5
+  },
+  {
+   "type": "other",
+   "Gemma first rev": 82.4,
+   "Gemma e2 id": 84.8,
+   "Gemma average id": 84.8,
+   "Qwen merged": 72.0,
+   "K5 (out-of-fold)": 85.8,
+   "E2 blend (out-of-fold)": 84.8,
+   "questions": 125
+  },
+  {
+   "type": "place",
+   "Gemma first rev": 60.0,
+   "Gemma e2 id": 80.0,
+   "Gemma average id": 60.0,
+   "Qwen merged": 40.0,
+   "K5 (out-of-fold)": 70.0,
+   "E2 blend (out-of-fold)": 80.0,
+   "questions": 10
+  },
+  {
+   "type": "spatial",
+   "Gemma first rev": 91.1,
+   "Gemma e2 id": 95.6,
+   "Gemma average id": 95.6,
+   "Qwen merged": 80.0,
+   "K5 (out-of-fold)": 95.6,
+   "E2 blend (out-of-fold)": 95.6,
+   "questions": 45
+  },
+  {
+   "type": "text in image",
+   "Gemma first rev": 82.4,
+   "Gemma e2 id": 79.7,
+   "Gemma average id": 81.1,
+   "Qwen merged": 78.4,
+   "K5 (out-of-fold)": 84.8,
+   "E2 blend (out-of-fold)": 88.2,
+   "questions": 74
+  }
+ ],
+ "n_candidates": 28,
+ "outer": "5 folds x 4 repeats",
+ "inner": "5 folds x 5 repeats",
+ "minutes": 1.1776159564654032,
+ "created": "2026-12-10 11:14:34"
+}

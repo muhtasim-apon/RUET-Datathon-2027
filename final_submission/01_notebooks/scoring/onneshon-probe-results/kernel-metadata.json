@@ -1,0 +1,21 @@
+{
+  "id": "muhtasimsyed001/onneshon-probe-results",
+  "id_no": 150461005,
+  "title": "Onneshon probe results",
+  "code_file": "onneshon-probe-results.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "muhtasimsyed001/onneshon-probe"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "None"
+}

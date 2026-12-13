@@ -1,0 +1,179 @@
+[{"stream_name":"stderr","time":11.589456584,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":11.589505173,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":13.07713816,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.077169943,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.077173906,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.077176823,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.830117211,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.830142518,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.83015271,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.830155582,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":90.390813539,"data":"held-out 300 | test 3947 | setup 1.2 min\n"}
+,{"stream_name":"stdout","time":103.279081702,"data":"teacher: E2 blend, 3947 test questions, 2746 with confidence \u003e= 0.9 (69.6%) -\u003e 2000 used\n"}
+,{"stream_name":"stdout","time":103.279156113,"data":"pseudo-label letters: {'A': 0.202, 'B': 0.203, 'C': 0.21, 'D': 0.199, 'E': 0.186} | gold letters: {'A': 0.216, 'B': 0.204, 'C': 0.202, 'D': 0.203, 'E': 0.175}\n"}
+,{"stream_name":"stdout","time":103.279165111,"data":"training questions: 4676 (2676 labelled + 2000 teacher-labelled)\n"}
+,{"stream_name":"stdout","time":188.769488368,"data":"Qwen weights ready at 0.05 h\n"}
+,{"stream_name":"stdout","time":241.853497092,"data":"[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d\n"}
+,{"stream_name":"stdout","time":242.594997513,"data":"\n"}
+,{"stream_name":"stdout","time":304.214621062,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":304.215447984,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":304.725758766,"data":"trainable params: 29,097,984 || all params: 9,438,911,728 || trainable%: 0.3083\n"}
+,{"stream_name":"stdout","time":304.726713449,"data":"loaded at 0.08 h | GiB [6.8, 10.8]\n"}
+,{"stream_name":"stdout","time":361.427403448,"data":"/tmp/train.py:122: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":361.42833847,"data":"  opt.zero_grad(set_to_none=True); sched.step(); step += 1\n"}
+,{"stream_name":"stdout","time":536.439698023,"data":"step 5/585  loss 0.508  train-acc 85%  lr 2.1e-05  5.8 s/question  ~7.5 h left  (0.14 h)\n"}
+,{"stream_name":"stdout","time":775.779101564,"data":"step 10/585  loss 0.836  train-acc 75%  lr 3.8e-05  5.9 s/question  ~7.5 h left  (0.21 h)\n"}
+,{"stream_name":"stdout","time":1012.498870671,"data":"step 15/585  loss 0.653  train-acc 78%  lr 5.5e-05  5.9 s/question  ~7.5 h left  (0.28 h)\n"}
+,{"stream_name":"stdout","time":1262.437691523,"data":"step 20/585  loss 0.852  train-acc 75%  lr 7.2e-05  6.0 s/question  ~7.5 h left  (0.35 h)\n"}
+,{"stream_name":"stdout","time":1497.603987334,"data":"step 25/585  loss 0.698  train-acc 75%  lr 9.0e-05  6.0 s/question  ~7.4 h left  (0.41 h)\n"}
+,{"stream_name":"stdout","time":1732.785043833,"data":"step 30/585  loss 0.515  train-acc 82%  lr 1.0e-04  6.0 s/question  ~7.3 h left  (0.48 h)\n"}
+,{"stream_name":"stdout","time":1969.735535443,"data":"step 35/585  loss 0.989  train-acc 65%  lr 9.9e-05  5.9 s/question  ~7.3 h left  (0.54 h)\n"}
+,{"stream_name":"stdout","time":2208.845245568,"data":"step 40/585  loss 1.057  train-acc 65%  lr 9.8e-05  6.0 s/question  ~7.2 h left  (0.61 h)\n"}
+,{"stream_name":"stdout","time":2433.904134407,"data":"step 45/585  loss 1.046  train-acc 55%  lr 9.7e-05  5.9 s/question  ~7.1 h left  (0.67 h)\n"}
+,{"stream_name":"stdout","time":2691.127368312,"data":"step 50/585  loss 0.635  train-acc 75%  lr 9.6e-05  6.0 s/question  ~7.1 h left  (0.74 h)\n"}
+,{"stream_name":"stdout","time":2929.181482514,"data":"step 55/585  loss 0.688  train-acc 78%  lr 9.5e-05  6.0 s/question  ~7.0 h left  (0.81 h)\n"}
+,{"stream_name":"stdout","time":3171.610691733,"data":"step 60/585  loss 0.648  train-acc 82%  lr 9.4e-05  6.0 s/question  ~7.0 h left  (0.88 h)\n"}
+,{"stream_name":"stdout","time":3420.814941125,"data":"step 65/585  loss 0.681  train-acc 78%  lr 9.4e-05  6.0 s/question  ~6.9 h left  (0.95 h)\n"}
+,{"stream_name":"stdout","time":3671.726228775,"data":"step 70/585  loss 0.741  train-acc 70%  lr 9.3e-05  6.0 s/question  ~6.9 h left  (1.02 h)\n"}
+,{"stream_name":"stdout","time":3906.327568043,"data":"step 75/585  loss 0.648  train-acc 75%  lr 9.2e-05  6.0 s/question  ~6.8 h left  (1.08 h)\n"}
+,{"stream_name":"stdout","time":4157.261816798,"data":"step 80/585  loss 0.627  train-acc 75%  lr 9.1e-05  6.0 s/question  ~6.7 h left  (1.15 h)\n"}
+,{"stream_name":"stdout","time":4400.820546655,"data":"step 85/585  loss 0.654  train-acc 80%  lr 9.0e-05  6.0 s/question  ~6.7 h left  (1.22 h)\n"}
+,{"stream_name":"stdout","time":4645.046252466,"data":"step 90/585  loss 0.769  train-acc 78%  lr 8.9e-05  6.0 s/question  ~6.6 h left  (1.29 h)\n"}
+,{"stream_name":"stdout","time":4876.201041736,"data":"step 95/585  loss 0.870  train-acc 68%  lr 8.8e-05  6.0 s/question  ~6.5 h left  (1.35 h)\n"}
+,{"stream_name":"stdout","time":5125.739119437,"data":"step 100/585  loss 0.685  train-acc 82%  lr 8.7e-05  6.0 s/question  ~6.5 h left  (1.42 h)\n"}
+,{"stream_name":"stdout","time":5370.776533789,"data":"step 105/585  loss 0.588  train-acc 78%  lr 8.6e-05  6.0 s/question  ~6.4 h left  (1.49 h)\n"}
+,{"stream_name":"stdout","time":5622.881531873,"data":"step 110/585  loss 0.563  train-acc 80%  lr 8.5e-05  6.0 s/question  ~6.4 h left  (1.56 h)\n"}
+,{"stream_name":"stdout","time":5876.040249606,"data":"step 115/585  loss 0.663  train-acc 70%  lr 8.5e-05  6.1 s/question  ~6.3 h left  (1.63 h)\n"}
+,{"stream_name":"stdout","time":6122.525234158,"data":"step 120/585  loss 0.547  train-acc 80%  lr 8.4e-05  6.1 s/question  ~6.3 h left  (1.70 h)\n"}
+,{"stream_name":"stdout","time":6361.828513597,"data":"step 125/585  loss 0.794  train-acc 72%  lr 8.3e-05  6.1 s/question  ~6.2 h left  (1.76 h)\n"}
+,{"stream_name":"stdout","time":6599.751347249,"data":"step 130/585  loss 0.538  train-acc 82%  lr 8.2e-05  6.1 s/question  ~6.1 h left  (1.83 h)\n"}
+,{"stream_name":"stdout","time":6829.340492245,"data":"step 135/585  loss 0.597  train-acc 78%  lr 8.1e-05  6.0 s/question  ~6.0 h left  (1.89 h)\n"}
+,{"stream_name":"stdout","time":7064.790419201,"data":"step 140/585  loss 0.364  train-acc 90%  lr 8.0e-05  6.0 s/question  ~6.0 h left  (1.96 h)\n"}
+,{"stream_name":"stdout","time":7318.48779903,"data":"step 145/585  loss 0.770  train-acc 70%  lr 7.9e-05  6.0 s/question  ~5.9 h left  (2.03 h)\n"}
+,{"stream_name":"stdout","time":7561.347502216,"data":"step 150/585  loss 0.430  train-acc 80%  lr 7.8e-05  6.0 s/question  ~5.8 h left  (2.10 h)\n"}
+,{"stream_name":"stdout","time":7796.104662411,"data":"step 155/585  loss 0.670  train-acc 80%  lr 7.7e-05  6.0 s/question  ~5.8 h left  (2.16 h)\n"}
+,{"stream_name":"stdout","time":8033.476047483,"data":"step 160/585  loss 0.590  train-acc 82%  lr 7.6e-05  6.0 s/question  ~5.7 h left  (2.23 h)\n"}
+,{"stream_name":"stdout","time":8273.596690925,"data":"step 165/585  loss 0.518  train-acc 78%  lr 7.6e-05  6.0 s/question  ~5.6 h left  (2.29 h)\n"}
+,{"stream_name":"stdout","time":8517.394766475,"data":"step 170/585  loss 0.510  train-acc 80%  lr 7.5e-05  6.0 s/question  ~5.6 h left  (2.36 h)\n"}
+,{"stream_name":"stdout","time":8773.389451089,"data":"step 175/585  loss 0.555  train-acc 80%  lr 7.4e-05  6.0 s/question  ~5.5 h left  (2.43 h)\n"}
+,{"stream_name":"stdout","time":9022.292851992,"data":"step 180/585  loss 0.576  train-acc 72%  lr 7.3e-05  6.1 s/question  ~5.4 h left  (2.50 h)\n"}
+,{"stream_name":"stdout","time":9248.423861508,"data":"step 185/585  loss 0.742  train-acc 75%  lr 7.2e-05  6.0 s/question  ~5.4 h left  (2.56 h)\n"}
+,{"stream_name":"stdout","time":9491.009130106,"data":"step 190/585  loss 0.366  train-acc 85%  lr 7.1e-05  6.0 s/question  ~5.3 h left  (2.63 h)\n"}
+,{"stream_name":"stdout","time":9733.039467463,"data":"step 195/585  loss 0.606  train-acc 75%  lr 7.0e-05  6.0 s/question  ~5.2 h left  (2.70 h)\n"}
+,{"stream_name":"stdout","time":9968.955536916,"data":"step 200/585  loss 0.715  train-acc 78%  lr 6.9e-05  6.0 s/question  ~5.2 h left  (2.76 h)\n"}
+,{"stream_name":"stdout","time":10200.798146392,"data":"step 205/585  loss 0.426  train-acc 85%  lr 6.8e-05  6.0 s/question  ~5.1 h left  (2.83 h)\n"}
+,{"stream_name":"stdout","time":10433.540296587,"data":"step 210/585  loss 0.459  train-acc 78%  lr 6.7e-05  6.0 s/question  ~5.0 h left  (2.89 h)\n"}
+,{"stream_name":"stdout","time":10665.946362038,"data":"step 215/585  loss 0.525  train-acc 75%  lr 6.7e-05  6.0 s/question  ~4.9 h left  (2.96 h)\n"}
+,{"stream_name":"stdout","time":10915.245611641,"data":"step 220/585  loss 0.544  train-acc 75%  lr 6.6e-05  6.0 s/question  ~4.9 h left  (3.03 h)\n"}
+,{"stream_name":"stdout","time":11163.077816837,"data":"step 225/585  loss 0.632  train-acc 72%  lr 6.5e-05  6.0 s/question  ~4.8 h left  (3.10 h)\n"}
+,{"stream_name":"stdout","time":11397.43940355,"data":"step 230/585  loss 0.686  train-acc 72%  lr 6.4e-05  6.0 s/question  ~4.7 h left  (3.16 h)\n"}
+,{"stream_name":"stdout","time":11646.083278405,"data":"step 235/585  loss 0.502  train-acc 82%  lr 6.3e-05  6.0 s/question  ~4.7 h left  (3.23 h)\n"}
+,{"stream_name":"stdout","time":11881.811796641,"data":"step 240/585  loss 0.683  train-acc 75%  lr 6.2e-05  6.0 s/question  ~4.6 h left  (3.30 h)\n"}
+,{"stream_name":"stdout","time":12129.680398037,"data":"step 245/585  loss 0.764  train-acc 70%  lr 6.1e-05  6.0 s/question  ~4.6 h left  (3.37 h)\n"}
+,{"stream_name":"stdout","time":12370.840392239,"data":"step 250/585  loss 0.454  train-acc 85%  lr 6.0e-05  6.0 s/question  ~4.5 h left  (3.43 h)\n"}
+,{"stream_name":"stdout","time":12605.092971577,"data":"step 255/585  loss 0.402  train-acc 90%  lr 5.9e-05  6.0 s/question  ~4.4 h left  (3.50 h)\n"}
+,{"stream_name":"stdout","time":12848.515012444,"data":"step 260/585  loss 0.761  train-acc 65%  lr 5.8e-05  6.0 s/question  ~4.3 h left  (3.56 h)\n"}
+,{"stream_name":"stdout","time":13082.507516847,"data":"step 265/585  loss 0.458  train-acc 78%  lr 5.8e-05  6.0 s/question  ~4.3 h left  (3.63 h)\n"}
+,{"stream_name":"stdout","time":13319.134910307,"data":"step 270/585  loss 0.942  train-acc 65%  lr 5.7e-05  6.0 s/question  ~4.2 h left  (3.70 h)\n"}
+,{"stream_name":"stdout","time":13553.892825132,"data":"step 275/585  loss 0.328  train-acc 90%  lr 5.6e-05  6.0 s/question  ~4.1 h left  (3.76 h)\n"}
+,{"stream_name":"stdout","time":13792.440288779,"data":"step 280/585  loss 0.365  train-acc 85%  lr 5.5e-05  6.0 s/question  ~4.1 h left  (3.83 h)\n"}
+,{"stream_name":"stdout","time":14050.952614406,"data":"step 285/585  loss 0.277  train-acc 90%  lr 5.4e-05  6.0 s/question  ~4.0 h left  (3.90 h)\n"}
+,{"stream_name":"stdout","time":14292.230367571,"data":"step 290/585  loss 0.766  train-acc 78%  lr 5.3e-05  6.0 s/question  ~3.9 h left  (3.97 h)\n"}
+,{"stream_name":"stdout","time":14529.606806144,"data":"step 295/585  loss 0.463  train-acc 82%  lr 5.2e-05  6.0 s/question  ~3.9 h left  (4.03 h)\n"}
+,{"stream_name":"stdout","time":14771.689696628,"data":"step 300/585  loss 0.675  train-acc 78%  lr 5.1e-05  6.0 s/question  ~3.8 h left  (4.10 h)\n"}
+,{"stream_name":"stdout","time":15017.074887306,"data":"step 305/585  loss 0.501  train-acc 82%  lr 5.0e-05  6.0 s/question  ~3.7 h left  (4.17 h)\n"}
+,{"stream_name":"stdout","time":15250.551449578,"data":"step 310/585  loss 0.492  train-acc 82%  lr 4.9e-05  6.0 s/question  ~3.7 h left  (4.23 h)\n"}
+,{"stream_name":"stdout","time":15467.108582954,"data":"step 315/585  loss 0.587  train-acc 80%  lr 4.9e-05  6.0 s/question  ~3.6 h left  (4.29 h)\n"}
+,{"stream_name":"stdout","time":15710.776844104,"data":"step 320/585  loss 0.610  train-acc 80%  lr 4.8e-05  6.0 s/question  ~3.5 h left  (4.36 h)\n"}
+,{"stream_name":"stdout","time":15958.61409267,"data":"step 325/585  loss 0.415  train-acc 90%  lr 4.7e-05  6.0 s/question  ~3.5 h left  (4.43 h)\n"}
+,{"stream_name":"stdout","time":16186.337685698,"data":"step 330/585  loss 0.535  train-acc 78%  lr 4.6e-05  6.0 s/question  ~3.4 h left  (4.49 h)\n"}
+,{"stream_name":"stdout","time":16428.174968973,"data":"step 335/585  loss 0.818  train-acc 65%  lr 4.5e-05  6.0 s/question  ~3.3 h left  (4.56 h)\n"}
+,{"stream_name":"stdout","time":16673.814737392,"data":"step 340/585  loss 0.389  train-acc 88%  lr 4.4e-05  6.0 s/question  ~3.3 h left  (4.63 h)\n"}
+,{"stream_name":"stdout","time":16909.27662302,"data":"step 345/585  loss 0.562  train-acc 72%  lr 4.3e-05  6.0 s/question  ~3.2 h left  (4.69 h)\n"}
+,{"stream_name":"stdout","time":17156.425139215,"data":"step 350/585  loss 0.428  train-acc 88%  lr 4.2e-05  6.0 s/question  ~3.1 h left  (4.76 h)\n"}
+,{"stream_name":"stdout","time":17401.827210363,"data":"step 355/585  loss 0.521  train-acc 78%  lr 4.1e-05  6.0 s/question  ~3.1 h left  (4.83 h)\n"}
+,{"stream_name":"stdout","time":17639.345501661,"data":"step 360/585  loss 0.286  train-acc 88%  lr 4.0e-05  6.0 s/question  ~3.0 h left  (4.90 h)\n"}
+,{"stream_name":"stdout","time":17878.467700529,"data":"step 365/585  loss 0.495  train-acc 85%  lr 4.0e-05  6.0 s/question  ~2.9 h left  (4.96 h)\n"}
+,{"stream_name":"stdout","time":18120.030293044,"data":"step 370/585  loss 0.516  train-acc 78%  lr 3.9e-05  6.0 s/question  ~2.9 h left  (5.03 h)\n"}
+,{"stream_name":"stdout","time":18358.041743828,"data":"step 375/585  loss 0.468  train-acc 78%  lr 3.8e-05  6.0 s/question  ~2.8 h left  (5.10 h)\n"}
+,{"stream_name":"stdout","time":18602.899136931,"data":"step 380/585  loss 0.765  train-acc 75%  lr 3.7e-05  6.0 s/question  ~2.7 h left  (5.16 h)\n"}
+,{"stream_name":"stdout","time":18847.410164241,"data":"step 385/585  loss 0.429  train-acc 85%  lr 3.6e-05  6.0 s/question  ~2.7 h left  (5.23 h)\n"}
+,{"stream_name":"stdout","time":19084.503627254,"data":"step 390/585  loss 0.374  train-acc 88%  lr 3.5e-05  6.0 s/question  ~2.6 h left  (5.30 h)\n"}
+,{"stream_name":"stdout","time":19332.325773048,"data":"step 395/585  loss 0.386  train-acc 90%  lr 3.4e-05  6.0 s/question  ~2.5 h left  (5.37 h)\n"}
+,{"stream_name":"stdout","time":19557.297632937,"data":"step 400/585  loss 0.709  train-acc 75%  lr 3.3e-05  6.0 s/question  ~2.5 h left  (5.43 h)\n"}
+,{"stream_name":"stdout","time":19801.126270042,"data":"step 405/585  loss 0.543  train-acc 85%  lr 3.2e-05  6.0 s/question  ~2.4 h left  (5.50 h)\n"}
+,{"stream_name":"stdout","time":20055.086055064,"data":"step 410/585  loss 0.788  train-acc 72%  lr 3.1e-05  6.0 s/question  ~2.3 h left  (5.57 h)\n"}
+,{"stream_name":"stdout","time":20305.518758663,"data":"step 415/585  loss 0.590  train-acc 78%  lr 3.1e-05  6.0 s/question  ~2.3 h left  (5.64 h)\n"}
+,{"stream_name":"stdout","time":20541.819456872,"data":"step 420/585  loss 0.398  train-acc 90%  lr 3.0e-05  6.0 s/question  ~2.2 h left  (5.70 h)\n"}
+,{"stream_name":"stdout","time":20793.768235619,"data":"step 425/585  loss 0.375  train-acc 82%  lr 2.9e-05  6.0 s/question  ~2.1 h left  (5.77 h)\n"}
+,{"stream_name":"stdout","time":21036.164329911,"data":"step 430/585  loss 0.608  train-acc 75%  lr 2.8e-05  6.0 s/question  ~2.1 h left  (5.84 h)\n"}
+,{"stream_name":"stdout","time":21272.06865292,"data":"step 435/585  loss 0.585  train-acc 75%  lr 2.7e-05  6.0 s/question  ~2.0 h left  (5.90 h)\n"}
+,{"stream_name":"stdout","time":21516.312875876,"data":"step 440/585  loss 0.297  train-acc 88%  lr 2.6e-05  6.0 s/question  ~1.9 h left  (5.97 h)\n"}
+,{"stream_name":"stdout","time":21746.696470271,"data":"step 445/585  loss 0.632  train-acc 75%  lr 2.5e-05  6.0 s/question  ~1.9 h left  (6.04 h)\n"}
+,{"stream_name":"stdout","time":21982.371121603,"data":"step 450/585  loss 0.609  train-acc 80%  lr 2.4e-05  6.0 s/question  ~1.8 h left  (6.10 h)\n"}
+,{"stream_name":"stdout","time":22230.551951223,"data":"step 455/585  loss 0.500  train-acc 80%  lr 2.3e-05  6.0 s/question  ~1.7 h left  (6.17 h)\n"}
+,{"stream_name":"stdout","time":22462.811707615,"data":"step 460/585  loss 0.472  train-acc 80%  lr 2.2e-05  6.0 s/question  ~1.7 h left  (6.24 h)\n"}
+,{"stream_name":"stdout","time":22712.872155366,"data":"step 465/585  loss 0.335  train-acc 92%  lr 2.2e-05  6.0 s/question  ~1.6 h left  (6.30 h)\n"}
+,{"stream_name":"stdout","time":22974.006596686,"data":"step 470/585  loss 0.630  train-acc 80%  lr 2.1e-05  6.0 s/question  ~1.5 h left  (6.38 h)\n"}
+,{"stream_name":"stdout","time":23223.852876343,"data":"step 475/585  loss 0.293  train-acc 88%  lr 2.0e-05  6.0 s/question  ~1.5 h left  (6.45 h)\n"}
+,{"stream_name":"stdout","time":23466.508973628,"data":"step 480/585  loss 0.417  train-acc 82%  lr 1.9e-05  6.0 s/question  ~1.4 h left  (6.51 h)\n"}
+,{"stream_name":"stdout","time":23703.618002915,"data":"step 485/585  loss 0.633  train-acc 78%  lr 1.8e-05  6.0 s/question  ~1.3 h left  (6.58 h)\n"}
+,{"stream_name":"stdout","time":23948.175619556,"data":"step 490/585  loss 0.417  train-acc 80%  lr 1.7e-05  6.0 s/question  ~1.3 h left  (6.65 h)\n"}
+,{"stream_name":"stdout","time":24182.944487623,"data":"step 495/585  loss 0.427  train-acc 88%  lr 1.6e-05  6.0 s/question  ~1.2 h left  (6.71 h)\n"}
+,{"stream_name":"stdout","time":24429.497732392,"data":"step 500/585  loss 0.400  train-acc 85%  lr 1.5e-05  6.0 s/question  ~1.1 h left  (6.78 h)\n"}
+,{"stream_name":"stdout","time":24667.887831185,"data":"step 505/585  loss 0.255  train-acc 90%  lr 1.4e-05  6.0 s/question  ~1.1 h left  (6.85 h)\n"}
+,{"stream_name":"stdout","time":24912.505811794,"data":"step 510/585  loss 0.283  train-acc 92%  lr 1.3e-05  6.0 s/question  ~1.0 h left  (6.92 h)\n"}
+,{"stream_name":"stdout","time":25157.153211841,"data":"step 515/585  loss 0.431  train-acc 85%  lr 1.3e-05  6.0 s/question  ~0.9 h left  (6.98 h)\n"}
+,{"stream_name":"stdout","time":25401.777358684,"data":"step 520/585  loss 0.310  train-acc 92%  lr 1.2e-05  6.0 s/question  ~0.9 h left  (7.05 h)\n"}
+,{"stream_name":"stdout","time":25662.480443507,"data":"step 525/585  loss 0.503  train-acc 75%  lr 1.1e-05  6.0 s/question  ~0.8 h left  (7.12 h)\n"}
+,{"stream_name":"stdout","time":25909.201463923,"data":"step 530/585  loss 0.638  train-acc 80%  lr 9.9e-06  6.0 s/question  ~0.7 h left  (7.19 h)\n"}
+,{"stream_name":"stdout","time":26159.623782496,"data":"step 535/585  loss 0.315  train-acc 85%  lr 9.0e-06  6.0 s/question  ~0.7 h left  (7.26 h)\n"}
+,{"stream_name":"stdout","time":26404.500748918,"data":"step 540/585  loss 0.522  train-acc 82%  lr 8.1e-06  6.0 s/question  ~0.6 h left  (7.33 h)\n"}
+,{"stream_name":"stdout","time":26644.746226063,"data":"step 545/585  loss 0.599  train-acc 75%  lr 7.2e-06  6.0 s/question  ~0.5 h left  (7.40 h)\n"}
+,{"stream_name":"stdout","time":26869.984894861,"data":"step 550/585  loss 0.702  train-acc 78%  lr 6.3e-06  6.0 s/question  ~0.5 h left  (7.46 h)\n"}
+,{"stream_name":"stdout","time":27101.598539185,"data":"step 555/585  loss 0.308  train-acc 88%  lr 5.4e-06  6.0 s/question  ~0.4 h left  (7.52 h)\n"}
+,{"stream_name":"stdout","time":27344.356158244,"data":"step 560/585  loss 0.561  train-acc 78%  lr 4.5e-06  6.0 s/question  ~0.3 h left  (7.59 h)\n"}
+,{"stream_name":"stdout","time":27578.099645439,"data":"step 565/585  loss 0.525  train-acc 78%  lr 3.6e-06  6.0 s/question  ~0.3 h left  (7.66 h)\n"}
+,{"stream_name":"stdout","time":27819.472813903,"data":"step 570/585  loss 0.358  train-acc 82%  lr 2.7e-06  6.0 s/question  ~0.2 h left  (7.72 h)\n"}
+,{"stream_name":"stdout","time":28058.510891157,"data":"step 575/585  loss 0.440  train-acc 82%  lr 1.8e-06  6.0 s/question  ~0.1 h left  (7.79 h)\n"}
+,{"stream_name":"stdout","time":28314.032417142,"data":"step 580/585  loss 0.453  train-acc 80%  lr 9.0e-07  6.0 s/question  ~0.1 h left  (7.86 h)\n"}
+,{"stream_name":"stdout","time":28527.049041,"data":"step 585/585  loss 0.513  train-acc 72%  lr 0.0e+00  6.0 s/question  ~0.0 h left  (7.92 h)\n"}
+,{"stream_name":"stdout","time":28528.056407835,"data":"TRAINING DONE at 7.92 h: /kaggle/working/adapters/qwen35_9b_student | OOM-skipped 0 | peak GiB [8.6, 12.8]\n"}
+,{"stream_name":"stdout","time":28539.687825832,"data":"TRAINING FINISHED at 7.92 h: /kaggle/working/adapters/qwen35_9b_student\n"}
+,{"stream_name":"stdout","time":28599.028565502,"data":"merged 4 adapters (ranks [16, 16, 32, 16]) -\u003e rank 80, 248 modules, relative error 5.3e-07: /kaggle/working/adapters/qwen35_9b_merged4\n"}
+,{"stream_name":"stdout","time":28615.975367642,"data":"[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d\n"}
+,{"stream_name":"stdout","time":28616.950095157,"data":"\n"}
+,{"stream_name":"stdout","time":28683.151410287,"data":"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.\n"}
+,{"stream_name":"stdout","time":28683.152233742,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":28702.156246745,"data":"loaded val_qwen + ['merged3', 'student', 'merged4'] in 87 s | 15/32 layers on GPU 0 | GiB [9.2, 9.2]\n"}
+,{"stream_name":"stdout","time":28887.865218351,"data":"  qwen_merged3_val_id 100/300  3.1 min  (~6 min left)\n"}
+,{"stream_name":"stdout","time":29064.190641807,"data":"  qwen_merged3_val_id 200/300  6.0 min  (~3 min left)\n"}
+,{"stream_name":"stdout","time":29246.236255534,"data":"  qwen_merged3_val_id 300/300  9.1 min  (~0 min left)\n"}
+,{"stream_name":"stdout","time":29246.237148638,"data":"  qwen_merged3_val_id: 1.81 s/question with 2 thread(s), 0 non-finite batches, 0 retries\n"}
+,{"stream_name":"stdout","time":29416.900347154,"data":"  qwen_student_val_id 100/300  2.8 min  (~6 min left)\n"}
+,{"stream_name":"stdout","time":29589.242112457,"data":"  qwen_student_val_id 200/300  5.7 min  (~3 min left)\n"}
+,{"stream_name":"stdout","time":29767.587979919,"data":"  qwen_student_val_id 300/300  8.7 min  (~0 min left)\n"}
+,{"stream_name":"stdout","time":29767.588863656,"data":"  qwen_student_val_id: 1.74 s/question with 2 thread(s), 0 non-finite batches, 0 retries\n"}
+,{"stream_name":"stdout","time":29942.908608807,"data":"  qwen_merged4_val_id 100/300  2.9 min  (~6 min left)\n"}
+,{"stream_name":"stdout","time":30119.665842996,"data":"  qwen_merged4_val_id 200/300  5.9 min  (~3 min left)\n"}
+,{"stream_name":"stdout","time":30302.488042769,"data":"  qwen_merged4_val_id 300/300  8.9 min  (~0 min left)\n"}
+,{"stream_name":"stdout","time":30302.488928305,"data":"  qwen_merged4_val_id: 1.78 s/question with 2 thread(s), 0 non-finite batches, 0 retries\n"}
+,{"stream_name":"stdout","time":30302.489775745,"data":"SPEED {\"None tokens, 2 thread(s)\": 1.783} | two threads ok: True\n"}
+,{"stream_name":"stdout","time":30302.490622962,"data":"peak GiB [10.4, 10.2]\n"}
+,{"stream_name":"stdout","time":30302.49159708,"data":"WORKER DONE\n"}
+,{"stream_name":"stdout","time":30313.072282023,"data":"== val_qwen finished at 8.42 h\n"}
+,{"stream_name":"stdout","time":30313.072312918,"data":"\n"}
+,{"stream_name":"stdout","time":30313.072319824,"data":"P300 (300 questions), option order id, no blending:\n"}
+,{"stream_name":"stdout","time":30313.072325516,"data":"  merged3  accuracy 0.7633  log-loss 0.6420  | vs merged3: log-loss +0.0000 ± 0.0000, accuracy +0.0000 ± 0.0000\n"}
+,{"stream_name":"stdout","time":30313.072332263,"data":"  student  accuracy 0.7467  log-loss 0.6922  | vs merged3: log-loss +0.0502 ± 0.0341, accuracy -0.0167 ± 0.0160\n"}
+,{"stream_name":"stdout","time":30313.072337331,"data":"  merged4  accuracy 0.7667  log-loss 0.6417  | vs merged3: log-loss -0.0003 ± 0.0078, accuracy +0.0033 ± 0.0075\n"}
+,{"stream_name":"stdout","time":30313.072342192,"data":"STUDENT RUN FINISHED at 8.42 h. The adoption decision is made in onneshon-hidden-route (nested CV), not here.\n"}
+,{"stream_name":"stderr","time":30316.85811564,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":30316.85814587,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":30317.201892417,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":30317.201949645,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":30318.278226819,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":30318.374808328,"data":"[NbConvertApp] Writing 68855 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":30321.079694304,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":30322.175751663,"data":"[NbConvertApp] Writing 421777 bytes to __results__.html\n"}
+]

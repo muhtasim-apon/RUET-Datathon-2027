@@ -1,0 +1,25 @@
+{
+  "id": "muhtasimsyed001/onneshon-package-2",
+  "id_no": 150377414,
+  "title": "Onneshon Package 2",
+  "code_file": "onneshon-package-2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "parthokumarmondal/02-lora-fine-tuning",
+    "muhtasimsyed001/onneshon-9b-lora-s11",
+    "parthokumarmondal/02-v2-lora-fine-tuning-of-qwen3-5-9b",
+    "siam180/03-gemma31b-lora",
+    "muhtasimsyed001/onneshon-weighted-ensemble"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "None"
+}

@@ -1,0 +1,105 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\citation{vqa}
+\citation{comp}
+\citation{lora}
+\citation{qlora}
+\citation{peft}
+\citation{transformers}
+\citation{soups}
+\citation{wolpert}
+\citation{zheng}
+\citation{varma}
+\citation{cawley}
+\citation{guo}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Task, Data and Evaluation Protocol}{1}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Problem formulation}{1}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Data}{1}{subsection.3.2}\protected@file@percent }
+\citation{efron}
+\citation{gemma4}
+\citation{qwen35}
+\citation{soups}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Data used}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:data}{{I}{2}{Data used}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Holdout and leakage prevention}{2}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Preprocessing}{2}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Evaluation}{2}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Methodology}{2}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{IV}{2}{Methodology}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}System overview}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Fine-tuning settings}}{2}{table.2}\protected@file@percent }
+\newlabel{tab:hp}{{II}{2}{Fine-tuning settings}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Prompt and letter scoring}{2}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Backbones and fine-tuning}{2}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Text prior}{2}{subsection.4.4}\protected@file@percent }
+\citation{notebooks}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Offline inference pipeline (one notebook, one session, internet off). Two Gemma-4-31B passes with different LoRA adapters and option orders, one Qwen3.5-9B pass and a CPU text prior are blended in log-probability space. Every pass has a hard deadline; a pass that runs late stops and its questions fall back to the other model family.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:arch}{{1}{3}{Offline inference pipeline (one notebook, one session, internet off). Two Gemma-4-31B passes with different LoRA adapters and option orders, one Qwen3.5-9B pass and a CPU text prior are blended in log-probability space. Every pass has a hard deadline; a pass that runs late stops and its questions fall back to the other model family}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Blend}{3}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:select}{{\mbox  {IV-E}}{3}{Blend}{subsection.4.5}{}}
+\newlabel{eq:blend}{{2}{3}{Blend}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}The 12-hour budget}{3}{subsection.4.6}\protected@file@percent }
+\newlabel{eq:budget}{{3}{3}{The 12-hour budget}{equation.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}System Configuration and Analysis Protocol}{3}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Version-resolved evidence}{3}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Training and validation flow across four Kaggle accounts. All choices are made on the fixed P300 holdout and audited by nested CV before packaging.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:train}{{2}{3}{Training and validation flow across four Kaggle accounts. All choices are made on the fixed P300 holdout and audited by nested CV before packaging}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Recorded GPU hours on Kaggle (2$\times $T4), 5--11 Dec.}}{3}{table.3}\protected@file@percent }
+\newlabel{tab:gpu}{{III}{3}{Recorded GPU hours on Kaggle (2$\times $T4), 5--11 Dec}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Kaggle-only training}{3}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Accuracy on P300 from zero-shot backbones to the final blend. Single-model rows are plain holdout accuracy; the last row is the selection-aware nested estimate.}}{4}{figure.3}\protected@file@percent }
+\newlabel{fig:ablation}{{3}{4}{Accuracy on P300 from zero-shot backbones to the final blend. Single-model rows are plain holdout accuracy; the last row is the selection-aware nested estimate}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Blend variants for first (rev) + E2 (id) + Qwen, P300 CV}}{4}{table.4}\protected@file@percent }
+\newlabel{tab:variants}{{IV}{4}{Blend variants for first (rev) + E2 (id) + Qwen, P300 CV}{table.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Results}{4}{section.6}\protected@file@percent }
+\newlabel{sec:results}{{VI}{4}{Results}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Ablation and submission history}{4}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Blend variants}{4}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Selection-aware estimate}{4}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-D}}Run time}{4}{subsection.6.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Nested CV (outer 5$\times $4, inner 5$\times $5) on P300}}{4}{table.5}\protected@file@percent }
+\newlabel{tab:nested}{{V}{4}{Nested CV (outer 5$\times $4, inner 5$\times $5) on P300}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Measured speed on 2$\times $T4 (seconds per question)}}{4}{table.6}\protected@file@percent }
+\newlabel{tab:time}{{VI}{4}{Measured speed on 2$\times $T4 (seconds per question)}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Hidden-Test Route}{4}{section.7}\protected@file@percent }
+\newlabel{sec:route}{{VII}{4}{Hidden-Test Route}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Error Analysis and Diagnostics}{4}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}Question types}{4}{subsection.8.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Kaggle submissions: public score (blue) and in-sample P300 CV (orange). The green marker is the selection-aware nested estimate of the selected blend ($\pm $1 SE). The public score stays below the in-sample CV and within one SE of the selection-aware estimate.}}{5}{figure.4}\protected@file@percent }
+\newlabel{fig:hist}{{4}{5}{Kaggle submissions: public score (blue) and in-sample P300 CV (orange). The green marker is the selection-aware nested estimate of the selected blend ($\pm $1 SE). The public score stays below the in-sample CV and within one SE of the selection-aware estimate}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Nested CV: difference to the fixed K5 reference with $\pm $1 paired SE. Left: accuracy (points); right: log-loss (lower is better).}}{5}{figure.5}\protected@file@percent }
+\newlabel{fig:nested}{{5}{5}{Nested CV: difference to the fixed K5 reference with $\pm $1 paired SE. Left: accuracy (points); right: log-loss (lower is better)}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Hidden-test route for up to 10,000 questions and its time budget at cautious speeds.}}{5}{figure.6}\protected@file@percent }
+\newlabel{fig:route}{{6}{5}{Hidden-test route for up to 10,000 questions and its time budget at cautious speeds}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}Calibration}{5}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Limitations, Reproducibility and Responsible Use}{5}{section.9}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{refs}
+\bibcite{vqa}{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Out-of-fold accuracy by question type on P300 (number of questions below each type).}}{6}{figure.7}\protected@file@percent }
+\newlabel{fig:types}{{7}{6}{Out-of-fold accuracy by question type on P300 (number of questions below each type)}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Reliability diagram of the final blend (out-of-fold probabilities on P300).}}{6}{figure.8}\protected@file@percent }
+\newlabel{fig:cal}{{8}{6}{Reliability diagram of the final blend (out-of-fold probabilities on P300)}{figure.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {X}Conclusion}{6}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Appendix}{6}{section*.1}\protected@file@percent }
+\bibcite{comp}{2}
+\bibcite{lora}{3}
+\bibcite{qlora}{4}
+\bibcite{peft}{5}
+\bibcite{transformers}{6}
+\bibcite{soups}{7}
+\bibcite{wolpert}{8}
+\bibcite{zheng}{9}
+\bibcite{varma}{10}
+\bibcite{cawley}{11}
+\bibcite{guo}{12}
+\bibcite{efron}{13}
+\bibcite{gemma4}{14}
+\bibcite{qwen35}{15}
+\bibcite{notebooks}{16}
+\@writefile{toc}{\contentsline {section}{References}{7}{section*.3}\protected@file@percent }
+\gdef \@abspage@last{7}

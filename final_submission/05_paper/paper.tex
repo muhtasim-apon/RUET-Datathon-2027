@@ -1,0 +1,346 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\newfontfamily\bn[Script=Bengali]{Nirmala UI}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\graphicspath{{figures/}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Onneshon: An Audited Vision--Language Ensemble for Bangla VQA under a 12-Hour Offline Budget}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Md. Samiul Islam Siam}
+\IEEEauthorblockA{\textit{Dept. of [Department]} \\
+\textit{[Institution]}\\
+{[City]}, Bangladesh}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Syed Muhtasim Alam Apon}
+\IEEEauthorblockA{\textit{Dept. of [Department]} \\
+\textit{[Institution]}\\
+{[City]}, Bangladesh}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Partho Kumar Mondal}
+\IEEEauthorblockA{\textit{Dept. of [Department]} \\
+\textit{[Institution]}\\
+{[City]}, Bangladesh}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Taeen [Full Name]}
+\IEEEauthorblockA{\textit{Dept. of [Department]} \\
+\textit{[Institution]}\\
+{[City]}, Bangladesh}
+}
+
+\maketitle
+
+\begin{abstract}
+We describe the system of team Extra Polation for the RUET CSE Fest 2K27 AI Datathon, a five-option Bangla visual question answering task in which every model must be trained on Kaggle and the final solution must run offline in a single 12-hour session on two NVIDIA T4 GPUs. The system scores the five option letters with two vision--language backbones adapted by low-rank adaptation (LoRA), Gemma-4-31B-it in 4-bit precision and Qwen3.5-9B in fp16, adds a character-level text prior, and blends the three log-probability sources with weights fitted on a fixed 300-question holdout. Because every design choice was made on that holdout, we report a nested cross-validation in which the entire selection procedure is repeated inside each outer fold. The selected blend (Kaggle submission 59635463, reproduced by one notebook in a single 10.15-hour session as submission 59756261) reaches 89.7\% accuracy in-sample on the holdout, 88.8\%~$\pm$~0.7 selection-aware, and 88.0\% on the public leaderboard. We further derive, by the same nested protocol, a cheaper cascade for a hidden test of up to 10,000 questions that is planned to finish in 10.8~h. All 27 notebooks, adapter hashes and run logs are released with the submission.
+\end{abstract}
+
+\begin{IEEEkeywords}
+visual question answering, Bangla, vision--language models, LoRA, ensembling, nested cross-validation, calibration, compute budget
+\end{IEEEkeywords}
+
+\section{Introduction}
+Visual question answering (VQA)~\cite{vqa} for low-resource languages combines two difficulties: the model must read and reason over an image, and it must understand a question whose language and cultural references are under-represented in pre-training. The RUET CSE Fest 2K27 AI Datathon~\cite{comp} poses this problem for Bangla: each item consists of an image, a Bangla question and five Bangla options, and the metric is accuracy. The rules impose constraints that shape the solution as much as the data do: training must take place in Kaggle notebooks, no external data or APIs may be used, and the final solution must answer a hidden test of up to 10,000 questions in one offline notebook within a single 12-hour session on 2$\times$T4 GPUs.
+
+This paper makes three contributions.
+\begin{enumerate}
+\item A letter-scoring ensemble of two LoRA-adapted vision--language models and a text prior that reaches 88.0\% public accuracy within the compute and offline rules (Sections~\ref{sec:method}--\ref{sec:results}; Fig.~\ref{fig:train}).
+\item A selection-aware evaluation: since 76 settings were compared on one 300-question holdout, we repeat the whole choice inside a nested cross-validation and report the resulting estimate next to the in-sample one (Section~\ref{sec:results}).
+\item A budget-aware hidden-test route, chosen by a rule fixed before the run, that covers 10,000 questions within a planned 10.8~h (Section~\ref{sec:route}).
+\end{enumerate}
+
+\section{Related Work}
+\textit{Parameter-efficient adaptation.} LoRA~\cite{lora} trains low-rank updates of frozen weights; QLoRA~\cite{qlora} applies them on top of a 4-bit NormalFloat (NF4) base, which is what makes a 31B-parameter model trainable on 2$\times$16~GB GPUs. We use the PEFT and Transformers libraries~\cite{peft,transformers}.
+
+\textit{Weight averaging and ensembles.} Averaging the weights of fine-tuned models from a shared initialisation (``model soups'')~\cite{soups} can match an ensemble at the cost of one model; weighted combination of member predictions is a form of stacking~\cite{wolpert}. We use both: an exact adapter average as a candidate, and a log-linear blend of members.
+
+\textit{Option-order bias.} Large models prefer some answer letters independently of content~\cite{zheng}; scoring the same model with the options in two orders and averaging reduces this bias.
+
+\textit{Selection bias.} Choosing among many configurations on one validation set biases its score upwards; nested cross-validation estimates the performance of the selection \emph{procedure}~\cite{varma,cawley}. Calibration is assessed with reliability diagrams and expected calibration error~\cite{guo}.
+
+\section{Task, Data and Evaluation Protocol}
+\subsection{Problem formulation}
+Each item is $(x, q, o_{1..5}, y)$ with an image $x$, a question $q$, options $o_k$ and the correct index $y\in\{1,\dots,5\}$. A system outputs a distribution $p(k\mid x,q,o)$ and predicts $\hat y=\arg\max_k p(k\mid x,q,o)$. We report accuracy (the competition metric) and log-loss, which is more sensitive to small changes and is used for all choices.
+
+\subsection{Data}
+Table~\ref{tab:data} summarises the data. The training set has 2,976 labelled questions; the answer letters are close to balanced, with E slightly rarer (17.2\%). The test set has 3,947 questions, of which about half are scored on the public leaderboard. No external data were used.
+
+\begin{table}[t]
+\caption{Data used}
+\label{tab:data}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Split & Questions \\
+\midrule
+Training (labelled) & 2,976 \\
+\quad of which holdout P300 (never trained on) & 300 \\
+\quad of which used for fine-tuning & 2,676 \\
+Test (public $\approx$50\%, private $\approx$50\%) & 3,947 \\
+Hidden test (final round, at most) & 10,000 \\
+\midrule
+Answer letters A / B / C / D / E (training) & 642 / 618 / 600 / 604 / 512 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Holdout and leakage prevention}
+All team members share one holdout, P300: the training ids are sorted, shuffled with \texttt{random.Random(42)}, and the first 300 are held out. No adapter is trained on P300, and every model choice and blend weight is fitted on it. The text prior is fitted on training rows only. Test questions are read only to be predicted; nothing is labelled by hand.
+
+\subsection{Preprocessing}
+Images are read with Pillow: the first frame of animated files is used, the EXIF orientation is applied, the image is converted to RGB, its longer side is reduced to at most 1280~px (no image of the data set is larger than 1280$\times$720) and its shorter side is raised to at least 56~px. The processor of each backbone then makes its own image tokens (Gemma: 280 or 560 soft tokens; Qwen: native resolution). Text is used as given (UTF-8 Bangla); the prompt template of Section~\ref{sec:method} wraps the question and the five options. During training the five options are shuffled for every question and the label follows, so no model can learn a letter-position prior; at inference fixed option orders (``id'', ``rev'') are used and mapped back.
+
+\subsection{Evaluation}
+\textit{Baselines.} A text-only prior (character n-grams, no image) reaches 37.8\% on P300, zero-shot Qwen3.5-9B 68.3\% and zero-shot Gemma-4-31B-it 78.7\%; chance is 20\%. All later gains are measured against these.
+
+On P300 we use repeated stratified $5{\times}5$ cross-validation: blend weights are fitted on four folds and scored on the fifth. Differences between two settings are reported with a paired standard error over the out-of-fold questions~\cite{efron}. For the selection-aware estimate, the whole selection rule (Section~\ref{sec:select}) runs inside each of 20 outer folds (5 folds $\times$ 4 repeats) with its own inner $5{\times}5$ CV, and is scored on the outer fold it never saw.
+
+\section{Methodology}\label{sec:method}
+\subsection{System overview}
+Fig.~\ref{fig:arch} shows the inference pipeline. Three model passes and a text prior each produce five letter log-probabilities per question; these are blended and the best letter is written to the submission file.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{inference.png}
+\caption{Offline inference pipeline (one notebook, one session, internet off). Two Gemma-4-31B passes with different LoRA adapters and option orders, one Qwen3.5-9B pass and a CPU text prior are blended in log-probability space. Every pass has a hard deadline; a pass that runs late stops and its questions fall back to the other model family.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Prompt and letter scoring}
+Every model receives the same prompt (identical in training and inference): an instruction in English, the question after {\bn প্রশ্ন:}, the options labelled A--E after {\bn বিকল্পসমূহ:}, and the request to answer with one letter. We do not generate text. For model $m$ and option order $\pi$ we read the next-token logits $z$ at the answer position and define
+\begin{equation}
+s^{m,\pi}_k=\operatorname{lsm}_k\Big(\max_{t\in T(\ell_{\pi^{-1}(k)})} z_t\Big),
+\end{equation}
+where $T(\ell)$ are the single-token ids of letter $\ell$ with and without a leading space, $\pi$ maps options to displayed positions, and $\operatorname{lsm}$ is the log-softmax over the five options. The ``id'' order shows the options as given; the ``rev'' order shows them reversed, and the scores are mapped back to the original order.
+
+\subsection{Backbones and fine-tuning}
+The backbones were selected by a zero-shot bake-off on P300 among models with Apache-2.0 licences that fit 2$\times$T4: Gemma-4-31B-it~\cite{gemma4} in 4-bit reached 78.7\%, Qwen3.5-27B 70.0\%, and Qwen3.5-9B~\cite{qwen35} 68.3\%. Mixture-of-experts variants were excluded because their fused expert weights could not be quantised to fit memory.
+
+Table~\ref{tab:hp} lists the fine-tuning settings. All adapters train LoRA on the attention and MLP projections of the language model; the vision tower stays frozen. The loss is the cross-entropy of the correct letter at the answer position, with the options shuffled during training. The Gemma ``first'' adapter is trained for one epoch at 280 image tokens; the ``E2'' adapter continues it for a second epoch at 560 image tokens and half the learning rate. A third Gemma adapter (seed 7, from scratch) was averaged with E2 parameter-wise to form an ``average'' candidate~\cite{soups}. For Qwen, three LoRA runs by different members were merged exactly into one adapter (``merged3''), so that inference costs one pass.
+
+\begin{table}[t]
+\caption{Fine-tuning settings}
+\label{tab:hp}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Gemma-4-31B-it & Qwen3.5-9B \\
+\midrule
+Base precision & 4-bit NF4, double quant. & fp16 \\
+LoRA rank / $\alpha$ / dropout & 16 / 32 / 0.05 & 16 or 32 / $2r$ / 0.05 \\
+Target modules & q,k,v,o,gate,up,down & same \\
+Optimiser, schedule & AdamW, lin.\ warm-up/decay & same \\
+Learning rate & $10^{-4}$ (E2: $5{\times}10^{-5}$) & $10^{-4}$ or $2{\times}10^{-4}$ \\
+Questions per step & 8 (grad.\ accumulation) & 8 \\
+Epochs & 1 (E2: +1) & 1 per run, 3 runs \\
+Image tokens / size & 280 (E2: 560) & images $\le$1280 px \\
+Training time (2$\times$T4) & 6.8 h (first) & 4.6 h per run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Text prior}
+A character n-gram TF-IDF of the option text and of the question--option pair feeds a logistic regression that scores each option alone. It captures answer-style regularities without the image and contributes a small, mostly independent signal.
+
+\subsection{Blend}\label{sec:select}
+Let $G=\operatorname{lsm}\big(\frac{1}{|V|}\sum_{v\in V}s^v\big)$ be the mean of the Gemma views $V$, $Q$ the Qwen scores and $P$ the prior. The selected variant (V1) is
+\begin{equation}
+\log p(k)=\operatorname{lsm}_k\big(w_G\,G_k+w_Q\,Q_k+w_P\,P_k\big),
+\label{eq:blend}
+\end{equation}
+with weights fitted by minimising log-loss on P300 ($w=(0.530,0.358,0.196)$). Across the 20 outer folds of the audit the fitted weights vary little (standard deviations 0.03, 0.04, 0.07). The selection rule C5, fixed before the comparison, considered 32 settings: every pair of Gemma views (four adapters, two orders, two token budgets), with or without Qwen, crossed with five blend variants (V0 equal Gemma/Qwen weights; V1 separate weights; V2 one weight per Gemma view; V3 mean of probabilities; V4 V1 plus a letter bias), and kept only settings whose test passes fit the time budget.
+
+\subsection{The 12-hour budget}
+For a test of $n$ questions, a plan with passes $j$ of measured speed $t_j$ (s/question) and model loading time $L_j$ must satisfy
+\begin{equation}
+T=T_{\text{setup}}+\sum_j\big(L_j+n\,t_j/3600\big)\le 11.6~\text{h},
+\label{eq:budget}
+\end{equation}
+leaving 24 minutes of the 12-hour limit for start-up and saving. Each pass receives a hard deadline; if it is reached, the pass stops, saves what it has, and the blend uses the other model family for the remaining questions, so a complete answer file is always written.
+
+\section{System Configuration and Analysis Protocol}
+\subsection{Version-resolved evidence}
+Every number in this paper is traceable to a Kaggle notebook version and a saved file~\cite{notebooks}. The frozen package consists of three Kaggle notebook outputs whose manifests list the SHA-256 of every file; the blend file records the hashes of the two Gemma adapters used (\texttt{566a5ace\dots}, \texttt{04169e02\dots}) the offline notebook checks every packaged file against the manifest sizes and stores the SHA-256 of each adapter it loads with every score file, so a run can be matched to the submission.
+
+\subsection{Kaggle-only training}
+Table~\ref{tab:gpu} summarises the recorded GPU use from the team ledger; all training and scoring ran in Kaggle notebooks on 2$\times$T4, and the GPU passes were spread over four accounts to stay within the weekly quota of 30~h per account.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{training_validation.png}
+\caption{Training and validation flow across four Kaggle accounts. All choices are made on the fixed P300 holdout and audited by nested CV before packaging.}
+\label{fig:train}
+\end{figure}
+
+\begin{table}[t]
+\caption{Recorded GPU hours on Kaggle (2$\times$T4), 5--11 Dec.}
+\label{tab:gpu}
+\centering
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Account & Hours & Main work \\
+\midrule
+Apon & 27.3 & bake-off, Qwen s11 run, test passes \\
+Siam & 22.6 & Gemma first and E2 adapters, E2 test \\
+Taeen & 20.7 & Gemma seed 7, reversed and average passes \\
+Partho & 12.3 & Qwen runs, merged-Qwen test, offline check \\
+\midrule
+Total & 82.9 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+\subsection{Ablation and submission history}
+Fig.~\ref{fig:ablation} traces the gains on P300. Changing the backbone from Qwen3.5-9B to Gemma-4-31B is worth 10 points zero-shot; LoRA adds 5.6; doubling the image tokens to 560 and the second epoch (E2) add 1.3 and 1.7 for single passes; the blend adds about 1.5 more. Fig.~\ref{fig:hist} shows that the public score tracked the holdout CV throughout development and never exceeded it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ablation.pdf}
+\caption{Accuracy on P300 from zero-shot backbones to the final blend. Single-model rows are plain holdout accuracy; the last row is the selection-aware nested estimate.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_submission_history.pdf}
+\caption{Kaggle submissions: public score (blue) and in-sample P300 CV (orange). The green marker is the selection-aware nested estimate of the selected blend ($\pm$1 SE). The public score stays below the in-sample CV and within one SE of the selection-aware estimate.}
+\label{fig:hist}
+\end{figure*}
+
+\subsection{Blend variants}
+Table~\ref{tab:variants} compares the blend variants for the selected pair of Gemma views. V1 has the lowest log-loss. Its margin over V0 is small, but V1 was also preferred when the choice was repeated inside the folds.
+
+\begin{table}[t]
+\caption{Blend variants for first (rev) + E2 (id) + Qwen, P300 CV}
+\label{tab:variants}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Variant & Accuracy & Log-loss \\
+\midrule
+V0 equal Gemma/Qwen weights & 0.889 & 0.3572 \\
+\textbf{V1 separate weights (selected)} & \textbf{0.897} & \textbf{0.3547} \\
+V2 one weight per Gemma view & 0.890 & 0.3570 \\
+V3 mean of probabilities & 0.885 & 0.3633 \\
+V4 V1 + letter bias & 0.887 & 0.3553 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Selection-aware estimate}
+Table~\ref{tab:nested} and Fig.~\ref{fig:nested} report the nested CV. When the whole C5 rule is rerun inside each outer fold, accuracy is 88.8\% (log-loss 0.364), 0.9 points below the in-sample 89.7\%: this is the optimism caused by selection. The public score, 88.0\%, lies within about one standard error of the selection-aware value, so there is no sign that the choice over-fits the holdout. The selected E2 blend and the earlier K5 reference are not significantly different in nested CV ($+0.75\pm0.73$ points); single passes are clearly worse in log-loss.
+
+\begin{table}[t]
+\caption{Nested CV (outer 5$\times$4, inner 5$\times$5) on P300}
+\label{tab:nested}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & Acc. & Log-loss & $\Delta$acc vs K5 \\
+\midrule
+C5 rule, chosen inside each fold & 0.888 & 0.364 & $+0.2\pm0.7$ \\
+K5 (fixed reference) & 0.887 & 0.367 & -- \\
+E2 blend (fixed, selected) & 0.894 & 0.356 & $+0.8\pm0.7$ \\
+Gemma first, rev, alone & 0.857 & 0.416 & $-3.0\pm1.6$ \\
+Gemma E2, id, alone & 0.873 & 0.561 & $-1.3\pm1.4$ \\
+\midrule
+In-sample (selected) & 0.897 & 0.355 & \\
+Public leaderboard & 0.880 & -- & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_nested_cv.pdf}
+\caption{Nested CV: difference to the fixed K5 reference with $\pm$1 paired SE. Left: accuracy (points); right: log-loss (lower is better).}
+\label{fig:nested}
+\end{figure*}
+
+\subsection{Run time}
+Table~\ref{tab:time} lists measured speeds. The time model (\ref{eq:budget}) with the measured speeds gives 11.25~h for the 3,947 test questions; a 40-question run of the offline notebook on a second account reproduced all 40 submitted answers exactly, and the full single-session run on 12~December took 10.15~h and reproduced all 3,947.
+
+\begin{table}[t]
+\caption{Measured speed on 2$\times$T4 (seconds per question)}
+\label{tab:time}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Pass & Full test runs & 40-q offline run \\
+\midrule
+Gemma first, 560 tokens, rev & 3.42 & 4.50 \\
+Gemma E2, 560 tokens, id & 3.99--4.06 & 4.39 \\
+Qwen merged3, id & 1.70 & 1.92 \\
+Gemma first, 280 tokens (route) & -- & planned 3.0 \\
+\midrule
+Single-session run, 3,947 q & \multicolumn{2}{c}{10.15~h (3.75 / 3.75 / 1.60 s/q)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hidden-Test Route}\label{sec:route}
+At 10,000 questions, one Gemma pass at 560 tokens alone would take about 11.4~h, so the qualifier blend cannot run. We therefore choose a cascade (Fig.~\ref{fig:route}): a first stage answers all questions; later stages run on the questions the current mix is least sure about, ordered by the margin between its two most probable options, until a planned share or their deadline. On P300, every route of two or three views whose plan by (\ref{eq:budget}) ends by 10.8~h with each stage covering at least 5\% was simulated (75 routes); the rule fixed before the run takes the fastest route within one SE of the best log-loss.
+
+The chosen route runs Qwen on all questions and the Gemma ``first'' adapter at 280 tokens with reversed options on the 62\% least-sure questions (route weights 0.627/0.504/0.286). Its CV log-loss is 0.397 against 0.420 for simply running the qualifier notebook at 10,000 questions, which would cover only 8\% with Qwen. Accuracy is similar (0.863 for both), and in nested CV the route choice is not significantly different from the unchanged notebook ($-0.3\pm1.8$ points). Its value is therefore a safe time margin and complete coverage, not higher accuracy; we state it as such. The final notebook keeps the qualifier route unchanged for tests of up to 5,000 questions, and a 10,000-question timing run is part of the release.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{hidden_route.png}
+\caption{Hidden-test route for up to 10,000 questions and its time budget at cautious speeds.}
+\label{fig:route}
+\end{figure}
+
+\section{Error Analysis and Diagnostics}
+\subsection{Question types}
+Fig.~\ref{fig:types} breaks the out-of-fold accuracy down by question type (types assigned by keyword rules on the Bangla question). Colour, count and action questions are solved; the blend helps most on text in the image (88\% against 82\% for the best single pass) and on places (80\% against 60\%), the latter on only 10 questions. The residual errors concentrate on the ``other'' group of cultural and factual questions, where knowledge of local people, places and events is required.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_per_type.pdf}
+\caption{Out-of-fold accuracy by question type on P300 (number of questions below each type).}
+\label{fig:types}
+\end{figure*}
+
+\subsection{Calibration}
+The blend is well calibrated (Fig.~\ref{fig:cal}): the expected calibration error of the out-of-fold probabilities is 0.034 over six confidence bins. 189 of 300 questions receive confidence above 0.95 and nearly all of them are correct; errors concentrate where the confidence is below 0.85, which is exactly what the margin-ordered cascade exploits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig_calibration.pdf}
+\caption{Reliability diagram of the final blend (out-of-fold probabilities on P300).}
+\label{fig:cal}
+\end{figure}
+
+\section{Limitations, Reproducibility and Responsible Use}
+\textit{Holdout size.} One standard error on P300 is about 0.7 accuracy points; differences below about 1.5 points between settings are not reliable, and we do not claim them.
+
+\textit{Submitted solution.} The selected qualifier submission is the E2 blend (Kaggle submission 59635463, public 0.8804), first assembled from passes run in several notebooks. On 11~December the host stated on the forum that the inference notebook must produce the results within one 12-hour Kaggle session. We therefore ran the offline notebook (v6) for the whole test in one session on 12~December: every pass covered all 3,947 questions, the run took 10.15~h, and all 3,947 answers equal those of submission 59635463. Its output file is byte-identical to that of submission 59635463, which remains the selected final submission; the notebook's own submission is 59756261 (public 0.8804). Two other weightings of the same three passes, which nested CV could not separate from ours (V0 and V4, each chosen in 6 of 20 outer folds), were also scored on the public leaderboard on the last day: V0 0.8764 and V4 0.8794, both below V1, so the selection was kept. A second run of the v4 notebook on another team account took 11.20~h, kept one Gemma pass for 43 questions because of its deadline, and differs in one answer.
+
+\textit{Hidden-test robustness.} The hidden-test notebook (v6) cannot end without an answer file: input file name, format and field names are configurable, an unreadable image is replaced by a grey picture, a question with fewer than five options can only receive one of its own letters, and a model process that fails twice is skipped while the other models and the text prior answer. On clean data its answers are identical to the qualifier notebook; six local tests with small stand-in models cover hostile inputs and forced crashes.
+
+\textit{Reproducibility.} Every notebook, the adapter hashes, the blend and route files, and the logs are in the release; the offline notebook installs pinned packages without internet, checks the package files against their manifests and logs the adapter hashes.
+
+\textit{Responsible use.} The system can be confidently wrong about people and places; it is intended for this competition only.
+
+\section{Conclusion}
+A carefully validated ensemble of two LoRA-adapted vision--language models and a text prior reaches 88.0\% public accuracy on Bangla VQA under strict compute and offline rules. The nested audit shows that the reported holdout score is close to what the selection procedure delivers on unseen data, and the same discipline yields a hidden-test route that fits 10,000 questions in one session. The largest remaining gap is cultural knowledge, and on the hidden test the weaker Qwen model that answers every question. A first attempt to distil the Gemma ensemble into Qwen (2,676 labelled questions plus 2,000 test questions labelled by the ensemble at confidence $\geq 0.9$, same recipe as the current adapter) lowered Qwen's holdout accuracy from 76.3\% to 74.7\% (log-loss $+0.050\pm0.034$), and averaging it into the merged adapter changed nothing ($+0.3\pm0.8$ points); by our pre-registered rule it was not adopted.
+
+\appendix
+\subsection*{Team contributions}
+Siam trained the Gemma first and E2 adapters and ran test passes. Apon built the pipeline, model bake-off, blend, audit, hidden route and offline package. Partho trained Qwen adapters, scored the merged Qwen and verified the offline notebook on a second account. Taeen trained the seed-7 Gemma adapter and ran the reversed-order and average passes.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

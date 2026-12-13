@@ -1,0 +1,36 @@
+ref,fileName,date,description,status,publicScore,privateScore
+
+59757053,submission_V4.csv,2026-12-12 13:58:36.370000,"Weighting variant V4 (V1 + letter bias) of the selected blend, applied to the scores of the single-session run onneshon-offline-v6 v2 (10.15 h); CV 0.887 / 0.355; 93 answers differ from ref 59635463",SubmissionStatus.COMPLETE,0.879432,
+
+59757046,submission_V0.csv,2026-12-12 13:58:29.483000,"Weighting variant V0 (equal weights) of the selected blend, applied to the scores of the single-session run onneshon-offline-v6 v2 (10.15 h); CV 0.889 / 0.357; 52 answers differ from ref 59635463",SubmissionStatus.COMPLETE,0.876393,
+
+59756261,submission.csv,2026-12-12 13:39:41.633000,"Single-session offline v4 pipeline, run by notebook muhtasimsyed001/onneshon-offline-v6 v2 in ONE 12 h session (2xT4, internet off, 10.15 h, COMPLETE BLEND): Gemma-4-31B first rev + E2 id, merged Qwen3.5-9B, text prior; 3947/3947 answers identical to ref 59635463",SubmissionStatus.COMPLETE,0.880445,
+
+59635463,submission.csv,2026-12-10 04:46:25.153000,"Kaggle blend C5 (onneshon-blend v6): Gemma-4-31B 560 tokens, first adapter (reversed options) + E2 adapter (id), merged Qwen3.5-9B, separate Gemma/Qwen weights + text prior; CV 0.897 / 0.355, 11.25 h",SubmissionStatus.COMPLETE,0.880445,
+
+59622603,submission.csv,2026-12-09 22:45:08.497000,"Kaggle blend C4/K5: Gemma-4-31B 560 tokens, first adapter (reversed options) + averaged adapter (id), merged Qwen3.5-9B, equal weights + text prior; CV 0.885 / 0.368, 10.3 h",SubmissionStatus.COMPLETE,0.876899,
+
+59603340,submission.csv,2026-12-09 13:20:02.177000,"Kaggle blend C4/K3: Gemma-4-31B 560 tokens, first adapter (id) + averaged adapter (id), merged Qwen3.5-9B, equal weights + text prior; CV 0.885 / 0.384, 10.9 h",SubmissionStatus.COMPLETE,0.873353,
+
+59564045,submission.csv,2026-12-08 19:58:44.320000,"Kaggle blend: Gemma-4-31B LoRA at 560 image tokens + 3x Qwen3.5-9B LoRA (equal weights) + text prior, CV 0.886",SubmissionStatus.COMPLETE,0.872340,
+
+59518675,ensemble_ablation.csv,2026-12-08 00:55:32.223000,"Kaggle blend: Gemma-4-31B LoRA + 3x Qwen3.5-9B LoRA + text prior, CV 0.873",SubmissionStatus.ERROR,,
+
+59518651,submission.csv,2026-12-08 00:54:53.653000,"Kaggle blend: Gemma-4-31B LoRA + 3x Qwen3.5-9B LoRA + text prior, CV 0.873",SubmissionStatus.COMPLETE,0.860688,
+
+59512624,blend_gemma31b_9bx3_submission.csv,2026-12-07 22:37:09.093000,Blend: Gemma-4-31B 4-bit zero-shot + three Qwen3.5-9B LoRA runs (averaged) + text prior; P300 CV 0.849,SubmissionStatus.COMPLETE,0.840425,
+
+59489651,blend_9bx3_submission.csv,2026-12-07 10:58:32.253000,"Blend: three Qwen3.5-9B fp16 LoRA runs (s42 r16, s11 r32, V2 lr2e-4) averaged + text prior; P300 CV 0.786",SubmissionStatus.COMPLETE,0.779635,
+
+59483795,submission.csv,2026-12-07 08:25:26.437000,,SubmissionStatus.COMPLETE,0.764437,
+
+59473803,submission.csv,2026-12-07 04:08:01.743000,,SubmissionStatus.COMPLETE,0.650962,
+
+59461482,blend_partho_s11_submission.csv,2026-12-06 22:41:10.310000,"Blend: Partho 9B fp16 LoRA (s42 r16) + 9B fp16 LoRA (s11 r32), equal weights + text prior; P300 CV 0.7773",SubmissionStatus.COMPLETE,0.773049,
+
+59431483,submission.csv,2026-12-06 08:28:45.990000,,SubmissionStatus.COMPLETE,0.755319,
+
+59424427,submission.csv,2026-12-06 05:29:55.850000,,SubmissionStatus.COMPLETE,0.721377,
+
+59398450,submission.csv,2026-12-05 15:55:35.417000,,SubmissionStatus.COMPLETE,0.678824,
+

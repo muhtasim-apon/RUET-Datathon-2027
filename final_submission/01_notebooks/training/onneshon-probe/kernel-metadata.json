@@ -1,0 +1,32 @@
+{
+  "id": "muhtasimsyed001/onneshon-probe",
+  "id_no": 150394332,
+  "title": "Onneshon Probe",
+  "code_file": "onneshon-probe.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "parthokumarmondal/02-lora-fine-tuning",
+    "muhtasimsyed001/onneshon-9b-lora-s11",
+    "parthokumarmondal/02-v2-lora-fine-tuning-of-qwen3-5-9b",
+    "siam180/03-gemma31b-lora",
+    "muhtasimsyed001/onneshon-package-1",
+    "muhtasimsyed001/onneshon-package-2"
+  ],
+  "competition_sources": [
+    "ruet-cse-fest-2-k-27-datathon"
+  ],
+  "model_sources": [
+    "google/gemma-4/Transformers/gemma-4-31b-it/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}
